@@ -1,0 +1,11 @@
+{
+  "id": "solid-black",
+  "filename": "solid-black.png",
+  "width": 256,
+  "height": 256,
+  "channels": 4,
+  "description": "Solid black (edge case)",
+  "generator": "ditherlab-corpus-v1",
+  "deterministic": true,
+  "createdAt": "2026-10-24T01:44:16.672Z"
+}

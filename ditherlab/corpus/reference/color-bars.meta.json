@@ -1,0 +1,11 @@
+{
+  "id": "color-bars",
+  "filename": "color-bars.png",
+  "width": 256,
+  "height": 256,
+  "channels": 4,
+  "description": "Vertical colour bars: R, G, B, C, M, Y, W, K (32px each)",
+  "generator": "ditherlab-corpus-v1",
+  "deterministic": true,
+  "createdAt": "2026-10-24T01:44:16.672Z"
+}

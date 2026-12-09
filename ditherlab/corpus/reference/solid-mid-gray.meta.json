@@ -1,0 +1,11 @@
+{
+  "id": "solid-mid-gray",
+  "filename": "solid-mid-gray.png",
+  "width": 256,
+  "height": 256,
+  "channels": 4,
+  "description": "Solid 50% gray (128,128,128)",
+  "generator": "ditherlab-corpus-v1",
+  "deterministic": true,
+  "createdAt": "2026-10-24T01:44:16.672Z"
+}

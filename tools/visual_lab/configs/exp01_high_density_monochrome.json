@@ -1,0 +1,52 @@
+{
+  "experimentId": "EXP-01-HIGH-DENSITY-MONO",
+  "name": "Experimento 01 — High Density Monochrome",
+  "priority": "Alta",
+  "objective": "Investigar la apariencia de fotografías monocromáticas de alta densidad: micro-puntos pequeños, uniformes, alta regularidad, retención de detalle en sombras y luces sin artefactos de aglomeración.",
+  "hypothesis": "Frecuencias de celda de 24 a 32 píxeles con intensidad 1.0, ángulo de 45° y unsharp mask de strength 30-50 (radio 1.0) maximizan la conservación de bordes y nitidez de micro-tramado fotográfico.",
+  "baseConfig": {
+    "algorithm": "halftone-dot",
+    "levels": 2,
+    "colorMode": "mono",
+    "alphaConfig": { "mode": "preserve", "threshold": 128 },
+    "luminanceModel": "bt601",
+    "halftoneConfig": {
+      "type": "dot",
+      "frequency": 24,
+      "angle": 45,
+      "intensity": 1.0,
+      "dotShape": "circle",
+      "aspectRatio": 1.0,
+      "minRadius": 0.0,
+      "maxRadius": 0.7071,
+      "phase": 0
+    },
+    "adjustments": {
+      "brightness": 0,
+      "contrast": 15,
+      "gamma": 1.05,
+      "invert": false,
+      "inputDpi": 150,
+      "resampleMethod": "nearest",
+      "sharpenStrength": 40,
+      "sharpenRadius": 1.0,
+      "noise": 0,
+      "denoise": 0,
+      "blur": 0
+    },
+    "patternScale": 1
+  },
+  "explorationDimensions": [
+    { "path": "halftoneConfig.frequency", "values": [8, 12, 16, 24, 32, 48] },
+    { "path": "adjustments.sharpenStrength", "values": [0, 25, 50, 75, 100] },
+    { "path": "adjustments.contrast", "values": [0, 15, 30] },
+    { "path": "adjustments.gamma", "values": [0.85, 1.0, 1.2] },
+    { "path": "algorithm", "values": ["halftone-dot", "halftone-clustered", "atkinson", "bayer-8x8"] }
+  ],
+  "winningCriteria": {
+    "primaryMetric": "edgePreservationRatio",
+    "idealRange": [0.9, 1.3],
+    "minSSIM": 0.50,
+    "minSpatialEntropy": 2.5
+  }
+}

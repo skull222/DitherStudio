@@ -1,0 +1,11 @@
+{
+  "id": "step-wedge",
+  "filename": "step-wedge.png",
+  "width": 256,
+  "height": 256,
+  "channels": 4,
+  "description": "16 horizontal bands from 0 to 255 in equal steps",
+  "generator": "ditherlab-corpus-v1",
+  "deterministic": true,
+  "createdAt": "2026-10-24T01:44:16.672Z"
+}

@@ -1,0 +1,67 @@
+:root {
+  --ds-bg-base: #090a0f;
+  --ds-bg-surface: #10121a;
+  --ds-bg-elevated: #171b26;
+  --ds-bg-overlay: #1e2333;
+  --ds-border: rgba(255, 255, 255, 0.08);
+  --ds-border-active: rgba(0, 240, 255, 0.4);
+  
+  --ds-accent-cyan: #00f0ff;
+  --ds-accent-cyan-glow: rgba(0, 240, 255, 0.25);
+  --ds-accent-magenta: #ff007f;
+  --ds-accent-amber: #ffaa00;
+  --ds-accent-green: #00ff88;
+  
+  --ds-text-primary: #f1f5f9;
+  --ds-text-secondary: #94a3b8;
+  --ds-text-muted: #64748b;
+  
+  --ds-font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--ds-bg-base);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+
+input, select {
+  font-family: inherit;
+  outline: none;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

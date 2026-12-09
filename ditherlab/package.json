@@ -1,0 +1,25 @@
+{
+  "name": "ditherlab",
+  "version": "0.1.0",
+  "description": "DitherLab — Visual evaluation infrastructure for dithering algorithms",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate-corpus": "tsx src/corpus/generator.ts",
+    "run-experiment": "tsx src/experiment/runner.ts",
+    "view-report": "tsx src/viewer/internal-view.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "@types/pngjs": "^6.0.5"
+  }
+
+}

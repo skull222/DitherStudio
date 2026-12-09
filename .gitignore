@@ -1,0 +1,21 @@
+# Dependency and build output
+**/node_modules/
+**/target/
+**/dist/
+**/.vite/
+*.log
+
+# Local tooling and generated reports
+/.continue/
+/.vite/
+/Microsoft/
+/output/
+
+# Local environment and signing keys
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+!*.env.example

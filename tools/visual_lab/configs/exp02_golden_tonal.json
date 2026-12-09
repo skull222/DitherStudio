@@ -1,0 +1,49 @@
+{
+  "experimentId": "EXP-02-GOLDEN-TONAL",
+  "name": "Experimento 02 — Golden Tonal",
+  "priority": "Media",
+  "objective": "Investigar la reproducción de gradaciones tonales cálidas metálicas mediante tinta dorada (#D4AF37) sobre fondo negro (#0A0A0A), preservando el relieve en medios tonos y detalle en sombras profundas.",
+  "hypothesis": "Curvas de respuesta tonal con gamma ligeramente comprimido (0.90-0.95), umbral de sombra en 64 y umbral de luces en 192 retienen riqueza de textura metálica sin empastar los tonos oscuros.",
+  "baseConfig": {
+    "algorithm": "atkinson",
+    "levels": 2,
+    "colorMode": "tonal",
+    "alphaConfig": { "mode": "preserve", "threshold": 128 },
+    "luminanceModel": "bt601",
+    "tonalMapping": {
+      "enabled": true,
+      "inkColor": "#D4AF37",
+      "bgColor": "#0A0A0A",
+      "highlights": "#FFF2B2",
+      "midtones": "#D4AF37",
+      "shadows": "#3D2F0A",
+      "highlightThreshold": 192,
+      "shadowThreshold": 64
+    },
+    "adjustments": {
+      "brightness": 0,
+      "contrast": 20,
+      "gamma": 0.95,
+      "invert": false,
+      "inputDpi": 150,
+      "resampleMethod": "nearest",
+      "sharpenStrength": 35,
+      "sharpenRadius": 1.0,
+      "noise": 0,
+      "denoise": 0,
+      "blur": 0
+    },
+    "patternScale": 1
+  },
+  "explorationDimensions": [
+    { "path": "adjustments.gamma", "values": [0.75, 0.90, 1.0, 1.15, 1.30] },
+    { "path": "tonalMapping.highlightThreshold", "values": [160, 192, 220] },
+    { "path": "tonalMapping.shadowThreshold", "values": [48, 64, 96] },
+    { "path": "tonalMapping.inkColor", "values": ["#D4AF37", "#E5A93C", "#F3E5AB"] }
+  ],
+  "winningCriteria": {
+    "primaryMetric": "spatialEntropyTarget",
+    "idealRange": [2.8, 3.32],
+    "maxColorDelta": 45.0
+  }
+}

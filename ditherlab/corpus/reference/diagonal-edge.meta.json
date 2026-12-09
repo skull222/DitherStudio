@@ -1,0 +1,11 @@
+{
+  "id": "diagonal-edge",
+  "filename": "diagonal-edge.png",
+  "width": 256,
+  "height": 256,
+  "channels": 4,
+  "description": "Sharp diagonal edge: top-left half black, bottom-right half white",
+  "generator": "ditherlab-corpus-v1",
+  "deterministic": true,
+  "createdAt": "2026-10-24T01:44:16.672Z"
+}

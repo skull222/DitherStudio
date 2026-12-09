@@ -1,0 +1,138 @@
+{
+  "benchmarkDate": "2026-11-01T04:31:20.108Z",
+  "system": "Node.js V8 Engine / TypeScript Pipeline",
+  "benchmarks": [
+    {
+      "resolutionLabel": "600x600 (Exploración Rápida)",
+      "width": 600,
+      "height": 600,
+      "totalPixels": 360000,
+      "megapixels": 0.36,
+      "algorithm": "floyd-steinberg",
+      "durationMs": 817.3,
+      "throughputMps": 0.44,
+      "approxMemoryMb": 2.7
+    },
+    {
+      "resolutionLabel": "600x600 (Exploración Rápida)",
+      "width": 600,
+      "height": 600,
+      "totalPixels": 360000,
+      "megapixels": 0.36,
+      "algorithm": "atkinson",
+      "durationMs": 658.5,
+      "throughputMps": 0.55,
+      "approxMemoryMb": 2.7
+    },
+    {
+      "resolutionLabel": "600x600 (Exploración Rápida)",
+      "width": 600,
+      "height": 600,
+      "totalPixels": 360000,
+      "megapixels": 0.36,
+      "algorithm": "bayer-8x8",
+      "durationMs": 32.9,
+      "throughputMps": 10.94,
+      "approxMemoryMb": 2.7
+    },
+    {
+      "resolutionLabel": "600x600 (Exploración Rápida)",
+      "width": 600,
+      "height": 600,
+      "totalPixels": 360000,
+      "megapixels": 0.36,
+      "algorithm": "halftone-dot",
+      "durationMs": 83.8,
+      "throughputMps": 4.3,
+      "approxMemoryMb": 2.7
+    },
+    {
+      "resolutionLabel": "1920x1080 (Full HD)",
+      "width": 1920,
+      "height": 1080,
+      "totalPixels": 2073600,
+      "megapixels": 2.07,
+      "algorithm": "floyd-steinberg",
+      "durationMs": 2878.9,
+      "throughputMps": 0.72,
+      "approxMemoryMb": 15.8
+    },
+    {
+      "resolutionLabel": "1920x1080 (Full HD)",
+      "width": 1920,
+      "height": 1080,
+      "totalPixels": 2073600,
+      "megapixels": 2.07,
+      "algorithm": "atkinson",
+      "durationMs": 2946.8,
+      "throughputMps": 0.7,
+      "approxMemoryMb": 15.8
+    },
+    {
+      "resolutionLabel": "1920x1080 (Full HD)",
+      "width": 1920,
+      "height": 1080,
+      "totalPixels": 2073600,
+      "megapixels": 2.07,
+      "algorithm": "bayer-8x8",
+      "durationMs": 104.5,
+      "throughputMps": 19.81,
+      "approxMemoryMb": 15.8
+    },
+    {
+      "resolutionLabel": "1920x1080 (Full HD)",
+      "width": 1920,
+      "height": 1080,
+      "totalPixels": 2073600,
+      "megapixels": 2.07,
+      "algorithm": "halftone-dot",
+      "durationMs": 204.5,
+      "throughputMps": 10.12,
+      "approxMemoryMb": 15.8
+    },
+    {
+      "resolutionLabel": "3840x2160 (4K UHD Validación)",
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "megapixels": 8.29,
+      "algorithm": "floyd-steinberg",
+      "durationMs": 11249.8,
+      "throughputMps": 0.74,
+      "approxMemoryMb": 63.3
+    },
+    {
+      "resolutionLabel": "3840x2160 (4K UHD Validación)",
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "megapixels": 8.29,
+      "algorithm": "atkinson",
+      "durationMs": 12058,
+      "throughputMps": 0.69,
+      "approxMemoryMb": 63.3
+    },
+    {
+      "resolutionLabel": "3840x2160 (4K UHD Validación)",
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "megapixels": 8.29,
+      "algorithm": "bayer-8x8",
+      "durationMs": 318.5,
+      "throughputMps": 26.03,
+      "approxMemoryMb": 63.3
+    },
+    {
+      "resolutionLabel": "3840x2160 (4K UHD Validación)",
+      "width": 3840,
+      "height": 2160,
+      "totalPixels": 8294400,
+      "megapixels": 8.29,
+      "algorithm": "halftone-dot",
+      "durationMs": 3109.1,
+      "throughputMps": 2.67,
+      "approxMemoryMb": 63.3
+    }
+  ]
+}

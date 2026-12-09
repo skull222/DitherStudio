@@ -1,0 +1,11 @@
+{
+  "id": "color-patches-4x4",
+  "filename": "color-patches-4x4.png",
+  "width": 256,
+  "height": 256,
+  "channels": 4,
+  "description": "4×4 grid of distinct flat colours (64×64 each patch)",
+  "generator": "ditherlab-corpus-v1",
+  "deterministic": true,
+  "createdAt": "2026-10-24T01:44:16.672Z"
+}

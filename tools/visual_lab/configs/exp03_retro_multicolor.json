@@ -1,0 +1,41 @@
+{
+  "experimentId": "EXP-03-RETRO-MULTICOLOR",
+  "name": "Experimento 03 — Retro Multicolor",
+  "priority": "Media",
+  "objective": "Investigar cuantización de color y distribución espacial en paletas de 3, 4, 8 y 16 colores sin depender de modelos de separación CMYK, evaluando contraste cromático y nitidez de patrones ordenados.",
+  "hypothesis": "Las matrices ordenadas Bayer 4x4 y 8x8 producen la textura más nítida e icónica en hardware arcade y consolas retro de 4 colores, mientras Floyd-Steinberg minimiza el error de gradación continuo.",
+  "baseConfig": {
+    "algorithm": "bayer-4x4",
+    "levels": 4,
+    "colorMode": "indexed",
+    "paletteId": "gameboy-classic",
+    "alphaConfig": { "mode": "preserve", "threshold": 128 },
+    "luminanceModel": "bt601",
+    "adjustments": {
+      "brightness": 0,
+      "contrast": 15,
+      "gamma": 1.0,
+      "invert": false,
+      "inputDpi": 150,
+      "resampleMethod": "nearest",
+      "sharpenStrength": 0,
+      "sharpenRadius": 1.0,
+      "noise": 0,
+      "denoise": 0,
+      "blur": 0
+    },
+    "patternScale": 1
+  },
+  "explorationDimensions": [
+    { "palette": "cga-mode1", "levels": 4, "algorithms": ["bayer-4x4", "floyd-steinberg", "halftone-dot"] },
+    { "palette": "gameboy-classic", "levels": 4, "algorithms": ["bayer-4x4", "bayer-8x8", "floyd-steinberg"] },
+    { "palette": "cyberpunk-neon", "levels": 2, "algorithms": ["atkinson", "floyd-steinberg"] },
+    { "palette": "pastel-dream", "levels": 8, "algorithms": ["bayer-4x4", "floyd-steinberg"] },
+    { "palette": "amber-crt", "levels": 8, "algorithms": ["bayer-16x16", "bayer-8x8"] }
+  ],
+  "winningCriteria": {
+    "primaryMetric": "edgePreservationRatio",
+    "idealRange": [0.85, 1.25],
+    "minSpatialEntropy": 2.2
+  }
+}
