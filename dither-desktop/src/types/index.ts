@@ -28,8 +28,24 @@ export type DitherAlgorithm =
   | 'halftone-stochastic'
   | 'halftone-xerox-grain'
   | 'halftone-rosette'
+<<<<<<< HEAD
   | 'golden-tonal';
 
+=======
+  | 'bitmap-bars'
+  | 'golden-tonal';
+
+export interface BitmapBarsConfig {
+  spacing: number;
+  thickness: number;
+  angle: number;
+  contrast: number;
+  threshold: number;
+  style: 'parallel' | 'cross';
+  invert: boolean;
+}
+
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 export type HalftoneType =
   | 'dot'
   | 'line'
@@ -50,6 +66,10 @@ export interface AsciiConfig {
   inkColor: string;
   backgroundColor: string;
   customText: string;
+<<<<<<< HEAD
+=======
+  dither?: boolean;
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 }
 
 export type HalftoneDotShape = 'circle' | 'ellipse';
@@ -88,6 +108,16 @@ export interface PreprocessingAdjustments {
   contrast: number;   // -100 to 100
   gamma: number;      // 0.2 to 3.0, default 1.0
   invert: boolean;
+<<<<<<< HEAD
+=======
+  // Tonal & Color Pre-filters
+  exposure?: number;    // -2.0 to 2.0 EV, default 0
+  shadows?: number;     // -100 to 100, default 0
+  highlights?: number;  // -100 to 100, default 0
+  saturation?: number;  // -100 to 100, default 0
+  temperature?: number; // -100 to 100, default 0
+  posterize?: number;   // 0 (off) or 2..16 levels, default 0
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   // Phase 1 — DPI & Resampling
   inputDpi: number;                                // 72 to 1200, default 150 (neutral = no resample)
   resampleMethod: 'nearest' | 'bilinear' | 'preserve-details'; // default 'nearest'
@@ -143,6 +173,10 @@ export interface DitherConfig {
   patternScale?: number; // 1, 2, 3, 4, 6, 8 (default 1)
   asciiConfig?: AsciiConfig;
   halftoneConfig?: HalftoneConfig;
+<<<<<<< HEAD
+=======
+  bitmapBarsConfig?: BitmapBarsConfig;
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   goldenTonalConfig?: GoldenTonalConfig;
   diffusionStrength?: number;
   serpentine?: boolean;

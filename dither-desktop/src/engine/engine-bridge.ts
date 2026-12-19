@@ -105,6 +105,10 @@ export async function executeDither(
         patternScale: config.patternScale || 1,
         asciiConfig: config.asciiConfig,
         halftoneConfig: config.halftoneConfig,
+<<<<<<< HEAD
+=======
+        bitmapBarsConfig: config.bitmapBarsConfig,
+>>>>>>> d1c9028 (Preparar release 0.1.2)
         goldenTonalConfig: config.goldenTonalConfig,
         tonalMapping: config.tonalMapping,
         diffusionStrength: config.diffusionStrength ?? 1,

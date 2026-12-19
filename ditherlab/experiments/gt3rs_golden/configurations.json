@@ -1,0 +1,3791 @@
+{
+  "source": {
+    "path": "ditherlab/assets/reference/porshe.jpg",
+    "copiedPath": "porshe_original.jpg",
+    "format": "JPEG",
+    "width": 640,
+    "height": 1137,
+    "aspectRatio": "640:1137",
+    "sha256": "81DC25D8B2849C066373524A7791EF2D077BB9D6AF12DD0FE0CCD16329025969",
+    "copiedSha256": "81DC25D8B2849C066373524A7791EF2D077BB9D6AF12DD0FE0CCD16329025969",
+    "sourceModified": false
+  },
+  "rendering": {
+    "backend": "Rust native dither-engine via public dither() entry point",
+    "engine": "Golden Tonal",
+    "resolution": "640x1137",
+    "fixedPipeline": {
+      "colorMode": "tonal",
+      "alphaMode": "preserve",
+      "luminanceModel": "bt601",
+      "patternScale": 1,
+      "adjustments": null
+    },
+    "productionDefaults": {
+      "mode": "continuous",
+      "gamma": 1,
+      "contrast": 1,
+      "ink_density": 1,
+      "shadow_depth": 0.08,
+      "highlight_intensity": 1,
+      "metallic_response": 1,
+      "transition_width": 0.04
+    }
+  },
+  "quantizationLevelByteEquivalence": {
+    "continuous-2-vs-4": true,
+    "continuous-2-vs-8": true,
+    "continuous-2-vs-16": true,
+    "continuous-2-vs-32": true,
+    "continuous-2-vs-64": true,
+    "discrete-2-vs-4": true,
+    "discrete-2-vs-8": true,
+    "discrete-2-vs-16": true,
+    "discrete-2-vs-32": true,
+    "discrete-2-vs-64": true
+  },
+  "configurations": [
+    {
+      "name": "continuous-baseline",
+      "group": "baseline",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "discrete-baseline",
+      "group": "baseline",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-continuous-2-levels",
+      "group": "quantization",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-continuous-4-levels",
+      "group": "quantization",
+      "quantizationLevels": 4,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-continuous-8-levels",
+      "group": "quantization",
+      "quantizationLevels": 8,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-continuous-16-levels",
+      "group": "quantization",
+      "quantizationLevels": 16,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-continuous-32-levels",
+      "group": "quantization",
+      "quantizationLevels": 32,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-continuous-64-levels",
+      "group": "quantization",
+      "quantizationLevels": 64,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-discrete-2-levels",
+      "group": "quantization",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-discrete-4-levels",
+      "group": "quantization",
+      "quantizationLevels": 4,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-discrete-8-levels",
+      "group": "quantization",
+      "quantizationLevels": 8,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-discrete-16-levels",
+      "group": "quantization",
+      "quantizationLevels": 16,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-discrete-32-levels",
+      "group": "quantization",
+      "quantizationLevels": 32,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "quantization-discrete-64-levels",
+      "group": "quantization",
+      "quantizationLevels": 64,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "gamma-continuous-0-80",
+      "group": "gamma",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 0.8,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "gamma-continuous-1-00",
+      "group": "gamma",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "gamma-continuous-1-20",
+      "group": "gamma",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1.2,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "contrast-continuous-0-80",
+      "group": "contrast",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 0.8,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "contrast-continuous-1-00",
+      "group": "contrast",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "contrast-continuous-1-20",
+      "group": "contrast",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1.2,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "ink-density-continuous-0-70",
+      "group": "ink-density",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 0.7,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "ink-density-continuous-0-85",
+      "group": "ink-density",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 0.85,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "ink-density-continuous-1-00",
+      "group": "ink-density",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-continuous-0-05",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.05,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-continuous-0-08",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-continuous-0-12",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.12,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-continuous-0-18",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.18,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "highlight-intensity-continuous-0-80",
+      "group": "highlight-intensity",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 0.8,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "highlight-intensity-continuous-1-00",
+      "group": "highlight-intensity",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "highlight-intensity-continuous-1-20",
+      "group": "highlight-intensity",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1.2,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "metallic-response-continuous-0-70",
+      "group": "metallic-response",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 0.7,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "metallic-response-continuous-1-00",
+      "group": "metallic-response",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "metallic-response-continuous-1-30",
+      "group": "metallic-response",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1.3,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "gamma-discrete-0-80",
+      "group": "gamma",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 0.8,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "gamma-discrete-1-00",
+      "group": "gamma",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "gamma-discrete-1-20",
+      "group": "gamma",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1.2,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "contrast-discrete-0-80",
+      "group": "contrast",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 0.8,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "contrast-discrete-1-00",
+      "group": "contrast",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "contrast-discrete-1-20",
+      "group": "contrast",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1.2,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "ink-density-discrete-0-70",
+      "group": "ink-density",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 0.7,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "ink-density-discrete-0-85",
+      "group": "ink-density",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 0.85,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "ink-density-discrete-1-00",
+      "group": "ink-density",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-discrete-0-05",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.05,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-discrete-0-08",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-discrete-0-12",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.12,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "shadow-depth-discrete-0-18",
+      "group": "shadow-depth",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.18,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "highlight-intensity-discrete-0-80",
+      "group": "highlight-intensity",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 0.8,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "highlight-intensity-discrete-1-00",
+      "group": "highlight-intensity",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "highlight-intensity-discrete-1-20",
+      "group": "highlight-intensity",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1.2,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "metallic-response-discrete-0-70",
+      "group": "metallic-response",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 0.7,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "metallic-response-discrete-1-00",
+      "group": "metallic-response",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "metallic-response-discrete-1-30",
+      "group": "metallic-response",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1.3,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "transition-width-discrete-0-00",
+      "group": "transition-width",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "transition-width-discrete-0-02",
+      "group": "transition-width",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.02
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "transition-width-discrete-0-04",
+      "group": "transition-width",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    },
+    {
+      "name": "transition-width-discrete-0-08",
+      "group": "transition-width",
+      "quantizationLevels": 2,
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.08
+      },
+      "pipeline": {
+        "api": "Rust public dither() with Algorithm::GoldenTonal",
+        "colorMode": "tonal",
+        "alphaMode": "preserve",
+        "luminanceModel": "bt601",
+        "patternScale": 1,
+        "adjustments": null
+      }
+    }
+  ],
+  "measurements": {
+    "continuous-baseline": {
+      "config": {
+        "name": "continuous-baseline",
+        "group": "baseline",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "continuous-baseline.png",
+      "durationMs": 58.671,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "discrete-baseline": {
+      "config": {
+        "name": "discrete-baseline",
+        "group": "baseline",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "discrete-baseline.png",
+      "durationMs": 35.359,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-continuous-2-levels": {
+      "config": {
+        "name": "quantization-continuous-2-levels",
+        "group": "quantization",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-continuous-2-levels.png",
+      "durationMs": 50.88,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-continuous-4-levels": {
+      "config": {
+        "name": "quantization-continuous-4-levels",
+        "group": "quantization",
+        "quantizationLevels": 4,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-continuous-4-levels.png",
+      "durationMs": 44.66,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-continuous-8-levels": {
+      "config": {
+        "name": "quantization-continuous-8-levels",
+        "group": "quantization",
+        "quantizationLevels": 8,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-continuous-8-levels.png",
+      "durationMs": 57.682,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-continuous-16-levels": {
+      "config": {
+        "name": "quantization-continuous-16-levels",
+        "group": "quantization",
+        "quantizationLevels": 16,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-continuous-16-levels.png",
+      "durationMs": 52.58,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-continuous-32-levels": {
+      "config": {
+        "name": "quantization-continuous-32-levels",
+        "group": "quantization",
+        "quantizationLevels": 32,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-continuous-32-levels.png",
+      "durationMs": 57.068,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-continuous-64-levels": {
+      "config": {
+        "name": "quantization-continuous-64-levels",
+        "group": "quantization",
+        "quantizationLevels": 64,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-continuous-64-levels.png",
+      "durationMs": 64.534,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-discrete-2-levels": {
+      "config": {
+        "name": "quantization-discrete-2-levels",
+        "group": "quantization",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-discrete-2-levels.png",
+      "durationMs": 27.439,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-discrete-4-levels": {
+      "config": {
+        "name": "quantization-discrete-4-levels",
+        "group": "quantization",
+        "quantizationLevels": 4,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-discrete-4-levels.png",
+      "durationMs": 55.857,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-discrete-8-levels": {
+      "config": {
+        "name": "quantization-discrete-8-levels",
+        "group": "quantization",
+        "quantizationLevels": 8,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-discrete-8-levels.png",
+      "durationMs": 79.676,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-discrete-16-levels": {
+      "config": {
+        "name": "quantization-discrete-16-levels",
+        "group": "quantization",
+        "quantizationLevels": 16,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-discrete-16-levels.png",
+      "durationMs": 29.792,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-discrete-32-levels": {
+      "config": {
+        "name": "quantization-discrete-32-levels",
+        "group": "quantization",
+        "quantizationLevels": 32,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-discrete-32-levels.png",
+      "durationMs": 56.847,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "quantization-discrete-64-levels": {
+      "config": {
+        "name": "quantization-discrete-64-levels",
+        "group": "quantization",
+        "quantizationLevels": 64,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "quantization-discrete-64-levels.png",
+      "durationMs": 33.129,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "gamma-continuous-0-80": {
+      "config": {
+        "name": "gamma-continuous-0-80",
+        "group": "gamma",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 0.8,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "gamma-continuous-0-80.png",
+      "durationMs": 68.377,
+      "uniqueRgbColors": 535,
+      "meanLuminance8Bit": 184.817,
+      "luminanceStdDev8Bit": 51.728,
+      "luminanceP05": 32,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22895,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "gamma-continuous-1-00": {
+      "config": {
+        "name": "gamma-continuous-1-00",
+        "group": "gamma",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "gamma-continuous-1-00.png",
+      "durationMs": 69.809,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "gamma-continuous-1-20": {
+      "config": {
+        "name": "gamma-continuous-1-20",
+        "group": "gamma",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1.2,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "gamma-continuous-1-20.png",
+      "durationMs": 78.795,
+      "uniqueRgbColors": 539,
+      "meanLuminance8Bit": 189.642,
+      "luminanceStdDev8Bit": 46.609,
+      "luminanceP05": 58,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22316,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "contrast-continuous-0-80": {
+      "config": {
+        "name": "contrast-continuous-0-80",
+        "group": "contrast",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 0.8,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "contrast-continuous-0-80.png",
+      "durationMs": 51.143,
+      "uniqueRgbColors": 423,
+      "meanLuminance8Bit": 175.922,
+      "luminanceStdDev8Bit": 41.567,
+      "luminanceP05": 64,
+      "luminanceP50": 196,
+      "luminanceP95": 196,
+      "exactDeepBlackPixels": 22299,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "contrast-continuous-1-00": {
+      "config": {
+        "name": "contrast-continuous-1-00",
+        "group": "contrast",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "contrast-continuous-1-00.png",
+      "durationMs": 65.306,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "contrast-continuous-1-20": {
+      "config": {
+        "name": "contrast-continuous-1-20",
+        "group": "contrast",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1.2,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "contrast-continuous-1-20.png",
+      "durationMs": 53.547,
+      "uniqueRgbColors": 534,
+      "meanLuminance8Bit": 188.929,
+      "luminanceStdDev8Bit": 50.619,
+      "luminanceP05": 25,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 32561,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "ink-density-continuous-0-70": {
+      "config": {
+        "name": "ink-density-continuous-0-70",
+        "group": "ink-density",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 0.7,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "ink-density-continuous-0-70.png",
+      "durationMs": 38.056,
+      "uniqueRgbColors": 385,
+      "meanLuminance8Bit": 145.691,
+      "luminanceStdDev8Bit": 37.256,
+      "luminanceP05": 35,
+      "luminanceP50": 164,
+      "luminanceP95": 164,
+      "exactDeepBlackPixels": 22475,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "ink-density-continuous-0-85": {
+      "config": {
+        "name": "ink-density-continuous-0-85",
+        "group": "ink-density",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 0.85,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "ink-density-continuous-0-85.png",
+      "durationMs": 55.534,
+      "uniqueRgbColors": 455,
+      "meanLuminance8Bit": 166.952,
+      "luminanceStdDev8Bit": 42.829,
+      "luminanceP05": 40,
+      "luminanceP50": 188,
+      "luminanceP95": 188,
+      "exactDeepBlackPixels": 22415,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "ink-density-continuous-1-00": {
+      "config": {
+        "name": "ink-density-continuous-1-00",
+        "group": "ink-density",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "ink-density-continuous-1-00.png",
+      "durationMs": 42.69,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-continuous-0-05": {
+      "config": {
+        "name": "shadow-depth-continuous-0-05",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.05,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-continuous-0-05.png",
+      "durationMs": 45.924,
+      "uniqueRgbColors": 541,
+      "meanLuminance8Bit": 188.277,
+      "luminanceStdDev8Bit": 47.706,
+      "luminanceP05": 52,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 17429,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-continuous-0-08": {
+      "config": {
+        "name": "shadow-depth-continuous-0-08",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-continuous-0-08.png",
+      "durationMs": 87.1,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-continuous-0-12": {
+      "config": {
+        "name": "shadow-depth-continuous-0-12",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.12,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-continuous-0-12.png",
+      "durationMs": 54.846,
+      "uniqueRgbColors": 537,
+      "meanLuminance8Bit": 186.702,
+      "luminanceStdDev8Bit": 50.282,
+      "luminanceP05": 34,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 27638,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-continuous-0-18": {
+      "config": {
+        "name": "shadow-depth-continuous-0-18",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.18,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-continuous-0-18.png",
+      "durationMs": 74.079,
+      "uniqueRgbColors": 535,
+      "meanLuminance8Bit": 185.215,
+      "luminanceStdDev8Bit": 52.172,
+      "luminanceP05": 17,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 35337,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "highlight-intensity-continuous-0-80": {
+      "config": {
+        "name": "highlight-intensity-continuous-0-80",
+        "group": "highlight-intensity",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 0.8,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "highlight-intensity-continuous-0-80.png",
+      "durationMs": 44.162,
+      "uniqueRgbColors": 463,
+      "meanLuminance8Bit": 157.341,
+      "luminanceStdDev8Bit": 35.736,
+      "luminanceP05": 45,
+      "luminanceP50": 170,
+      "luminanceP95": 170,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "highlight-intensity-continuous-1-00": {
+      "config": {
+        "name": "highlight-intensity-continuous-1-00",
+        "group": "highlight-intensity",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "highlight-intensity-continuous-1-00.png",
+      "durationMs": 58.364,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "highlight-intensity-continuous-1-20": {
+      "config": {
+        "name": "highlight-intensity-continuous-1-20",
+        "group": "highlight-intensity",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1.2,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "highlight-intensity-continuous-1-20.png",
+      "durationMs": 40.992,
+      "uniqueRgbColors": 608,
+      "meanLuminance8Bit": 208.463,
+      "luminanceStdDev8Bit": 59.476,
+      "luminanceP05": 45,
+      "luminanceP50": 241,
+      "luminanceP95": 241,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 3850
+    },
+    "metallic-response-continuous-0-70": {
+      "config": {
+        "name": "metallic-response-continuous-0-70",
+        "group": "metallic-response",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 0.7,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "metallic-response-continuous-0-70.png",
+      "durationMs": 121.297,
+      "uniqueRgbColors": 536,
+      "meanLuminance8Bit": 185.769,
+      "luminanceStdDev8Bit": 49.765,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "metallic-response-continuous-1-00": {
+      "config": {
+        "name": "metallic-response-continuous-1-00",
+        "group": "metallic-response",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "metallic-response-continuous-1-00.png",
+      "durationMs": 42.636,
+      "uniqueRgbColors": 533,
+      "meanLuminance8Bit": 187.648,
+      "luminanceStdDev8Bit": 48.835,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "metallic-response-continuous-1-30": {
+      "config": {
+        "name": "metallic-response-continuous-1-30",
+        "group": "metallic-response",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "continuous",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1.3,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "metallic-response-continuous-1-30.png",
+      "durationMs": 86.603,
+      "uniqueRgbColors": 539,
+      "meanLuminance8Bit": 188.947,
+      "luminanceStdDev8Bit": 48.209,
+      "luminanceP05": 45,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 22385,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "gamma-discrete-0-80": {
+      "config": {
+        "name": "gamma-discrete-0-80",
+        "group": "gamma",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 0.8,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "gamma-discrete-0-80.png",
+      "durationMs": 79.084,
+      "uniqueRgbColors": 460,
+      "meanLuminance8Bit": 183.293,
+      "luminanceStdDev8Bit": 55.246,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 42712,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "gamma-discrete-1-00": {
+      "config": {
+        "name": "gamma-discrete-1-00",
+        "group": "gamma",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "gamma-discrete-1-00.png",
+      "durationMs": 32.432,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "gamma-discrete-1-20": {
+      "config": {
+        "name": "gamma-discrete-1-20",
+        "group": "gamma",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1.2,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "gamma-discrete-1-20.png",
+      "durationMs": 91.855,
+      "uniqueRgbColors": 477,
+      "meanLuminance8Bit": 190.517,
+      "luminanceStdDev8Bit": 48.315,
+      "luminanceP05": 77,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 32920,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "contrast-discrete-0-80": {
+      "config": {
+        "name": "contrast-discrete-0-80",
+        "group": "contrast",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 0.8,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "contrast-discrete-0-80.png",
+      "durationMs": 46.913,
+      "uniqueRgbColors": 490,
+      "meanLuminance8Bit": 183.221,
+      "luminanceStdDev8Bit": 50.24,
+      "luminanceP05": 77,
+      "luminanceP50": 212,
+      "luminanceP95": 212,
+      "exactDeepBlackPixels": 26988,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "contrast-discrete-1-00": {
+      "config": {
+        "name": "contrast-discrete-1-00",
+        "group": "contrast",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "contrast-discrete-1-00.png",
+      "durationMs": 33.617,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "contrast-discrete-1-20": {
+      "config": {
+        "name": "contrast-discrete-1-20",
+        "group": "contrast",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1.2,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "contrast-discrete-1-20.png",
+      "durationMs": 30.169,
+      "uniqueRgbColors": 451,
+      "meanLuminance8Bit": 187.223,
+      "luminanceStdDev8Bit": 52.596,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 42383,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "ink-density-discrete-0-70": {
+      "config": {
+        "name": "ink-density-discrete-0-70",
+        "group": "ink-density",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 0.7,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "ink-density-discrete-0-70.png",
+      "durationMs": 43.727,
+      "uniqueRgbColors": 375,
+      "meanLuminance8Bit": 151.041,
+      "luminanceStdDev8Bit": 40.982,
+      "luminanceP05": 13,
+      "luminanceP50": 172,
+      "luminanceP95": 172,
+      "exactDeepBlackPixels": 42042,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "ink-density-discrete-0-85": {
+      "config": {
+        "name": "ink-density-discrete-0-85",
+        "group": "ink-density",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 0.85,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "ink-density-discrete-0-85.png",
+      "durationMs": 38.4,
+      "uniqueRgbColors": 346,
+      "meanLuminance8Bit": 153.852,
+      "luminanceStdDev8Bit": 39.692,
+      "luminanceP05": 13,
+      "luminanceP50": 172,
+      "luminanceP95": 172,
+      "exactDeepBlackPixels": 39298,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "ink-density-discrete-1-00": {
+      "config": {
+        "name": "ink-density-discrete-1-00",
+        "group": "ink-density",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "ink-density-discrete-1-00.png",
+      "durationMs": 31.728,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-discrete-0-05": {
+      "config": {
+        "name": "shadow-depth-discrete-0-05",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.05,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-discrete-0-05.png",
+      "durationMs": 28.575,
+      "uniqueRgbColors": 466,
+      "meanLuminance8Bit": 185.25,
+      "luminanceStdDev8Bit": 52.364,
+      "luminanceP05": 45,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 34579,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-discrete-0-08": {
+      "config": {
+        "name": "shadow-depth-discrete-0-08",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-discrete-0-08.png",
+      "durationMs": 34.237,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-discrete-0-12": {
+      "config": {
+        "name": "shadow-depth-discrete-0-12",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.12,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-discrete-0-12.png",
+      "durationMs": 33.654,
+      "uniqueRgbColors": 466,
+      "meanLuminance8Bit": 184.183,
+      "luminanceStdDev8Bit": 54.184,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 40613,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "shadow-depth-discrete-0-18": {
+      "config": {
+        "name": "shadow-depth-discrete-0-18",
+        "group": "shadow-depth",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.18,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "shadow-depth-discrete-0-18.png",
+      "durationMs": 32.518,
+      "uniqueRgbColors": 452,
+      "meanLuminance8Bit": 183.445,
+      "luminanceStdDev8Bit": 55.412,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 44748,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "highlight-intensity-discrete-0-80": {
+      "config": {
+        "name": "highlight-intensity-discrete-0-80",
+        "group": "highlight-intensity",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 0.8,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "highlight-intensity-discrete-0-80.png",
+      "durationMs": 35.316,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "highlight-intensity-discrete-1-00": {
+      "config": {
+        "name": "highlight-intensity-discrete-1-00",
+        "group": "highlight-intensity",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "highlight-intensity-discrete-1-00.png",
+      "durationMs": 27.246,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "highlight-intensity-discrete-1-20": {
+      "config": {
+        "name": "highlight-intensity-discrete-1-20",
+        "group": "highlight-intensity",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1.2,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "highlight-intensity-discrete-1-20.png",
+      "durationMs": 32.601,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "metallic-response-discrete-0-70": {
+      "config": {
+        "name": "metallic-response-discrete-0-70",
+        "group": "metallic-response",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 0.7,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "metallic-response-discrete-0-70.png",
+      "durationMs": 65.937,
+      "uniqueRgbColors": 475,
+      "meanLuminance8Bit": 184.089,
+      "luminanceStdDev8Bit": 53.383,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "metallic-response-discrete-1-00": {
+      "config": {
+        "name": "metallic-response-discrete-1-00",
+        "group": "metallic-response",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "metallic-response-discrete-1-00.png",
+      "durationMs": 32.042,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "metallic-response-discrete-1-30": {
+      "config": {
+        "name": "metallic-response-discrete-1-30",
+        "group": "metallic-response",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1.3,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "metallic-response-discrete-1-30.png",
+      "durationMs": 72.945,
+      "uniqueRgbColors": 476,
+      "meanLuminance8Bit": 189.793,
+      "luminanceStdDev8Bit": 50.067,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "transition-width-discrete-0-00": {
+      "config": {
+        "name": "transition-width-discrete-0-00",
+        "group": "transition-width",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "transition-width-discrete-0-00.png",
+      "durationMs": 30.931,
+      "uniqueRgbColors": 5,
+      "meanLuminance8Bit": 184.711,
+      "luminanceStdDev8Bit": 53.304,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 38870,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "transition-width-discrete-0-02": {
+      "config": {
+        "name": "transition-width-discrete-0-02",
+        "group": "transition-width",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.02
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "transition-width-discrete-0-02.png",
+      "durationMs": 24.775,
+      "uniqueRgbColors": 420,
+      "meanLuminance8Bit": 184.71,
+      "luminanceStdDev8Bit": 53.273,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 38154,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "transition-width-discrete-0-04": {
+      "config": {
+        "name": "transition-width-discrete-0-04",
+        "group": "transition-width",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.04
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "transition-width-discrete-0-04.png",
+      "durationMs": 37.514,
+      "uniqueRgbColors": 474,
+      "meanLuminance8Bit": 184.725,
+      "luminanceStdDev8Bit": 53.227,
+      "luminanceP05": 13,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 37318,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    },
+    "transition-width-discrete-0-08": {
+      "config": {
+        "name": "transition-width-discrete-0-08",
+        "group": "transition-width",
+        "quantizationLevels": 2,
+        "goldenTonalConfig": {
+          "mode": "discrete",
+          "gamma": 1,
+          "contrast": 1,
+          "ink_density": 1,
+          "shadow_depth": 0.08,
+          "highlight_intensity": 1,
+          "metallic_response": 1,
+          "transition_width": 0.08
+        },
+        "pipeline": {
+          "api": "Rust public dither() with Algorithm::GoldenTonal",
+          "colorMode": "tonal",
+          "alphaMode": "preserve",
+          "luminanceModel": "bt601",
+          "patternScale": 1,
+          "adjustments": null
+        }
+      },
+      "outputFilename": "transition-width-discrete-0-08.png",
+      "durationMs": 37.578,
+      "uniqueRgbColors": 508,
+      "meanLuminance8Bit": 185.01,
+      "luminanceStdDev8Bit": 52.897,
+      "luminanceP05": 17,
+      "luminanceP50": 213,
+      "luminanceP95": 213,
+      "exactDeepBlackPixels": 35631,
+      "exactWhitePixels": 0,
+      "pixelsWithAnyClippedChannel": 0
+    }
+  },
+  "regions": {
+    "white-body-panels": {
+      "sourceRect": {
+        "x": 230,
+        "y": 610,
+        "width": 380,
+        "height": 190
+      },
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 21801,
+          "meanLuminance8Bit": 140.821,
+          "luminanceStdDev8Bit": 90.194,
+          "luminanceP05": 3,
+          "luminanceP50": 160,
+          "luminanceP95": 254,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 1383,
+          "pixelsWithAnyClippedChannel": 3853
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 526,
+          "meanLuminance8Bit": 124.669,
+          "luminanceStdDev8Bit": 74.81,
+          "luminanceP05": 13,
+          "luminanceP50": 150,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 11649,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 434,
+          "meanLuminance8Bit": 120.8,
+          "luminanceStdDev8Bit": 77.631,
+          "luminanceP05": 13,
+          "luminanceP50": 135,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 19453,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 526,
+          "meanLuminance8Bit": 124.669,
+          "luminanceStdDev8Bit": 74.81,
+          "luminanceP05": 13,
+          "luminanceP50": 150,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 11649,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    },
+    "hood-area-carbon-not-distinct": {
+      "sourceRect": {
+        "x": 250,
+        "y": 590,
+        "width": 290,
+        "height": 125
+      },
+      "note": "The source does not show the named visual feature clearly; this crop is the nearest relevant area and is not evidence that the feature is present.",
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 8717,
+          "meanLuminance8Bit": 166.931,
+          "luminanceStdDev8Bit": 78.705,
+          "luminanceP05": 9,
+          "luminanceP50": 174,
+          "luminanceP95": 254,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 1217,
+          "pixelsWithAnyClippedChannel": 2921
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 499,
+          "meanLuminance8Bit": 147.109,
+          "luminanceStdDev8Bit": 64.478,
+          "luminanceP05": 13,
+          "luminanceP50": 158,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 3656,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 320,
+          "meanLuminance8Bit": 142.56,
+          "luminanceStdDev8Bit": 67.358,
+          "luminanceP05": 13,
+          "luminanceP50": 135,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 5503,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 499,
+          "meanLuminance8Bit": 147.109,
+          "luminanceStdDev8Bit": 64.478,
+          "luminanceP05": 13,
+          "luminanceP50": 158,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 3656,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    },
+    "headlights": {
+      "sourceRect": {
+        "x": 265,
+        "y": 610,
+        "width": 325,
+        "height": 105
+      },
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 7578,
+          "meanLuminance8Bit": 182.725,
+          "luminanceStdDev8Bit": 72.261,
+          "luminanceP05": 14,
+          "luminanceP50": 197,
+          "luminanceP95": 254,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 1234,
+          "pixelsWithAnyClippedChannel": 3124
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 496,
+          "meanLuminance8Bit": 159.737,
+          "luminanceStdDev8Bit": 58.05,
+          "luminanceP05": 13,
+          "luminanceP50": 172,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 2220,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 302,
+          "meanLuminance8Bit": 156.294,
+          "luminanceStdDev8Bit": 61.743,
+          "luminanceP05": 13,
+          "luminanceP50": 172,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 3377,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 496,
+          "meanLuminance8Bit": 159.737,
+          "luminanceStdDev8Bit": 58.05,
+          "luminanceP05": 13,
+          "luminanceP50": 172,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 2220,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    },
+    "front-grille": {
+      "sourceRect": {
+        "x": 325,
+        "y": 690,
+        "width": 275,
+        "height": 105
+      },
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 11230,
+          "meanLuminance8Bit": 127.303,
+          "luminanceStdDev8Bit": 92.855,
+          "luminanceP05": 1,
+          "luminanceP50": 133,
+          "luminanceP95": 251,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 204,
+          "pixelsWithAnyClippedChannel": 1144
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 515,
+          "meanLuminance8Bit": 112.985,
+          "luminanceStdDev8Bit": 77.318,
+          "luminanceP05": 13,
+          "luminanceP50": 130,
+          "luminanceP95": 210,
+          "exactDeepBlackPixels": 5863,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 389,
+          "meanLuminance8Bit": 109.729,
+          "luminanceStdDev8Bit": 80.551,
+          "luminanceP05": 13,
+          "luminanceP50": 135,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 9783,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 515,
+          "meanLuminance8Bit": 112.985,
+          "luminanceStdDev8Bit": 77.318,
+          "luminanceP05": 13,
+          "luminanceP50": 130,
+          "luminanceP95": 210,
+          "exactDeepBlackPixels": 5863,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    },
+    "windshield": {
+      "sourceRect": {
+        "x": 195,
+        "y": 555,
+        "width": 270,
+        "height": 105
+      },
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 10311,
+          "meanLuminance8Bit": 153.243,
+          "luminanceStdDev8Bit": 80.279,
+          "luminanceP05": 7,
+          "luminanceP50": 169,
+          "luminanceP95": 254,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 727,
+          "pixelsWithAnyClippedChannel": 2005
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 505,
+          "meanLuminance8Bit": 136.419,
+          "luminanceStdDev8Bit": 66.873,
+          "luminanceP05": 13,
+          "luminanceP50": 155,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 3850,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 333,
+          "meanLuminance8Bit": 130.122,
+          "luminanceStdDev8Bit": 68.445,
+          "luminanceP05": 13,
+          "luminanceP50": 135,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 5512,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 505,
+          "meanLuminance8Bit": 136.419,
+          "luminanceStdDev8Bit": 66.873,
+          "luminanceP05": 13,
+          "luminanceP50": 155,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 3850,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    },
+    "background-typography": {
+      "sourceRect": {
+        "x": 65,
+        "y": 345,
+        "width": 510,
+        "height": 270
+      },
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 12861,
+          "meanLuminance8Bit": 180.971,
+          "luminanceStdDev8Bit": 43.509,
+          "luminanceP05": 145,
+          "luminanceP50": 173,
+          "luminanceP95": 254,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 214,
+          "pixelsWithAnyClippedChannel": 13184
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 507,
+          "meanLuminance8Bit": 161.782,
+          "luminanceStdDev8Bit": 34.045,
+          "luminanceP05": 139,
+          "luminanceP50": 158,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 2786,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 355,
+          "meanLuminance8Bit": 145.811,
+          "luminanceStdDev8Bit": 38.842,
+          "luminanceP05": 135,
+          "luminanceP50": 135,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 4208,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 507,
+          "meanLuminance8Bit": 161.782,
+          "luminanceStdDev8Bit": 34.045,
+          "luminanceP05": 139,
+          "luminanceP50": 158,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 2786,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    },
+    "floor-reflections": {
+      "sourceRect": {
+        "x": 25,
+        "y": 770,
+        "width": 590,
+        "height": 150
+      },
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 9373,
+          "meanLuminance8Bit": 211.344,
+          "luminanceStdDev8Bit": 82.181,
+          "luminanceP05": 13,
+          "luminanceP50": 254,
+          "luminanceP95": 254,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 470,
+          "pixelsWithAnyClippedChannel": 969
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 508,
+          "meanLuminance8Bit": 178.419,
+          "luminanceStdDev8Bit": 66.184,
+          "luminanceP05": 13,
+          "luminanceP50": 212,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 5532,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 365,
+          "meanLuminance8Bit": 178.14,
+          "luminanceStdDev8Bit": 69.064,
+          "luminanceP05": 13,
+          "luminanceP50": 213,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 10106,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 508,
+          "meanLuminance8Bit": 178.419,
+          "luminanceStdDev8Bit": 66.184,
+          "luminanceP05": 13,
+          "luminanceP50": 212,
+          "luminanceP95": 212,
+          "exactDeepBlackPixels": 5532,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    },
+    "door-decals-no-clear-gt3rs-text": {
+      "sourceRect": {
+        "x": 110,
+        "y": 650,
+        "width": 150,
+        "height": 155
+      },
+      "note": "The source does not show the named visual feature clearly; this crop is the nearest relevant area and is not evidence that the feature is present.",
+      "variants": {
+        "original": {
+          "uniqueRgbColors": 10773,
+          "meanLuminance8Bit": 101.55,
+          "luminanceStdDev8Bit": 75.24,
+          "luminanceP05": 2,
+          "luminanceP50": 101,
+          "luminanceP95": 240,
+          "exactDeepBlackPixels": 0,
+          "exactWhitePixels": 60,
+          "pixelsWithAnyClippedChannel": 92
+        },
+        "continuous-baseline": {
+          "uniqueRgbColors": 498,
+          "meanLuminance8Bit": 93.965,
+          "luminanceStdDev8Bit": 64.891,
+          "luminanceP05": 13,
+          "luminanceP50": 99,
+          "luminanceP95": 203,
+          "exactDeepBlackPixels": 4520,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "discrete-baseline": {
+          "uniqueRgbColors": 348,
+          "meanLuminance8Bit": 89.249,
+          "luminanceStdDev8Bit": 66.586,
+          "luminanceP05": 13,
+          "luminanceP50": 77,
+          "luminanceP95": 213,
+          "exactDeepBlackPixels": 8013,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        },
+        "quantization-continuous-8-levels": {
+          "uniqueRgbColors": 498,
+          "meanLuminance8Bit": 93.965,
+          "luminanceStdDev8Bit": 64.891,
+          "luminanceP05": 13,
+          "luminanceP50": 99,
+          "luminanceP95": 203,
+          "exactDeepBlackPixels": 4520,
+          "exactWhitePixels": 0,
+          "pixelsWithAnyClippedChannel": 0
+        }
+      }
+    }
+  }
+}

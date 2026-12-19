@@ -128,6 +128,7 @@ function cellJitter(
 function paletteInkAndPaper(
   palette: [number, number, number][] | undefined,
   luminanceModel: LuminanceModel
+<<<<<<< HEAD
 ): { ink: [number, number, number]; paper: [number, number, number] } {
   let ink: [number, number, number] = [0, 0, 0];
   let paper: [number, number, number] = [255, 255, 255];
@@ -147,6 +148,73 @@ function paletteInkAndPaper(
     }
   }
   return { ink, paper };
+=======
+): {
+  ink: [number, number, number];
+  paper: [number, number, number];
+  sorted: [number, number, number][];
+} {
+  let ink: [number, number, number] = [0, 0, 0];
+  let paper: [number, number, number] = [255, 255, 255];
+  if (!palette?.length) return { ink, paper, sorted: [] };
+
+  const sorted = [...palette].sort(
+    (a, b) =>
+      calculateLuminance(a[0], a[1], a[2], luminanceModel) -
+      calculateLuminance(b[0], b[1], b[2], luminanceModel)
+  );
+  ink = sorted[0];
+  paper = sorted[sorted.length - 1];
+  return { ink, paper, sorted };
+}
+
+function resolveHalftonePaletteColor(
+  r: number,
+  g: number,
+  b: number,
+  coverage: number,
+  palette: [number, number, number][],
+  paletteColors: {
+    ink: [number, number, number];
+    paper: [number, number, number];
+    sorted: [number, number, number][];
+  },
+  luminanceModel: LuminanceModel
+): [number, number, number] {
+  if (coverage < 0.5) return paletteColors.paper;
+  if (palette.length <= 2) return paletteColors.ink;
+
+  const sat = Math.max(r, g, b) - Math.min(r, g, b);
+  let chosen: [number, number, number];
+  if (sat < 16) {
+    const lum = calculateLuminance(r, g, b, luminanceModel) / 255;
+    const inkCount = Math.max(1, paletteColors.sorted.length - 1);
+    const idx = Math.min(inkCount - 1, Math.max(0, Math.round(lum * (inkCount - 1))));
+    chosen = paletteColors.sorted[idx];
+  } else {
+    let bestDist = Infinity;
+    chosen = paletteColors.ink;
+    for (let i = 0; i < palette.length; i++) {
+      const col = palette[i];
+      if (
+        col[0] === paletteColors.paper[0] &&
+        col[1] === paletteColors.paper[1] &&
+        col[2] === paletteColors.paper[2]
+      ) {
+        continue;
+      }
+      const dr = r - col[0];
+      const dg = g - col[1];
+      const db = b - col[2];
+      const dist = dr * dr + dg * dg + db * db;
+      if (dist < bestDist) {
+        bestDist = dist;
+        chosen = col;
+      }
+    }
+  }
+  return chosen;
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 }
 
 function writeCoverageColor(
@@ -155,9 +223,19 @@ function writeCoverageColor(
   coverage: number,
   source: Uint8Array,
   options: ProcessHalftoneOptions,
+<<<<<<< HEAD
   paletteColors: { ink: [number, number, number]; paper: [number, number, number] }
 ): void {
   const { colorMode, palette, levels } = options;
+=======
+  paletteColors: {
+    ink: [number, number, number];
+    paper: [number, number, number];
+    sorted: [number, number, number][];
+  }
+): void {
+  const { colorMode, palette, levels, luminanceModel } = options;
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   const sourceR = source[index];
   const sourceG = source[index + 1];
   const sourceB = source[index + 2];
@@ -166,7 +244,19 @@ function writeCoverageColor(
   const isMono = levels === 2 && !isRgb;
 
   if (isPalette) {
+<<<<<<< HEAD
     const color = coverage >= 0.5 ? paletteColors.ink : paletteColors.paper;
+=======
+    const color = resolveHalftonePaletteColor(
+      sourceR,
+      sourceG,
+      sourceB,
+      coverage,
+      palette,
+      paletteColors,
+      luminanceModel
+    );
+>>>>>>> d1c9028 (Preparar release 0.1.2)
     out[index] = color[0];
     out[index + 1] = color[1];
     out[index + 2] = color[2];
@@ -240,6 +330,7 @@ export function processDotHalftone(options: ProcessHalftoneOptions): Uint8Array 
   const isRgb = colorMode === 'rgb';
   const isMono = options.levels === 2 && !isRgb;
 
+<<<<<<< HEAD
   // Find darkest and lightest palette colors for binary halftone in palette mode
   let paletteDark: [number, number, number] = [0, 0, 0];
   let paletteLight: [number, number, number] = [255, 255, 255];
@@ -258,6 +349,12 @@ export function processDotHalftone(options: ProcessHalftoneOptions): Uint8Array 
       }
     }
   }
+=======
+  // Find darkest and lightest palette colors (and sorted list) for halftone in palette mode
+  const clusteredPaletteColors = isPalette
+    ? paletteInkAndPaper(palette, luminanceModel)
+    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [] };
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 
   // Alpha helpers
   const resolveAlpha = (origAlpha: number): number => {
@@ -342,6 +439,7 @@ export function processDotHalftone(options: ProcessHalftoneOptions): Uint8Array 
 
       // 8. Output color assignment
       if (isPalette) {
+<<<<<<< HEAD
         if (coverage >= 0.5) {
           out[idx] = paletteDark[0];
           out[idx + 1] = paletteDark[1];
@@ -351,6 +449,20 @@ export function processDotHalftone(options: ProcessHalftoneOptions): Uint8Array 
           out[idx + 1] = paletteLight[1];
           out[idx + 2] = paletteLight[2];
         }
+=======
+        const color = resolveHalftonePaletteColor(
+          cr,
+          cg,
+          cb,
+          coverage,
+          palette,
+          clusteredPaletteColors,
+          luminanceModel
+        );
+        out[idx] = color[0];
+        out[idx + 1] = color[1];
+        out[idx + 2] = color[2];
+>>>>>>> d1c9028 (Preparar release 0.1.2)
       } else if (isRgb) {
         [out[idx], out[idx + 1], out[idx + 2]] = applyColoredCoverage(cr, cg, cb, coverage);
       } else if (isMono) {
@@ -416,6 +528,7 @@ export function processLineHalftone(options: ProcessHalftoneOptions): Uint8Array
   const isRgb = colorMode === 'rgb';
   const isMono = options.levels === 2 && !isRgb;
 
+<<<<<<< HEAD
   // Find darkest and lightest palette colors for binary halftone in palette mode
   let paletteDark: [number, number, number] = [0, 0, 0];
   let paletteLight: [number, number, number] = [255, 255, 255];
@@ -434,6 +547,12 @@ export function processLineHalftone(options: ProcessHalftoneOptions): Uint8Array
       }
     }
   }
+=======
+  // Find darkest and lightest palette colors (and sorted list) for halftone in palette mode
+  const clusteredPaletteColors = isPalette
+    ? paletteInkAndPaper(palette, luminanceModel)
+    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [] };
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 
   // Alpha helpers
   const resolveAlpha = (origAlpha: number): number => {
@@ -484,6 +603,7 @@ export function processLineHalftone(options: ProcessHalftoneOptions): Uint8Array
 
       // 6. Output color assignment
       if (isPalette) {
+<<<<<<< HEAD
         if (coverage >= 0.5) {
           out[idx] = paletteDark[0];
           out[idx + 1] = paletteDark[1];
@@ -493,6 +613,20 @@ export function processLineHalftone(options: ProcessHalftoneOptions): Uint8Array
           out[idx + 1] = paletteLight[1];
           out[idx + 2] = paletteLight[2];
         }
+=======
+        const color = resolveHalftonePaletteColor(
+          cr,
+          cg,
+          cb,
+          coverage,
+          palette,
+          clusteredPaletteColors,
+          luminanceModel
+        );
+        out[idx] = color[0];
+        out[idx + 1] = color[1];
+        out[idx + 2] = color[2];
+>>>>>>> d1c9028 (Preparar release 0.1.2)
       } else if (isRgb) {
         [out[idx], out[idx + 1], out[idx + 2]] = applyColoredCoverage(cr, cg, cb, coverage);
       } else if (isMono) {
@@ -692,6 +826,7 @@ export function processClusteredDotHalftone(options: ProcessHalftoneOptions): Ui
   const isRgb = colorMode === 'rgb';
   const isMono = options.levels === 2 && !isRgb;
 
+<<<<<<< HEAD
   // Find darkest and lightest palette colors for binary halftone in palette mode
   let paletteDark: [number, number, number] = [0, 0, 0];
   let paletteLight: [number, number, number] = [255, 255, 255];
@@ -710,6 +845,12 @@ export function processClusteredDotHalftone(options: ProcessHalftoneOptions): Ui
       }
     }
   }
+=======
+  // Find darkest and lightest palette colors (and sorted list) for halftone in palette mode
+  const clusteredPaletteColors = isPalette
+    ? paletteInkAndPaper(palette, luminanceModel)
+    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [] };
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 
   // Alpha helpers
   const resolveAlpha = (origAlpha: number): number => {
@@ -788,6 +929,7 @@ export function processClusteredDotHalftone(options: ProcessHalftoneOptions): Ui
 
       // 7. Output color assignment
       if (isPalette) {
+<<<<<<< HEAD
         if (coverage >= 0.5) {
           out[idx] = paletteDark[0];
           out[idx + 1] = paletteDark[1];
@@ -797,6 +939,20 @@ export function processClusteredDotHalftone(options: ProcessHalftoneOptions): Ui
           out[idx + 1] = paletteLight[1];
           out[idx + 2] = paletteLight[2];
         }
+=======
+        const color = resolveHalftonePaletteColor(
+          cr,
+          cg,
+          cb,
+          coverage,
+          palette,
+          clusteredPaletteColors,
+          luminanceModel
+        );
+        out[idx] = color[0];
+        out[idx + 1] = color[1];
+        out[idx + 2] = color[2];
+>>>>>>> d1c9028 (Preparar release 0.1.2)
       } else if (isRgb) {
         [out[idx], out[idx + 1], out[idx + 2]] = applyColoredCoverage(cr, cg, cb, coverage);
       } else if (isMono) {

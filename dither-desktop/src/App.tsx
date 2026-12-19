@@ -2,6 +2,10 @@ import React, { useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { Viewport } from './components/Viewport';
 import { Sidebar } from './components/Sidebar';
+<<<<<<< HEAD
+=======
+import { DEFAULT_ADJUSTMENTS } from './engine/presets';
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 import { PresetDrawer } from './components/PresetDrawer';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { ExportModal } from './components/ExportModal';
@@ -73,6 +77,26 @@ export const App: React.FC = () => {
   const [isComparisonLabOpen, setIsComparisonLabOpen] = React.useState(false);
   const [isDitherEffectOpen, setIsDitherEffectOpen] = React.useState(false);
   const [isCMYKSeparationOpen, setIsCMYKSeparationOpen] = React.useState(false);
+<<<<<<< HEAD
+=======
+  const [isNightMode, setIsNightMode] = React.useState(() => {
+    try {
+      return localStorage.getItem('dither-theme') === 'night';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isNightMode ? 'night' : 'day';
+    document.documentElement.style.colorScheme = isNightMode ? 'dark' : 'light';
+    try {
+      localStorage.setItem('dither-theme', isNightMode ? 'night' : 'day');
+    } catch {
+      // Theme changes still work when browser storage is unavailable.
+    }
+  }, [isNightMode]);
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 
   // Keyboard shortcuts listener
   useEffect(() => {
@@ -127,6 +151,7 @@ export const App: React.FC = () => {
     updateConfig(
       (prev) => ({
         ...prev,
+<<<<<<< HEAD
         adjustments: {
           ...prev.adjustments,
           brightness: 0,
@@ -134,6 +159,9 @@ export const App: React.FC = () => {
           gamma: 1.0,
           invert: false,
         },
+=======
+        adjustments: { ...DEFAULT_ADJUSTMENTS },
+>>>>>>> d1c9028 (Preparar release 0.1.2)
       }),
       'Restablecer ajustes'
     );
@@ -160,6 +188,11 @@ export const App: React.FC = () => {
         onOpenExport={() => setIsExportModalOpen(true)}
         stats={stats}
         isProcessing={isProcessing}
+<<<<<<< HEAD
+=======
+        isNightMode={isNightMode}
+        onToggleNightMode={() => setIsNightMode((mode) => !mode)}
+>>>>>>> d1c9028 (Preparar release 0.1.2)
       />
 
       {/* Main Workspace: Viewport and Sidebar */}

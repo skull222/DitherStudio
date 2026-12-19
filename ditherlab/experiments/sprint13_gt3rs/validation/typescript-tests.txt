@@ -1,0 +1,98 @@
+npm notice run ditherlab@0.1.0 test
+npm notice run vitest run
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/dalam/Downloads/Dither/ditherlab[39m
+
+ [32m✓[39m tests/visual-lab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 505[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/engine.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 717[2mms[22m[39m
+ [32m✓[39m tests/engine-audit.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1288[2mms[22m[39m
+   [33m[2m✓[22m[39m Auditoría del Motor DitherLab / DitherStudio[2m > [22m2. Floyd-Steinberg: Conservación y Difusión de Error[2m > [22mconserva la energía luminosa total en un gradiente horizontal continuo [33m302[2mms[22m[39m
+   [33m[2m✓[22m[39m Auditoría del Motor DitherLab / DitherStudio[2m > [22m7. Escala de Celda / Trama (Sprint 1)[2m > [22mgarantiza expansión espacial real de bloques (píxeles idénticos dentro de cada celda SxS sin interpolación) [33m598[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/halftone-dot.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 631[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/halftone-line.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 621[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/halftone-clustered.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1522[2mms[22m[39m
+   [33m[2m✓[22m[39m Halftone Engine — Etapa 3: Clustered Dot[2m > [22mproduces balanced ~50% ink coverage at 50% luminance (checkerboard symmetry) [33m483[2mms[22m[39m
+   [33m[2m✓[22m[39m Halftone Engine — Etapa 3: Clustered Dot[2m > [22mproduces 100% ink on pure black and 0% ink on pure white [33m383[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/golden-tonal.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 928[2mms[22m[39m
+   [33m[2m✓[22m[39m Golden Tonal rendering[2m > [22mreduces discrete threshold jumps with a controlled smoothstep transition [33m525[2mms[22m[39m
+ [32m✓[39m tests/metrics.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+ [32m✓[39m tests/engine.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1817[2mms[22m[39m
+   [33m[2m✓[22m[39m Engine Bridge & Algorithms[2m > [22mthreshold dithering outputs strictly binary values for mono [33m1000[2mms[22m[39m
+   [33m[2m✓[22m[39m Engine Bridge & Algorithms[2m > [22mbayer dithering produces deterministic structured patterns [33m688[2mms[22m[39m
+[90mstdout[2m | tests/manifest.test.ts[2m > [22m[2mManifest & Catalog Manager
+[22m[39m  ✓ horizontal-gradient.png
+  ✓ vertical-gradient.png
+  ✓ radial-gradient.png
+  ✓ checkerboard-8.png
+  ✓ checkerboard-1.png
+  ✓ diagonal-edge.png
+  ✓ diagonal-gradient.png
+  ✓ circle.png
+  ✓ concentric-rings.png
+  ✓ color-bars.png
+  ✓ color-patches-4x4.png
+  ✓ solid-black.png
+  ✓ solid-white.png
+  ✓ solid-mid-gray.png
+  ✓ step-wedge.png
+  ✓ sine-wave.png
+  ✓ rgb-gradient.png
+
+ [32m✓[39m tests/manifest.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 5345[2mms[22m[39m
+   [33m[2m✓[22m[39m Manifest & Catalog Manager[2m > [22mscans directory and populates file dimensions and SHA-256 [33m848[2mms[22m[39m
+   [33m[2m✓[22m[39m Manifest & Catalog Manager[2m > [22msaves and reloads manifest json [33m448[2mms[22m[39m
+   [33m[2m✓[22m[39m Manifest & Catalog Manager[2m > [22mverifies manifest integrity and detects missing files [33m1636[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/golden-tonal-bridge.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/sidebar-levels.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2699[2mms[22m[39m
+   [33m[2m✓[22m[39m Sidebar quantization control visibility[2m > [22mhides generic levels for Golden Tonal [33m319[2mms[22m[39m
+   [33m[2m✓[22m[39m Sidebar quantization control visibility[2m > [22monly shows highlight intensity in Continuous Golden Tonal mode [33m845[2mms[22m[39m
+   [33m[2m✓[22m[39m Sidebar quantization control visibility[2m > [22mhides levels when an indexed palette controls the output colors [33m1412[2mms[22m[39m
+ [32m✓[39m tests/experiment.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+[90mstdout[2m | tests/corpus.test.ts[2m > [22m[2mCorpus Generator[2m > [22m[2mgenerates all expected images and metadata files
+[22m[39m  ✓ horizontal-gradient.png
+  ✓ vertical-gradient.png
+  ✓ radial-gradient.png
+  ✓ checkerboard-8.png
+  ✓ checkerboard-1.png
+  ✓ diagonal-edge.png
+  ✓ diagonal-gradient.png
+  ✓ circle.png
+  ✓ concentric-rings.png
+  ✓ color-bars.png
+  ✓ color-patches-4x4.png
+  ✓ solid-black.png
+  ✓ solid-white.png
+  ✓ solid-mid-gray.png
+  ✓ step-wedge.png
+  ✓ sine-wave.png
+  ✓ rgb-gradient.png
+
+[90mstdout[2m | tests/corpus.test.ts[2m > [22m[2mCorpus Generator[2m > [22m[2mguarantees deterministic reproducible output with identical SHA-256
+[22m[39m  ✓ horizontal-gradient.png
+  ✓ vertical-gradient.png
+  ✓ radial-gradient.png
+  ✓ checkerboard-8.png
+  ✓ checkerboard-1.png
+  ✓ diagonal-edge.png
+  ✓ diagonal-gradient.png
+  ✓ circle.png
+  ✓ concentric-rings.png
+  ✓ color-bars.png
+  ✓ color-patches-4x4.png
+  ✓ solid-black.png
+  ✓ solid-white.png
+  ✓ solid-mid-gray.png
+  ✓ step-wedge.png
+  ✓ sine-wave.png
+  ✓ rgb-gradient.png
+
+ [32m✓[39m tests/corpus.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 36950[2mms[22m[39m
+   [33m[2m✓[22m[39m Corpus Generator[2m > [22mgenerates all expected images and metadata files [33m2463[2mms[22m[39m
+   [33m[2m✓[22m[39m Corpus Generator[2m > [22mguarantees deterministic reproducible output with identical SHA-256 [33m1185[2mms[22m[39m
+   [33m[2m✓[22m[39m Corpus Generator[2m > [22msolid black has only zeros [33m33100[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m107 passed[39m[22m[90m (107)[39m
+[2m   Start at [22m 22:08:00
+[2m   Duration [22m 52.42s[2m (transform 6.08s, setup 0ms, collect 10.34s, tests 53.11s, environment 7ms, prepare 16.84s)[22m
+

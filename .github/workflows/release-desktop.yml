@@ -38,8 +38,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           projectPath: dither-desktop
-          tauriScript: npx tauri
-          args: --bundles nsis
+          tauriScript: npm run tauri:build:windows
           tagName: v__VERSION__
           releaseName: DitherStudio v__VERSION__
           releaseDraft: false

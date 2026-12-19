@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { processDither } from '../../dither-desktop/src/engine/dither-algorithms';
 import { DEFAULT_ASCII_CONFIG } from '../../dither-desktop/src/engine/ascii-config';
+<<<<<<< HEAD
+=======
+import { generateMultiStopGradientPalette, getPaletteById } from '../../dither-desktop/src/engine/palettes';
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 
 const makeImage = (width: number, height: number): Uint8Array => {
   const rgba = new Uint8Array(width * height * 4);
@@ -86,4 +90,66 @@ describe('ASCII rendering configuration', () => {
     expect(normal[3]).toBe(72);
     expect(inverted).not.toEqual(normal);
   });
+<<<<<<< HEAD
+=======
+
+  it('supports predefined palettes, hand-made gradients, RGB mode, and cell dithering', () => {
+    const palette = getPaletteById('cyberpunk-neon')!.colors;
+    const gradient = generateMultiStopGradientPalette(
+      [
+        [10, 20, 40],
+        [230, 50, 120],
+        [250, 230, 140],
+      ],
+      6,
+    );
+
+    const indexedPalette = processDither({
+      width: 60,
+      height: 56,
+      rgba: makeImage(60, 56),
+      algorithm: 'ascii',
+      levels: 8,
+      colorMode: 'indexed',
+      palette,
+      alphaConfig: { mode: 'preserve', threshold: 128 },
+      luminanceModel: 'bt601',
+      asciiConfig: { ...DEFAULT_ASCII_CONFIG, cellSize: 1 },
+    });
+
+    const paletteSet = new Set(palette.map((c) => c.join(',')));
+    const usedPaletteColors = new Set<string>();
+    for (let i = 0; i < indexedPalette.length; i += 4) {
+      const key = `${indexedPalette[i]},${indexedPalette[i + 1]},${indexedPalette[i + 2]}`;
+      expect(paletteSet.has(key)).toBe(true);
+      usedPaletteColors.add(key);
+    }
+    expect(usedPaletteColors.size).toBeGreaterThanOrEqual(3);
+
+    const indexedGradient = processDither({
+      width: 60,
+      height: 56,
+      rgba: makeImage(60, 56),
+      algorithm: 'ascii',
+      levels: 8,
+      colorMode: 'indexed',
+      palette: gradient,
+      alphaConfig: { mode: 'preserve', threshold: 128 },
+      luminanceModel: 'bt601',
+      asciiConfig: { ...DEFAULT_ASCII_CONFIG, cellSize: 1 },
+    });
+    const gradientSet = new Set(gradient.map((c) => c.join(',')));
+    const usedGradientColors = new Set<string>();
+    for (let i = 0; i < indexedGradient.length; i += 4) {
+      const key = `${indexedGradient[i]},${indexedGradient[i + 1]},${indexedGradient[i + 2]}`;
+      expect(gradientSet.has(key)).toBe(true);
+      usedGradientColors.add(key);
+    }
+    expect(usedGradientColors.size).toBeGreaterThanOrEqual(3);
+
+    const ditherOff = render({ cellSize: 1, dither: false }, 2);
+    const ditherOn = render({ cellSize: 1, dither: true }, 2);
+    expect(ditherOn).not.toEqual(ditherOff);
+  });
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 });

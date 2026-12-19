@@ -9,4 +9,8 @@ export const DEFAULT_ASCII_CONFIG: AsciiConfig = {
   inkColor: '#000000',
   backgroundColor: '#ffffff',
   customText: ' .:-=+*#%@',
+<<<<<<< HEAD
+=======
+  dither: false,
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 };

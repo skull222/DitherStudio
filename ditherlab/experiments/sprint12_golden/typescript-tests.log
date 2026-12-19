@@ -1,0 +1,88 @@
+npm notice run ditherlab@0.1.0 test
+npm notice run vitest run
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/dalam/Downloads/Dither/ditherlab[39m
+
+ [32m✓[39m tests/visual-lab.test.ts [2m([22m[2m13 tests[22m[2m)[22m[90m 133[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/halftone-dot.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 330[2mms[22m[39m
+ [32m✓[39m tests/engine-audit.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1076[2mms[22m[39m
+   [33m[2m✓[22m[39m Auditoría del Motor DitherLab / DitherStudio[2m > [22m7. Escala de Celda / Trama (Sprint 1)[2m > [22mgarantiza expansión espacial real de bloques (píxeles idénticos dentro de cada celda SxS sin interpolación) [33m837[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/engine.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 236[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/halftone-line.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 412[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/halftone-clustered.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 262[2mms[22m[39m
+ [32m✓[39m tests/metrics.test.ts [2m([22m[2m10 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m ../dither-desktop/src/tests/golden-tonal.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 131[2mms[22m[39m
+ [32m✓[39m tests/engine.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 878[2mms[22m[39m
+   [33m[2m✓[22m[39m Engine Bridge & Algorithms[2m > [22mbayer dithering produces deterministic structured patterns [33m476[2mms[22m[39m
+[90mstdout[2m | tests/manifest.test.ts[2m > [22m[2mManifest & Catalog Manager
+[22m[39m  ✓ horizontal-gradient.png
+  ✓ vertical-gradient.png
+  ✓ radial-gradient.png
+  ✓ checkerboard-8.png
+  ✓ checkerboard-1.png
+  ✓ diagonal-edge.png
+  ✓ diagonal-gradient.png
+  ✓ circle.png
+  ✓ concentric-rings.png
+  ✓ color-bars.png
+  ✓ color-patches-4x4.png
+  ✓ solid-black.png
+  ✓ solid-white.png
+  ✓ solid-mid-gray.png
+  ✓ step-wedge.png
+  ✓ sine-wave.png
+  ✓ rgb-gradient.png
+
+ [32m✓[39m tests/manifest.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3470[2mms[22m[39m
+   [33m[2m✓[22m[39m Manifest & Catalog Manager[2m > [22mscans directory and populates file dimensions and SHA-256 [33m576[2mms[22m[39m
+   [33m[2m✓[22m[39m Manifest & Catalog Manager[2m > [22msaves and reloads manifest json [33m933[2mms[22m[39m
+   [33m[2m✓[22m[39m Manifest & Catalog Manager[2m > [22mverifies manifest integrity and detects missing files [33m998[2mms[22m[39m
+ [32m✓[39m tests/experiment.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+[90mstdout[2m | tests/corpus.test.ts[2m > [22m[2mCorpus Generator[2m > [22m[2mgenerates all expected images and metadata files
+[22m[39m  ✓ horizontal-gradient.png
+  ✓ vertical-gradient.png
+  ✓ radial-gradient.png
+  ✓ checkerboard-8.png
+  ✓ checkerboard-1.png
+  ✓ diagonal-edge.png
+  ✓ diagonal-gradient.png
+  ✓ circle.png
+  ✓ concentric-rings.png
+  ✓ color-bars.png
+  ✓ color-patches-4x4.png
+  ✓ solid-black.png
+  ✓ solid-white.png
+  ✓ solid-mid-gray.png
+  ✓ step-wedge.png
+  ✓ sine-wave.png
+  ✓ rgb-gradient.png
+
+[90mstdout[2m | tests/corpus.test.ts[2m > [22m[2mCorpus Generator[2m > [22m[2mguarantees deterministic reproducible output with identical SHA-256
+[22m[39m  ✓ horizontal-gradient.png
+  ✓ vertical-gradient.png
+  ✓ radial-gradient.png
+  ✓ checkerboard-8.png
+  ✓ checkerboard-1.png
+  ✓ diagonal-edge.png
+  ✓ diagonal-gradient.png
+  ✓ circle.png
+  ✓ concentric-rings.png
+  ✓ color-bars.png
+  ✓ color-patches-4x4.png
+  ✓ solid-black.png
+  ✓ solid-white.png
+  ✓ solid-mid-gray.png
+  ✓ step-wedge.png
+  ✓ sine-wave.png
+  ✓ rgb-gradient.png
+
+ [32m✓[39m tests/corpus.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 25995[2mms[22m[39m
+   [33m[2m✓[22m[39m Corpus Generator[2m > [22mgenerates all expected images and metadata files [33m1125[2mms[22m[39m
+   [33m[2m✓[22m[39m Corpus Generator[2m > [22mguarantees deterministic reproducible output with identical SHA-256 [33m848[2mms[22m[39m
+   [33m[2m✓[22m[39m Corpus Generator[2m > [22msolid black has only zeros [33m23929[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m98 passed[39m[22m[90m (98)[39m
+[2m   Start at [22m 22:20:26
+[2m   Duration [22m 33.21s[2m (transform 3.03s, setup 0ms, collect 4.22s, tests 32.97s, environment 12ms, prepare 7.95s)[22m
+

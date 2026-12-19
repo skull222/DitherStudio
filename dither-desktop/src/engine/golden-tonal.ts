@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import type { AlphaConfig, GoldenTonalConfig } from '../types';
+=======
+import type { AlphaConfig, ColorMode, GoldenTonalConfig, LuminanceModel } from '../types';
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 
 const BACKGROUND: [number, number, number] = [15, 13, 10];
 const STOPS: [number, number, number][] = [
@@ -83,14 +87,79 @@ function mapDiscrete(luminance: number, transitionWidth: number): [number, numbe
   return colors[index];
 }
 
+<<<<<<< HEAD
 export function processGoldenTonal(
   rgba: Uint8Array,
   config: GoldenTonalConfig | undefined,
   alphaConfig: AlphaConfig
+=======
+function mapContinuousPalette(
+  luminance: number,
+  highlightIntensity: number,
+  colors: [number, number, number][],
+): [number, number, number] {
+  if (colors.length === 1) return colors[0];
+  const segments = colors.length - 1;
+  const scaled = Math.max(0, Math.min(1, luminance)) * segments;
+  const index = Math.min(segments - 1, Math.floor(scaled));
+  const amount = Math.max(0, Math.min(1, scaled - index));
+  const upper = index === segments - 1
+    ? (colors[segments].map((channel) =>
+        Math.max(0, Math.min(255, Math.round(channel * highlightIntensity))),
+      ) as [number, number, number])
+    : colors[index + 1];
+  return colorBetween(colors[index], upper, amount);
+}
+
+function mapDiscretePalette(
+  luminance: number,
+  transitionWidth: number,
+  colors: [number, number, number][],
+): [number, number, number] {
+  if (colors.length === 1) return colors[0];
+  const count = colors.length;
+  const thresholds = Array.from({ length: count - 1 }, (_, i) => (i + 1) / count);
+  if (transitionWidth > 0) {
+    for (let i = 0; i < thresholds.length; i++) {
+      const threshold = thresholds[i];
+      const start = threshold - transitionWidth / 2;
+      const amount = (luminance - start) / transitionWidth;
+      if (amount > 0 && amount < 1) {
+        const smooth = amount * amount * (3 - 2 * amount);
+        return colorBetween(colors[i], colors[i + 1], smooth);
+      }
+    }
+    const index = thresholds.filter((threshold) => luminance >= threshold + transitionWidth / 2).length;
+    return colors[index];
+  }
+  const index = thresholds.filter((threshold) => luminance >= threshold).length;
+  return colors[index];
+}
+
+export function processGoldenTonal(
+  rgba: Uint8Array,
+  config: GoldenTonalConfig | undefined,
+  alphaConfig: AlphaConfig,
+  colorMode: ColorMode = 'tonal',
+  palette?: [number, number, number][],
+  luminanceModel: LuminanceModel = 'bt601',
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 ): Uint8Array {
   const resolved = config ?? DEFAULT_GOLDEN_TONAL_CONFIG;
   validateConfig(resolved);
   const output = new Uint8Array(rgba.length);
+<<<<<<< HEAD
+=======
+  const calcLum = (r: number, g: number, b: number) =>
+    luminanceModel === 'bt709'
+      ? 0.2126 * r + 0.7152 * g + 0.0722 * b
+      : 0.299 * r + 0.587 * g + 0.114 * b;
+
+  const isPalette = colorMode === 'indexed' && palette && palette.length > 0;
+  const sortedPalette = isPalette
+    ? [...palette].sort((a, b) => calcLum(a[0], a[1], a[2]) - calcLum(b[0], b[1], b[2]))
+    : undefined;
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 
   for (let i = 0; i < rgba.length; i += 4) {
     const alpha = rgba[i + 3];
@@ -106,10 +175,17 @@ export function processGoldenTonal(
       continue;
     }
 
+<<<<<<< HEAD
     const baseLuminance = (0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2]) / 255;
     let color: [number, number, number];
     if (baseLuminance < resolved.shadowDepth) {
       color = BACKGROUND;
+=======
+    const baseLuminance = calcLum(rgba[i], rgba[i + 1], rgba[i + 2]) / 255;
+    let color: [number, number, number];
+    if (baseLuminance < resolved.shadowDepth) {
+      color = sortedPalette ? sortedPalette[0] : BACKGROUND;
+>>>>>>> d1c9028 (Preparar release 0.1.2)
     } else {
       let luminance = (baseLuminance - resolved.shadowDepth) / Math.max(1e-5, 1 - resolved.shadowDepth);
       if (resolved.contrast !== 1) {
@@ -121,9 +197,28 @@ export function processGoldenTonal(
         const normalizedHighlight = (effectiveLuminance - 0.5) * 2;
         effectiveLuminance = 0.5 + 0.5 * Math.pow(normalizedHighlight, 1 / Math.max(0.1, resolved.metallicResponse));
       }
+<<<<<<< HEAD
       color = resolved.mode === 'discrete'
         ? mapDiscrete(effectiveLuminance, resolved.transitionWidth)
         : mapContinuous(effectiveLuminance, resolved.highlightIntensity);
+=======
+      if (sortedPalette) {
+        color = resolved.mode === 'discrete'
+          ? mapDiscretePalette(effectiveLuminance, resolved.transitionWidth, sortedPalette)
+          : mapContinuousPalette(effectiveLuminance, resolved.highlightIntensity, sortedPalette);
+      } else if (colorMode === 'rgb') {
+        const scale = baseLuminance > 1e-4 ? effectiveLuminance / baseLuminance : 0;
+        color = [
+          Math.max(0, Math.min(255, Math.round(rgba[i] * scale))),
+          Math.max(0, Math.min(255, Math.round(rgba[i + 1] * scale))),
+          Math.max(0, Math.min(255, Math.round(rgba[i + 2] * scale))),
+        ];
+      } else {
+        color = resolved.mode === 'discrete'
+          ? mapDiscrete(effectiveLuminance, resolved.transitionWidth)
+          : mapContinuous(effectiveLuminance, resolved.highlightIntensity);
+      }
+>>>>>>> d1c9028 (Preparar release 0.1.2)
     }
 
     output[i] = color[0];

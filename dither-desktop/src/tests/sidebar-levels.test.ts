@@ -49,4 +49,19 @@ describe('Sidebar quantization control visibility', () => {
     const markup = renderSidebar('bayer-4x4', 'indexed');
     expect(markup).not.toContain('Cuantización Tonal');
   });
+<<<<<<< HEAD
+=======
+
+  it('renders categorized input filter tabs and tonal controls', () => {
+    const markup = renderSidebar('bayer-4x4', 'tonal');
+    expect(markup).toContain('Filtros de Entrada');
+    expect(markup).toContain('Tono');
+    expect(markup).toContain('Color');
+    expect(markup).toContain('Efectos');
+    expect(markup).toContain('DPI');
+    expect(markup).toContain('Exposición');
+    expect(markup).toContain('Sombras');
+    expect(markup).toContain('Luces');
+  });
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 });

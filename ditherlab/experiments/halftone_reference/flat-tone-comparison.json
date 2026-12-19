@@ -1,0 +1,36 @@
+{
+  "configuration": {
+    "frequency": 16,
+    "angle": 0,
+    "intensity": 1,
+    "dotShape": "circle",
+    "minRadius": 0,
+    "maxRadius": 0.7071067811865476,
+    "levels": 2,
+    "colorMode": "mono"
+  },
+  "tones": {
+    "64": {
+      "expectedInkArea": 0.74902,
+      "baselineInkArea": 0.82422,
+      "absoluteError": 0.0752,
+      "refinedInkArea": 0.74426,
+      "refinedAbsoluteError": 0.00476
+    },
+    "128": {
+      "expectedInkArea": 0.49804,
+      "baselineInkArea": 0.37891,
+      "absoluteError": 0.11913,
+      "refinedInkArea": 0.495,
+      "refinedAbsoluteError": 0.00304
+    },
+    "192": {
+      "expectedInkArea": 0.24706,
+      "baselineInkArea": 0.08203,
+      "absoluteError": 0.16503,
+      "refinedInkArea": 0.24731,
+      "refinedAbsoluteError": 0.00026
+    }
+  },
+  "photoBaselineRgbaSha256": "25E680AFC83CF3440A4F25A6162A4DD887ACCFC3C56D8D3A72F2D7622CA174D1"
+}

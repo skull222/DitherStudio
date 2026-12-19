@@ -1,7 +1,11 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "DitherStudio",
+<<<<<<< HEAD
   "version": "0.1.4",
+=======
+  "version": "0.1.2",
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   "identifier": "com.ditherstudio.app",
   "build": {
     "frontendDist": "../dist",

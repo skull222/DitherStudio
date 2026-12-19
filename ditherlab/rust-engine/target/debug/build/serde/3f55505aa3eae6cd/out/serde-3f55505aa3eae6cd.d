@@ -1,0 +1,14 @@
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\debug\build\serde/3f55505aa3eae6cd\out\serde-3f55505aa3eae6cd.d: C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs
+
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\debug\build\serde/3f55505aa3eae6cd\out\libserde-3f55505aa3eae6cd.rlib: C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs
+
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\debug\build\serde/3f55505aa3eae6cd\out\libserde-3f55505aa3eae6cd.rmeta: C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs
+
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs:
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\debug\build\serde/72bfc3d508d9bca4\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\dalam\\Downloads\\Dither\\ditherlab\\rust-engine\\target\\debug\\build\\serde/72bfc3d508d9bca4\\out

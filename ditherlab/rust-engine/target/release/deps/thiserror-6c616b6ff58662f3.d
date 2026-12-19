@@ -1,0 +1,14 @@
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\release\deps\thiserror-6c616b6ff58662f3.d: C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\release\build\thiserror-05187b3045bf6cf9\out/private.rs
+
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\release\deps\libthiserror-6c616b6ff58662f3.rlib: C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\release\build\thiserror-05187b3045bf6cf9\out/private.rs
+
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\release\deps\libthiserror-6c616b6ff58662f3.rmeta: C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\release\build\thiserror-05187b3045bf6cf9\out/private.rs
+
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\lib.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\aserror.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\display.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\var.rs:
+C:\Users\dalam\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\thiserror-2.0.21\src\private.rs:
+C:\Users\dalam\Downloads\Dither\ditherlab\rust-engine\target\release\build\thiserror-05187b3045bf6cf9\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\dalam\\Downloads\\Dither\\ditherlab\\rust-engine\\target\\release\\build\\thiserror-05187b3045bf6cf9\\out

@@ -22,6 +22,10 @@ import type {
   HalftoneConfig,
   HalftoneDotShape,
   HalftoneType,
+<<<<<<< HEAD
+=======
+  BitmapBarsConfig,
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   GoldenTonalConfig,
   AsciiConfig,
 } from '../types';
@@ -48,7 +52,11 @@ interface SidebarProps {
   onResetAdjustments: () => void;
 }
 
+<<<<<<< HEAD
 const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ordered' | 'Binary' | 'Halftone' | 'Golden' }[] = [
+=======
+const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ordered' | 'Binary' | 'Halftone' | 'Bitmap' | 'Golden' }[] = [
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   { id: 'floyd-steinberg', name: 'Floyd–Steinberg', group: 'Diffusion' },
   { id: 'atkinson', name: 'Atkinson (MacPaint)', group: 'Diffusion' },
   { id: 'jarvis-judice-ninke', name: 'Jarvis–Judice–Ninke', group: 'Diffusion' },
@@ -74,9 +82,26 @@ const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ord
   { id: 'halftone-stochastic', name: 'Stochastic / FM', group: 'Halftone' },
   { id: 'halftone-xerox-grain', name: 'Xerox Grain', group: 'Halftone' },
   { id: 'halftone-rosette', name: 'Rosette', group: 'Halftone' },
+<<<<<<< HEAD
   { id: 'golden-tonal', name: 'Golden Tonal', group: 'Golden' },
 ];
 
+=======
+  { id: 'bitmap-bars', name: 'Bitmap — Barras', group: 'Bitmap' },
+  { id: 'golden-tonal', name: 'Golden Tonal', group: 'Golden' },
+];
+
+const DEFAULT_BITMAP_BARS_CONFIG: BitmapBarsConfig = {
+  spacing: 8,
+  thickness: 0.12,
+  angle: 0,
+  contrast: 1,
+  threshold: 128,
+  style: 'parallel',
+  invert: false,
+};
+
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 const DEFAULT_GOLDEN_CONFIG: GoldenTonalConfig = {
   mode: 'continuous',
   gamma: 1,
@@ -121,6 +146,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [paletteSearch, setPaletteSearch] = useState('');
   const [paletteFilter, setPaletteFilter] = useState<(typeof PALETTE_FILTERS)[number]['id']>('all');
   const [extractionCount, setExtractionCount] = useState(8);
+<<<<<<< HEAD
+=======
+  const [filterTab, setFilterTab] = useState<'tone' | 'color' | 'effects' | 'dpi'>('tone');
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   const asciiConfig = { ...DEFAULT_ASCII_CONFIG, ...config.asciiConfig };
 
   const handleAlgorithmChange = (algo: DitherAlgorithm) => {
@@ -279,7 +308,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onChangeConfig({ luminanceModel: model }, `Modelo Luminancia: ${model}`);
   };
 
+<<<<<<< HEAD
   const handleAdjustmentChange = (key: keyof DitherConfig['adjustments'], val: number | boolean) => {
+=======
+  const handleAdjustmentChange = <K extends keyof DitherConfig['adjustments']>(
+    key: K,
+    val: DitherConfig['adjustments'][K]
+  ) => {
+>>>>>>> d1c9028 (Preparar release 0.1.2)
     onChangeConfig((prev) => ({
       ...prev,
       adjustments: {
@@ -305,6 +341,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
+<<<<<<< HEAD
+=======
+  const bitmapBarsConfig = { ...DEFAULT_BITMAP_BARS_CONFIG, ...config.bitmapBarsConfig };
+  const handleBitmapBarsConfigChange = (partial: Partial<BitmapBarsConfig>, label?: string) => {
+    onChangeConfig((prev) => ({
+      ...prev,
+      bitmapBarsConfig: {
+        ...DEFAULT_BITMAP_BARS_CONFIG,
+        ...prev.bitmapBarsConfig,
+        ...partial,
+      },
+    }), label);
+  };
+
+>>>>>>> d1c9028 (Preparar release 0.1.2)
   // ── Halftone helpers ───────────────────────────────────────────────────────
 
   /** Merge a partial update into the current halftoneConfig, falling back to defaults. */
@@ -410,6 +461,94 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
+<<<<<<< HEAD
+=======
+        {config.algorithm === 'bitmap-bars' && (
+          <div className="ds-section">
+            <div className="ds-section-header">
+              <Grid size={16} className="ds-accent-icon" />
+              <h3>Bitmap de barras</h3>
+              <button
+                type="button"
+                className="ds-btn-icon"
+                onClick={() => handleBitmapBarsConfigChange(DEFAULT_BITMAP_BARS_CONFIG, 'Bitmap: restablecer valores')}
+                aria-label="Restablecer bitmap de barras"
+                title="Restablecer valores"
+              >
+                <RefreshCw size={14} />
+              </button>
+            </div>
+            <div className="ds-control-block">
+              <div className="ds-section-subheader">Orientación</div>
+              <div className="ds-tab-pills">
+                {([
+                  { label: 'Horizontal', angle: 0, style: 'parallel' },
+                  { label: 'Diagonal', angle: 45, style: 'parallel' },
+                  { label: 'Vertical', angle: 90, style: 'parallel' },
+                  { label: 'Cruce', angle: 45, style: 'cross' },
+                ] as const).map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    className={`ds-tab-pill ${
+                      bitmapBarsConfig.angle === preset.angle
+                      && bitmapBarsConfig.style === preset.style ? 'active' : ''
+                    }`}
+                    onClick={() => handleBitmapBarsConfigChange({
+                      angle: preset.angle,
+                      style: preset.style,
+                    }, `Bitmap: ${preset.label.toLowerCase()}`)}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+              {([
+                ['spacing', 'Espaciado', 2, 32, 1, 'px'],
+                ['thickness', 'Grosor mínimo', 0, 0.8, 0.01, ''],
+                ['angle', 'Ángulo', 0, 180, 1, '°'],
+                ['contrast', 'Contraste', 0.1, 2.5, 0.05, ''],
+                ['threshold', 'Umbral tonal', 0, 255, 1, ''],
+              ] as const).map(([key, label, min, max, step, unit]) => (
+                <div className="ds-slider-row" key={key}>
+                  <span className="ds-slider-label">{label}</span>
+                  <input
+                    type="range"
+                    min={min}
+                    max={max}
+                    step={step}
+                    value={bitmapBarsConfig[key]}
+                    onChange={(event) => handleBitmapBarsConfigChange({
+                      [key]: Number(event.target.value),
+                    })}
+                    onMouseUp={() => onChangeConfig((prev) => prev, `Bitmap: ${label}`)}
+                    onKeyUp={() => onChangeConfig((prev) => prev, `Bitmap: ${label}`)}
+                    className="ds-range"
+                    aria-label={label}
+                  />
+                  <span className="ds-val-box">
+                    {key === 'thickness'
+                      ? `${Math.round(bitmapBarsConfig[key] * 100)}%`
+                      : `${bitmapBarsConfig[key]}${unit}`}
+                  </span>
+                </div>
+              ))}
+              <label className="ds-checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={bitmapBarsConfig.invert}
+                  onChange={(event) => handleBitmapBarsConfigChange(
+                    { invert: event.target.checked },
+                    'Bitmap: invertir tonos',
+                  )}
+                />
+                Invertir tonos
+              </label>
+            </div>
+          </div>
+        )}
+
+>>>>>>> d1c9028 (Preparar release 0.1.2)
         {config.algorithm !== 'ascii' && (
         <div className="ds-section">
           <div className="ds-section-header">
@@ -535,6 +674,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 />
                 Invertir luminancia
               </label>
+<<<<<<< HEAD
 
               <div className="ds-ascii-colors">
                 <label className="ds-field-label">
@@ -559,6 +699,57 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     onBlur={() => onChangeConfig((prev) => prev, 'Color de fondo ASCII')}
                   />
                 </label>
+=======
+              <label className="ds-checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={Boolean(asciiConfig.dither)}
+                  onChange={(event) => handleAsciiConfigChange(
+                    { dither: event.target.checked },
+                    'Difuminado ASCII'
+                  )}
+                />
+                Difuminado entre celdas
+              </label>
+
+              {config.colorMode === 'indexed' ? (
+                <p className="ds-palette-help">
+                  Coloreado con la paleta o gradiente activo en Color y Paleta.
+                </p>
+              ) : config.colorMode === 'rgb' ? (
+                <p className="ds-palette-help">
+                  Usando el color RGB original de cada celda sobre el fondo seleccionado.
+                </p>
+              ) : null}
+
+              <div className="ds-ascii-colors">
+                {config.colorMode !== 'indexed' && config.colorMode !== 'rgb' && (
+                  <label className="ds-field-label">
+                    Tinta
+                    <input
+                      type="color"
+                      value={asciiConfig.inkColor}
+                      onChange={(event) => handleAsciiConfigChange(
+                        { inkColor: event.target.value }
+                      )}
+                      onBlur={() => onChangeConfig((prev) => prev, 'Color de tinta ASCII')}
+                    />
+                  </label>
+                )}
+                {config.colorMode !== 'indexed' && (
+                  <label className="ds-field-label">
+                    Fondo
+                    <input
+                      type="color"
+                      value={asciiConfig.backgroundColor}
+                      onChange={(event) => handleAsciiConfigChange(
+                        { backgroundColor: event.target.value }
+                      )}
+                      onBlur={() => onChangeConfig((prev) => prev, 'Color de fondo ASCII')}
+                    />
+                  </label>
+                )}
+>>>>>>> d1c9028 (Preparar release 0.1.2)
               </div>
             </div>
           </div>
@@ -1240,12 +1431,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               className="ds-btn-mini-reset"
               onClick={onResetAdjustments}
+<<<<<<< HEAD
               title="Restablecer ajustes de brillo/contraste"
+=======
+              title="Restablecer todos los filtros de entrada"
+>>>>>>> d1c9028 (Preparar release 0.1.2)
             >
               <RefreshCw size={12} />
             </button>
           </div>
 
+<<<<<<< HEAD
           {/* Brightness */}
           <div className="ds-slider-row">
             <span className="ds-slider-label">Brillo</span>
@@ -1307,6 +1503,382 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span>Invertir Valores (Negativo)</span>
             </label>
           </div>
+=======
+          <div className="ds-tab-pills" role="tablist" aria-label="Categorías de filtros de entrada">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filterTab === 'tone'}
+              className={`ds-tab-pill ${filterTab === 'tone' ? 'active' : ''}`}
+              onClick={() => setFilterTab('tone')}
+              title="Brillo, contraste, exposición, gamma, sombras y luces"
+            >
+              Tono{(config.adjustments.brightness !== 0 ||
+                config.adjustments.contrast !== 0 ||
+                config.adjustments.gamma !== 1.0 ||
+                (config.adjustments.exposure ?? 0) !== 0 ||
+                (config.adjustments.shadows ?? 0) !== 0 ||
+                (config.adjustments.highlights ?? 0) !== 0) ? ' •' : ''}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filterTab === 'color'}
+              className={`ds-tab-pill ${filterTab === 'color' ? 'active' : ''}`}
+              onClick={() => setFilterTab('color')}
+              title="Saturación, temperatura, posterización e inversión"
+            >
+              Color{((config.adjustments.saturation ?? 0) !== 0 ||
+                (config.adjustments.temperature ?? 0) !== 0 ||
+                (config.adjustments.posterize ?? 0) >= 2 ||
+                config.adjustments.invert) ? ' •' : ''}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filterTab === 'effects'}
+              className={`ds-tab-pill ${filterTab === 'effects' ? 'active' : ''}`}
+              onClick={() => setFilterTab('effects')}
+              title="Nitidez, desenfoque, reducción de ruido y grano"
+            >
+              Efectos{((config.adjustments.sharpenStrength ?? 0) > 0 ||
+                (config.adjustments.blur ?? 0) > 0 ||
+                (config.adjustments.denoise ?? 0) > 0 ||
+                (config.adjustments.noise ?? 0) > 0) ? ' •' : ''}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filterTab === 'dpi'}
+              className={`ds-tab-pill ${filterTab === 'dpi' ? 'active' : ''}`}
+              onClick={() => setFilterTab('dpi')}
+              title="DPI de entrada y método de remuestreo"
+            >
+              DPI{((config.adjustments.inputDpi ?? 150) !== 150 ||
+                (config.adjustments.resampleMethod ?? 'nearest') !== 'nearest') ? ' •' : ''}
+            </button>
+          </div>
+
+          {filterTab === 'tone' && (
+            <>
+              {/* Brightness */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Brillo</span>
+                <input
+                  type="range"
+                  min="-100"
+                  max="100"
+                  value={config.adjustments.brightness}
+                  onChange={(e) => handleAdjustmentChange('brightness', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Brillo')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.brightness}%</span>
+              </div>
+
+              {/* Contrast */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Contraste</span>
+                <input
+                  type="range"
+                  min="-100"
+                  max="100"
+                  value={config.adjustments.contrast}
+                  onChange={(e) => handleAdjustmentChange('contrast', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Contraste')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.contrast}%</span>
+              </div>
+
+              {/* Exposure */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Exposición</span>
+                <input
+                  type="range"
+                  min="-2"
+                  max="2"
+                  step="0.05"
+                  value={config.adjustments.exposure ?? 0}
+                  onChange={(e) => handleAdjustmentChange('exposure', parseFloat(e.target.value))}
+                  onMouseUp={() => handleAdjustmentCommit('Exposición')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">
+                  {(config.adjustments.exposure ?? 0) > 0 ? '+' : ''}
+                  {(config.adjustments.exposure ?? 0).toFixed(2)} EV
+                </span>
+              </div>
+
+              {/* Gamma */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Gamma</span>
+                <input
+                  type="range"
+                  min="0.2"
+                  max="3.0"
+                  step="0.05"
+                  value={config.adjustments.gamma}
+                  onChange={(e) => handleAdjustmentChange('gamma', parseFloat(e.target.value))}
+                  onMouseUp={() => handleAdjustmentCommit('Gamma')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.gamma.toFixed(2)}</span>
+              </div>
+
+              {/* Shadows */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Sombras</span>
+                <input
+                  type="range"
+                  min="-100"
+                  max="100"
+                  value={config.adjustments.shadows ?? 0}
+                  onChange={(e) => handleAdjustmentChange('shadows', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Sombras')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.shadows ?? 0}%</span>
+              </div>
+
+              {/* Highlights */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Luces</span>
+                <input
+                  type="range"
+                  min="-100"
+                  max="100"
+                  value={config.adjustments.highlights ?? 0}
+                  onChange={(e) => handleAdjustmentChange('highlights', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Luces')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.highlights ?? 0}%</span>
+              </div>
+            </>
+          )}
+
+          {filterTab === 'color' && (
+            <>
+              {/* Saturation */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Saturación</span>
+                <input
+                  type="range"
+                  min="-100"
+                  max="100"
+                  value={config.adjustments.saturation ?? 0}
+                  onChange={(e) => handleAdjustmentChange('saturation', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Saturación')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.saturation ?? 0}%</span>
+              </div>
+
+              {/* Temperature */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Temperatura</span>
+                <input
+                  type="range"
+                  min="-100"
+                  max="100"
+                  value={config.adjustments.temperature ?? 0}
+                  onChange={(e) => handleAdjustmentChange('temperature', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Temperatura')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.temperature ?? 0}%</span>
+              </div>
+
+              {/* Posterize */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Posterizar</span>
+                <input
+                  type="range"
+                  min="1"
+                  max="16"
+                  step="1"
+                  value={(config.adjustments.posterize ?? 0) >= 2 ? config.adjustments.posterize : 1}
+                  onChange={(e) => {
+                    const raw = parseInt(e.target.value, 10);
+                    handleAdjustmentChange('posterize', raw < 2 ? 0 : raw);
+                  }}
+                  onMouseUp={() => handleAdjustmentCommit('Posterizar')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">
+                  {(config.adjustments.posterize ?? 0) >= 2 ? `${config.adjustments.posterize} niv.` : 'Off'}
+                </span>
+              </div>
+
+              {/* Invert */}
+              <div className="ds-checkbox-row">
+                <label className="ds-toggle-label">
+                  <input
+                    type="checkbox"
+                    checked={config.adjustments.invert}
+                    onChange={(e) => {
+                      handleAdjustmentChange('invert', e.target.checked);
+                      handleAdjustmentCommit('Invertir');
+                    }}
+                  />
+                  <span className="ds-toggle-custom" />
+                  <span>Invertir Valores (Negativo)</span>
+                </label>
+              </div>
+            </>
+          )}
+
+          {filterTab === 'effects' && (
+            <>
+              {/* Sharpen Strength */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Nitidez</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="200"
+                  step="5"
+                  value={config.adjustments.sharpenStrength ?? 0}
+                  onChange={(e) => handleAdjustmentChange('sharpenStrength', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Nitidez')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.sharpenStrength ?? 0}%</span>
+              </div>
+
+              {/* Sharpen Radius (only when sharpen > 0) */}
+              {(config.adjustments.sharpenStrength ?? 0) > 0 && (
+                <div className="ds-slider-row">
+                  <span className="ds-slider-label">Radio Nit.</span>
+                  <input
+                    type="range"
+                    min="0.5"
+                    max="3.0"
+                    step="0.1"
+                    value={config.adjustments.sharpenRadius ?? 1.0}
+                    onChange={(e) => handleAdjustmentChange('sharpenRadius', parseFloat(e.target.value))}
+                    onMouseUp={() => handleAdjustmentCommit('Radio de Nitidez')}
+                    className="ds-range"
+                  />
+                  <span className="ds-val-box">{(config.adjustments.sharpenRadius ?? 1.0).toFixed(1)} px</span>
+                </div>
+              )}
+
+              {/* Blur */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Desenfoque</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="10"
+                  step="0.25"
+                  value={config.adjustments.blur ?? 0}
+                  onChange={(e) => handleAdjustmentChange('blur', parseFloat(e.target.value))}
+                  onMouseUp={() => handleAdjustmentCommit('Desenfoque')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{(config.adjustments.blur ?? 0).toFixed(2)} px</span>
+              </div>
+
+              {/* Denoise */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Red. Ruido</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value={config.adjustments.denoise ?? 0}
+                  onChange={(e) => handleAdjustmentChange('denoise', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Reducción de Ruido')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.denoise ?? 0}%</span>
+              </div>
+
+              {/* Noise */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">Ruido</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value={config.adjustments.noise ?? 0}
+                  onChange={(e) => handleAdjustmentChange('noise', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('Ruido')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.noise ?? 0}%</span>
+              </div>
+            </>
+          )}
+
+          {filterTab === 'dpi' && (
+            <>
+              {/* Input DPI */}
+              <div className="ds-slider-row">
+                <span className="ds-slider-label">DPI Entrada</span>
+                <input
+                  type="range"
+                  min="72"
+                  max="600"
+                  step="1"
+                  value={config.adjustments.inputDpi ?? 150}
+                  onChange={(e) => handleAdjustmentChange('inputDpi', parseInt(e.target.value, 10))}
+                  onMouseUp={() => handleAdjustmentCommit('DPI de Entrada')}
+                  className="ds-range"
+                />
+                <span className="ds-val-box">{config.adjustments.inputDpi ?? 150}</span>
+              </div>
+
+              <div className="ds-quick-pills">
+                {[72, 150, 300, 600].map((dpi) => (
+                  <button
+                    key={dpi}
+                    type="button"
+                    className={`ds-tab-pill ${(config.adjustments.inputDpi ?? 150) === dpi ? 'active' : ''}`}
+                    onClick={() => {
+                      handleAdjustmentChange('inputDpi', dpi);
+                      handleAdjustmentCommit(`DPI: ${dpi}`);
+                    }}
+                    title={dpi === 150 ? '150 DPI (1:1 neutral)' : `Remuestrear entrada a ${dpi} DPI`}
+                  >
+                    {dpi}
+                  </button>
+                ))}
+              </div>
+
+              {/* Resample Method */}
+              <div className="ds-section-subheader" style={{ marginTop: '0.5rem' }}>
+                Método de Remuestreo
+              </div>
+              <div className="ds-tab-pills">
+                {(
+                  [
+                    { id: 'nearest', label: 'Vecino', title: 'Vecino más cercano (píxeles nítidos)' },
+                    { id: 'bilinear', label: 'Bilineal', title: 'Interpolación bilineal suave' },
+                    { id: 'preserve-details', label: 'Detalle', title: 'Preservar detalles (bordes nítidos)' },
+                  ] as const
+                ).map((method) => (
+                  <button
+                    key={method.id}
+                    type="button"
+                    className={`ds-tab-pill ${(config.adjustments.resampleMethod ?? 'nearest') === method.id ? 'active' : ''}`}
+                    onClick={() => {
+                      handleAdjustmentChange('resampleMethod', method.id);
+                      handleAdjustmentCommit(`Remuestreo: ${method.label}`);
+                    }}
+                    title={method.title}
+                  >
+                    {method.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+>>>>>>> d1c9028 (Preparar release 0.1.2)
         </div>
 
         {/* Section 5: Canal Alfa y Máscara */}

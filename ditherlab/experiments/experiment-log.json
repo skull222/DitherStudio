@@ -1,0 +1,931 @@
+{
+  "projectName": "DitherLab Visual Evaluation",
+  "createdAt": "2026-10-24T01:44:36.560Z",
+  "updatedAt": "2026-11-03T17:50:54.179Z",
+  "experiments": [
+    {
+      "id": "EXP-001-horizontal-gradient-floyd-steinberg",
+      "name": "Evaluate floyd-steinberg on horizontal-gradient",
+      "description": "Evaluation of floyd-steinberg against synthetic deterministic input horizontal-gradient",
+      "timestamp": "2026-10-24T01:44:36.514Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "floyd-steinberg"
+      },
+      "inputs": [
+        {
+          "corpusId": "horizontal-gradient",
+          "path": "corpus/reference/horizontal-gradient.png",
+          "sha256": "59fe7846e47745d0aae104993558b619bd1f7c047241e0b67b435aac873086a8",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/horizontal-gradient_floyd-steinberg.png",
+          "sha256": "ace5afc79a716b55dd080f4979be42f502617dd86fcb3e164db855f2c4ea98aa",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 84.49842834472656,
+          "r": 84.49842834472656,
+          "g": 84.49842834472656,
+          "b": 84.49842834472656
+        },
+        "rmse": {
+          "overall": 103.69232964836537,
+          "r": 103.69232964836537,
+          "g": 103.69232964836537,
+          "b": 103.69232964836537
+        },
+        "identicalRatio": 0.0078125,
+        "custom": {
+          "chiSquaredR": 64519.937978693895,
+          "chiSquaredG": 64519.937978693895,
+          "chiSquaredB": 64519.937978693895,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 10.87 ms",
+        "MAE=84.50, RMSE=103.69, Identical=0.78%"
+      ],
+      "tags": [
+        "error-diffusion",
+        "floyd-steinberg",
+        "horizontal-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-001-horizontal-gradient-floyd-steinberg",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 45.66650000000004
+    },
+    {
+      "id": "EXP-002-horizontal-gradient-bayer-8x8",
+      "name": "Evaluate bayer-8x8 on horizontal-gradient",
+      "description": "Evaluation of bayer-8x8 against synthetic deterministic input horizontal-gradient",
+      "timestamp": "2026-10-24T01:44:36.604Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "bayer-8x8"
+      },
+      "inputs": [
+        {
+          "corpusId": "horizontal-gradient",
+          "path": "corpus/reference/horizontal-gradient.png",
+          "sha256": "59fe7846e47745d0aae104993558b619bd1f7c047241e0b67b435aac873086a8",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/horizontal-gradient_bayer-8x8.png",
+          "sha256": "cc4dab89b3d853c7d18ac7c668c60ca79559b72b735d4ddbcfca3608a3abc67e",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 84.828125,
+          "r": 84.828125,
+          "g": 84.828125,
+          "b": 84.828125
+        },
+        "rmse": {
+          "overall": 104.09693499330324,
+          "r": 104.09693499330324,
+          "g": 104.09693499330324,
+          "b": 104.09693499330324
+        },
+        "identicalRatio": 0.0078125,
+        "custom": {
+          "chiSquaredR": 64519.93797169911,
+          "chiSquaredG": 64519.93797169911,
+          "chiSquaredB": 64519.93797169911,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 3.40 ms",
+        "MAE=84.83, RMSE=104.10, Identical=0.78%"
+      ],
+      "tags": [
+        "ordered",
+        "bayer-8x8",
+        "horizontal-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-002-horizontal-gradient-bayer-8x8",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 25.8904
+    },
+    {
+      "id": "EXP-003-horizontal-gradient-atkinson",
+      "name": "Evaluate atkinson on horizontal-gradient",
+      "description": "Evaluation of atkinson against synthetic deterministic input horizontal-gradient",
+      "timestamp": "2026-10-24T01:44:36.671Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "atkinson"
+      },
+      "inputs": [
+        {
+          "corpusId": "horizontal-gradient",
+          "path": "corpus/reference/horizontal-gradient.png",
+          "sha256": "59fe7846e47745d0aae104993558b619bd1f7c047241e0b67b435aac873086a8",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/horizontal-gradient_atkinson.png",
+          "sha256": "aa383eb01900f54d778415c6ce447e296e4bf53ebaefd9f1a5935a4dd1bc9175",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 76.923583984375,
+          "r": 76.923583984375,
+          "g": 76.923583984375,
+          "b": 76.923583984375
+        },
+        "rmse": {
+          "overall": 93.91759108929288,
+          "r": 93.91759108929288,
+          "g": 93.91759108929288,
+          "b": 93.91759108929288
+        },
+        "identicalRatio": 0.0078125,
+        "custom": {
+          "chiSquaredR": 64519.93802064106,
+          "chiSquaredG": 64519.93802064106,
+          "chiSquaredB": 64519.93802064106,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 8.33 ms",
+        "MAE=76.92, RMSE=93.92, Identical=0.78%"
+      ],
+      "tags": [
+        "error-diffusion",
+        "atkinson",
+        "horizontal-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-003-horizontal-gradient-atkinson",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 16.9298
+    },
+    {
+      "id": "EXP-004-radial-gradient-bayer-8x8",
+      "name": "Evaluate bayer-8x8 on radial-gradient",
+      "description": "Evaluation of bayer-8x8 against synthetic deterministic input radial-gradient",
+      "timestamp": "2026-10-24T01:44:36.755Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "bayer-8x8"
+      },
+      "inputs": [
+        {
+          "corpusId": "radial-gradient",
+          "path": "corpus/reference/radial-gradient.png",
+          "sha256": "d76b8c4d9c550ae8fabd1069f23f6ea42851dad9c5f202b895b6bdf506d01842",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/radial-gradient_bayer-8x8.png",
+          "sha256": "f24305365510848b68c1d5a54acbdec9768d4afdf63a7861fd4e91f41f8d493e",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 105.77658081054688,
+          "r": 105.77658081054688,
+          "g": 105.77658081054688,
+          "b": 105.77658081054688
+        },
+        "rmse": {
+          "overall": 116.17355635657024,
+          "r": 116.17355635657024,
+          "g": 116.17355635657024,
+          "b": 116.17355635657024
+        },
+        "identicalRatio": 0.00006103515625,
+        "custom": {
+          "chiSquaredR": 65528.00088693563,
+          "chiSquaredG": 65528.00088693563,
+          "chiSquaredB": 65528.00088693563,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 4.27 ms",
+        "MAE=105.78, RMSE=116.17, Identical=0.01%"
+      ],
+      "tags": [
+        "ordered",
+        "bayer-8x8",
+        "radial-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-004-radial-gradient-bayer-8x8",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 35.69560000000001
+    },
+    {
+      "id": "EXP-005-radial-gradient-floyd-steinberg",
+      "name": "Evaluate floyd-steinberg on radial-gradient",
+      "description": "Evaluation of floyd-steinberg against synthetic deterministic input radial-gradient",
+      "timestamp": "2026-10-24T01:44:36.827Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "floyd-steinberg"
+      },
+      "inputs": [
+        {
+          "corpusId": "radial-gradient",
+          "path": "corpus/reference/radial-gradient.png",
+          "sha256": "d76b8c4d9c550ae8fabd1069f23f6ea42851dad9c5f202b895b6bdf506d01842",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/radial-gradient_floyd-steinberg.png",
+          "sha256": "c6c474360926086ec1f2019e9d95969be8a44e90342bd49c1d9c57da7f7a9fc9",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 105.54547119140625,
+          "r": 105.54547119140625,
+          "g": 105.54547119140625,
+          "b": 105.54547119140625
+        },
+        "rmse": {
+          "overall": 115.91963700621368,
+          "r": 115.91963700621368,
+          "g": 115.91963700621368,
+          "b": 115.91963700621368
+        },
+        "identicalRatio": 0.00006103515625,
+        "custom": {
+          "chiSquaredR": 65528.00088456392,
+          "chiSquaredG": 65528.00088456392,
+          "chiSquaredB": 65528.00088456392,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 4.80 ms",
+        "MAE=105.55, RMSE=115.92, Identical=0.01%"
+      ],
+      "tags": [
+        "error-diffusion",
+        "floyd-steinberg",
+        "radial-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-005-radial-gradient-floyd-steinberg",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 27.18220000000008
+    },
+    {
+      "id": "EXP-006-circle-floyd-steinberg",
+      "name": "Evaluate floyd-steinberg on circle",
+      "description": "Evaluation of floyd-steinberg against synthetic deterministic input circle",
+      "timestamp": "2026-10-24T01:44:36.906Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "floyd-steinberg"
+      },
+      "inputs": [
+        {
+          "corpusId": "circle",
+          "path": "corpus/reference/circle.png",
+          "sha256": "a83b51de54b287c43b6a5e6ffc65365ef2a18904afe4c399d27f88594985a5e2",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/circle_floyd-steinberg.png",
+          "sha256": "a83b51de54b287c43b6a5e6ffc65365ef2a18904afe4c399d27f88594985a5e2",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 0,
+          "r": 0,
+          "g": 0,
+          "b": 0
+        },
+        "rmse": {
+          "overall": 0,
+          "r": 0,
+          "g": 0,
+          "b": 0
+        },
+        "identicalRatio": 1,
+        "custom": {
+          "chiSquaredR": 0,
+          "chiSquaredG": 0,
+          "chiSquaredB": 0,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 2.03 ms",
+        "Bit-for-bit identical to reference."
+      ],
+      "tags": [
+        "geometry",
+        "floyd-steinberg",
+        "circle"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-006-circle-floyd-steinberg",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 18.37149999999997
+    },
+    {
+      "id": "EXP-007-diagonal-edge-bayer-4x4",
+      "name": "Evaluate bayer-4x4 on diagonal-edge",
+      "description": "Evaluation of bayer-4x4 against synthetic deterministic input diagonal-edge",
+      "timestamp": "2026-10-24T01:44:36.960Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "bayer-4x4"
+      },
+      "inputs": [
+        {
+          "corpusId": "diagonal-edge",
+          "path": "corpus/reference/diagonal-edge.png",
+          "sha256": "0088301692826ce05e966f7e72bccbd3db5fcd2b449824a847ffe2de2846a2f5",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/diagonal-edge_bayer-4x4.png",
+          "sha256": "0088301692826ce05e966f7e72bccbd3db5fcd2b449824a847ffe2de2846a2f5",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 0,
+          "r": 0,
+          "g": 0,
+          "b": 0
+        },
+        "rmse": {
+          "overall": 0,
+          "r": 0,
+          "g": 0,
+          "b": 0
+        },
+        "identicalRatio": 1,
+        "custom": {
+          "chiSquaredR": 0,
+          "chiSquaredG": 0,
+          "chiSquaredB": 0,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 1.95 ms",
+        "Bit-for-bit identical to reference."
+      ],
+      "tags": [
+        "edges",
+        "bayer-4x4",
+        "diagonal-edge"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-007-diagonal-edge-bayer-4x4",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 23.249199999999973
+    },
+    {
+      "id": "EXP-008-step-wedge-floyd-steinberg",
+      "name": "Evaluate floyd-steinberg on step-wedge",
+      "description": "Evaluation of floyd-steinberg against synthetic deterministic input step-wedge",
+      "timestamp": "2026-10-24T01:44:37.026Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "floyd-steinberg"
+      },
+      "inputs": [
+        {
+          "corpusId": "step-wedge",
+          "path": "corpus/reference/step-wedge.png",
+          "sha256": "b26d450ffa476b4adc58e9312ea260a3e8ad42d2b8ef82e7f2805f605f65d811",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/step-wedge_floyd-steinberg.png",
+          "sha256": "b86c9f61525a5c020bcf410afb2e352ab890f4deb4147e939eb9c1d373c28821",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 79.14665222167969,
+          "r": 79.14665222167969,
+          "g": 79.14665222167969,
+          "b": 79.14665222167969
+        },
+        "rmse": {
+          "overall": 100.33641570500872,
+          "r": 100.33641570500872,
+          "g": 100.33641570500872,
+          "b": 100.33641570500872
+        },
+        "identicalRatio": 0.125,
+        "custom": {
+          "chiSquaredR": 50972.446084685515,
+          "chiSquaredG": 50972.446084685515,
+          "chiSquaredB": 50972.446084685515,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 3.56 ms",
+        "MAE=79.15, RMSE=100.34, Identical=12.50%"
+      ],
+      "tags": [
+        "tonal-range",
+        "floyd-steinberg",
+        "step-wedge"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-008-step-wedge-floyd-steinberg",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 30.827800000000025
+    },
+    {
+      "id": "EXP-009-color-bars-threshold",
+      "name": "Evaluate threshold on color-bars",
+      "description": "Evaluation of threshold against synthetic deterministic input color-bars",
+      "timestamp": "2026-10-24T01:44:37.104Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "threshold"
+      },
+      "inputs": [
+        {
+          "corpusId": "color-bars",
+          "path": "corpus/reference/color-bars.png",
+          "sha256": "c5b13051c99202590fe35f48150bd5aa22702b639fb0226ddb143ea73ab756f6",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/color-bars_threshold.png",
+          "sha256": "c8d2113a8a6865ff26b81a968c75198474842210ec4a15f9b77263692c882d42",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 85,
+          "r": 127.5,
+          "g": 0,
+          "b": 127.5
+        },
+        "rmse": {
+          "overall": 120.20815280171308,
+          "r": 180.31222920256963,
+          "g": 0,
+          "b": 180.31222920256963
+        },
+        "identicalRatio": 0.25,
+        "custom": {
+          "chiSquaredR": 0,
+          "chiSquaredG": 0,
+          "chiSquaredB": 0,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 5.23 ms",
+        "MAE=85.00, RMSE=120.21, Identical=25.00%"
+      ],
+      "tags": [
+        "color-quant",
+        "threshold",
+        "color-bars"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-009-color-bars-threshold",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 19.447800000000143
+    },
+    {
+      "id": "EXP-010-checkerboard-8-bayer-8x8",
+      "name": "Evaluate bayer-8x8 on checkerboard-8",
+      "description": "Evaluation of bayer-8x8 against synthetic deterministic input checkerboard-8",
+      "timestamp": "2026-10-24T01:44:37.167Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "bayer-8x8"
+      },
+      "inputs": [
+        {
+          "corpusId": "checkerboard-8",
+          "path": "corpus/reference/checkerboard-8.png",
+          "sha256": "46547c36787b43e172dbb36da8742897eff72d64bc9a024a84c17aae65d16d61",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/checkerboard-8_bayer-8x8.png",
+          "sha256": "46547c36787b43e172dbb36da8742897eff72d64bc9a024a84c17aae65d16d61",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 0,
+          "r": 0,
+          "g": 0,
+          "b": 0
+        },
+        "rmse": {
+          "overall": 0,
+          "r": 0,
+          "g": 0,
+          "b": 0
+        },
+        "identicalRatio": 1,
+        "custom": {
+          "chiSquaredR": 0,
+          "chiSquaredG": 0,
+          "chiSquaredB": 0,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 1.31 ms",
+        "Bit-for-bit identical to reference."
+      ],
+      "tags": [
+        "frequency",
+        "bayer-8x8",
+        "checkerboard-8"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-010-checkerboard-8-bayer-8x8",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 20.29910000000018
+    },
+    {
+      "id": "EXP-001-horizontal-gradient-high-density-mono",
+      "name": "Evaluate high-density-mono on horizontal-gradient",
+      "description": "Evaluation of high-density-mono against synthetic deterministic input horizontal-gradient",
+      "timestamp": "2026-11-03T17:50:53.534Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "high-density-mono"
+      },
+      "inputs": [
+        {
+          "corpusId": "horizontal-gradient",
+          "path": "corpus/reference/horizontal-gradient.png",
+          "sha256": "59fe7846e47745d0aae104993558b619bd1f7c047241e0b67b435aac873086a8",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/horizontal-gradient_high-density-mono.png",
+          "sha256": "ace5afc79a716b55dd080f4979be42f502617dd86fcb3e164db855f2c4ea98aa",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 84.49842834472656,
+          "r": 84.49842834472656,
+          "g": 84.49842834472656,
+          "b": 84.49842834472656
+        },
+        "rmse": {
+          "overall": 103.69232964836537,
+          "r": 103.69232964836537,
+          "g": 103.69232964836537,
+          "b": 103.69232964836537
+        },
+        "identicalRatio": 0.0078125,
+        "custom": {
+          "chiSquaredR": 64519.937978693895,
+          "chiSquaredG": 64519.937978693895,
+          "chiSquaredB": 64519.937978693895,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 8.42 ms",
+        "MAE=84.50, RMSE=103.69, Identical=0.78%"
+      ],
+      "tags": [
+        "specialized",
+        "high-density-mono",
+        "horizontal-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-001-horizontal-gradient-high-density-mono",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 47.78629999999998
+    },
+    {
+      "id": "EXP-002-radial-gradient-golden-tonal",
+      "name": "Evaluate golden-tonal on radial-gradient",
+      "description": "Evaluation of golden-tonal against synthetic deterministic input radial-gradient",
+      "timestamp": "2026-11-03T17:50:53.666Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "golden-tonal"
+      },
+      "inputs": [
+        {
+          "corpusId": "radial-gradient",
+          "path": "corpus/reference/radial-gradient.png",
+          "sha256": "d76b8c4d9c550ae8fabd1069f23f6ea42851dad9c5f202b895b6bdf506d01842",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/radial-gradient_golden-tonal.png",
+          "sha256": "c6c474360926086ec1f2019e9d95969be8a44e90342bd49c1d9c57da7f7a9fc9",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 105.54547119140625,
+          "r": 105.54547119140625,
+          "g": 105.54547119140625,
+          "b": 105.54547119140625
+        },
+        "rmse": {
+          "overall": 115.91963700621368,
+          "r": 115.91963700621368,
+          "g": 115.91963700621368,
+          "b": 115.91963700621368
+        },
+        "identicalRatio": 0.00006103515625,
+        "custom": {
+          "chiSquaredR": 65528.00088456392,
+          "chiSquaredG": 65528.00088456392,
+          "chiSquaredB": 65528.00088456392,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 4.91 ms",
+        "MAE=105.55, RMSE=115.92, Identical=0.01%"
+      ],
+      "tags": [
+        "specialized",
+        "golden-tonal",
+        "radial-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-002-radial-gradient-golden-tonal",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 71.31000000000006
+    },
+    {
+      "id": "EXP-003-color-bars-floyd-steinberg",
+      "name": "Evaluate floyd-steinberg on color-bars",
+      "description": "Evaluation of floyd-steinberg against synthetic deterministic input color-bars",
+      "timestamp": "2026-11-03T17:50:53.985Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "floyd-steinberg"
+      },
+      "inputs": [
+        {
+          "corpusId": "color-bars",
+          "path": "corpus/reference/color-bars.png",
+          "sha256": "c5b13051c99202590fe35f48150bd5aa22702b639fb0226ddb143ea73ab756f6",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/color-bars_floyd-steinberg.png",
+          "sha256": "4629d8f08286999b205ed1e87c1eca2209607d013add6f225d2ce10a848e216c",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 84.83139038085938,
+          "r": 89.7418212890625,
+          "g": 51.431121826171875,
+          "b": 113.32122802734375
+        },
+        "rmse": {
+          "overall": 145.26217012472674,
+          "r": 151.27512825547674,
+          "g": 114.52046134064352,
+          "b": 169.99092077805994
+        },
+        "identicalRatio": 0.25,
+        "custom": {
+          "chiSquaredR": 0,
+          "chiSquaredG": 0,
+          "chiSquaredB": 0,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 11.17 ms",
+        "MAE=84.83, RMSE=145.26, Identical=25.00%"
+      ],
+      "tags": [
+        "retro-multicolor",
+        "floyd-steinberg",
+        "color-bars"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-003-color-bars-floyd-steinberg",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 39.03279999999995
+    },
+    {
+      "id": "EXP-004-rgb-gradient-floyd-steinberg",
+      "name": "Evaluate floyd-steinberg on rgb-gradient",
+      "description": "Evaluation of floyd-steinberg against synthetic deterministic input rgb-gradient",
+      "timestamp": "2026-11-03T17:50:54.150Z",
+      "frameworkVersion": "0.1.0",
+      "parameters": {
+        "algorithm": "floyd-steinberg"
+      },
+      "inputs": [
+        {
+          "corpusId": "rgb-gradient",
+          "path": "corpus/reference/rgb-gradient.png",
+          "sha256": "07ae8645d44ccc4ca105665616efb9323ca0ce38ac2cde1b80f8cb35dfaddb37",
+          "provenance": "synthetic-corpus",
+          "sourceDescription": "Deterministic DitherLab synthetic benchmark"
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Dithered output",
+          "path": "corpus/generated/rgb-gradient_floyd-steinberg.png",
+          "sha256": "30c7702a399b84b905ca34564b9d8c9c9eb1cc6c242337eb67c0c630bd0d7c31",
+          "producedBy": "ditherlab-engine"
+        }
+      ],
+      "results": {
+        "mae": {
+          "overall": 65.87259928385417,
+          "r": 67.7027587890625,
+          "g": 51.235748291015625,
+          "b": 78.67929077148438
+        },
+        "rmse": {
+          "overall": 114.1789319123189,
+          "r": 116.96121642433845,
+          "g": 97.3695972594063,
+          "b": 128.20598205321198
+        },
+        "identicalRatio": 0.00390625,
+        "custom": {
+          "chiSquaredR": 16687.571133547328,
+          "chiSquaredG": 16687.571133547328,
+          "chiSquaredB": 16843.06402454138,
+          "totalPixels": 65536
+        }
+      },
+      "observations": [
+        "Executed via stub in 5.77 ms",
+        "MAE=65.87, RMSE=114.18, Identical=0.39%"
+      ],
+      "tags": [
+        "retro-multicolor",
+        "floyd-steinberg",
+        "rgb-gradient"
+      ],
+      "status": "completed",
+      "reproducibility": {
+        "command": "npm run run-experiment -- --id EXP-004-rgb-gradient-floyd-steinberg",
+        "version": "0.1.0",
+        "platform": "win32",
+        "nodeVersion": "v24.22.1",
+        "deterministic": true
+      },
+      "durationMs": 27.56230000000005
+    }
+  ]
+}

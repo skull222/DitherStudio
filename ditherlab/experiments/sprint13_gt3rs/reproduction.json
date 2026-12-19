@@ -1,0 +1,292 @@
+{
+  "source": {
+    "path": "ditherlab/assets/reference/porshe.jpg",
+    "format": "JPEG",
+    "width": 640,
+    "height": 1137,
+    "aspectRatio": "640:1137",
+    "sha256": "81DC25D8B2849C066373524A7791EF2D077BB9D6AF12DD0FE0CCD16329025969",
+    "sourceModified": false
+  },
+  "engine": "Golden Tonal",
+  "backend": "Rust native public dither()",
+  "results": [
+    {
+      "name": "continuous-baseline",
+      "output": "continuous-baseline.png",
+      "config": "continuous-baseline.config.json",
+      "dimensions": {
+        "width": 640,
+        "height": 1137
+      },
+      "elapsedMs": 58.639,
+      "pixelSha256": "A172E90C3302491AFCB67E7B79109A27F2B62140E777C51695C03C75BD49D284",
+      "matchesPriorOutputByteForByte": true,
+      "measurements": {
+        "uniqueRgbColors": 533,
+        "meanLuminance8Bit": 187.648,
+        "luminanceP05": 45,
+        "luminanceP50": 212,
+        "luminanceP95": 212,
+        "exactDeepBlackPixels": 22385
+      },
+      "priorOutput": "../gt3rs_golden/continuous-baseline.png",
+      "roiPixelSha256": {
+        "white-body-panels": "40DAB774619E6F80AF492355D1D865274C6D467080C813BE25DE349626D5DC4D",
+        "hood-area-carbon-not-distinct": "96ECA98F728D318B482B2677CD1F0706F2DE2588BDE4FFC17F49C04D3FA71FB8",
+        "headlights": "1FD79DC3299BE32A4ED2731DB81117F03A259B23B5C40D0360E8DE67B048E12B",
+        "front-grille": "31F29495769FC362D17F0B675BA986402064F5325CB91920FF7D03BA4D67D75F",
+        "windshield": "30D4E2391C557933725299472179AC571A1AF1BBC3DD31F4B5DB590E63E31661",
+        "background-typography": "ABDF3E7C4249849AEFBD7AA17EEEEF4FC9E86B589D3465D264C0CC9745AE17E2",
+        "floor-reflections": "73349E964A0A0DB46FC4D52B8423FAF3F47D706CCE960DD1890C529C8795D636",
+        "door-decals-no-clear-gt3rs-text": "FB6E5B72AF670675030E40BB73E76B0AB23964E04006CACEAC755D978B8B4007"
+      },
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "genericLevels": 2
+    },
+    {
+      "name": "gamma-continuous-0-80",
+      "output": "gamma-continuous-0-80.png",
+      "config": "gamma-continuous-0-80.config.json",
+      "dimensions": {
+        "width": 640,
+        "height": 1137
+      },
+      "elapsedMs": 103.904,
+      "pixelSha256": "0511320BF6B45278A7DDB2EF503CE7A328C35F5336FF85882E82C7647046B096",
+      "matchesPriorOutputByteForByte": true,
+      "measurements": {
+        "uniqueRgbColors": 535,
+        "meanLuminance8Bit": 184.817,
+        "luminanceP05": 32,
+        "luminanceP50": 212,
+        "luminanceP95": 212,
+        "exactDeepBlackPixels": 22895
+      },
+      "priorOutput": "../gt3rs_golden/gamma-continuous-0-80.png",
+      "roiPixelSha256": {
+        "white-body-panels": "408D2385DA4A20A28F061E69379E7156F78911DEA0E7EAC6F4045D7ECE58308C",
+        "hood-area-carbon-not-distinct": "4E50E4C12B26AC269C8B1A77DA88A9D80DB43EA1BEFD53D0606F5AE56A329E9F",
+        "headlights": "7D09F7E20C787B651926C7490D3680BC5BA81D5BBB4D8C85CCB148EC23658577",
+        "front-grille": "0026F5CD9194735100B50CB0AC3E750497CC8AFFF3839FE730E3B90757E04FC3",
+        "windshield": "07F32E07A563BD047DF7CE26A8E9D32DA3D073A6835B2D93ECB94DB76623E9EC",
+        "background-typography": "79ED7C4CB37D5733711346D9D850A081D798E9C779932F7DDC09390CD32A7A18",
+        "floor-reflections": "A03DB578C4D307AB1DBB155E1C98EBC32C1D4928D9476ABC91CD3F8EB554D217",
+        "door-decals-no-clear-gt3rs-text": "4D7D400B3F2EDD322B85BE9C29C9BD8ACC441116B3EB352B25405A08AC4C2DC9"
+      },
+      "goldenTonalConfig": {
+        "mode": "continuous",
+        "gamma": 0.8,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "genericLevels": 2
+    },
+    {
+      "name": "discrete-baseline",
+      "output": "discrete-baseline.png",
+      "config": "discrete-baseline.config.json",
+      "dimensions": {
+        "width": 640,
+        "height": 1137
+      },
+      "elapsedMs": 38.819,
+      "pixelSha256": "2AB5268499CCA47C82A1A589E99080EBB055849A32F919D36593A9FCA78941FD",
+      "matchesPriorOutputByteForByte": true,
+      "measurements": {
+        "uniqueRgbColors": 474,
+        "meanLuminance8Bit": 184.725,
+        "luminanceP05": 13,
+        "luminanceP50": 213,
+        "luminanceP95": 213,
+        "exactDeepBlackPixels": 37318
+      },
+      "priorOutput": "../gt3rs_golden/discrete-baseline.png",
+      "roiPixelSha256": {
+        "white-body-panels": "30A33225CFE46FBA62BD1DEF8CC953A251499566CBF21AE6E668314657706E02",
+        "hood-area-carbon-not-distinct": "4B91579BE728EC8FF9FB659DEA5271884DE4B286CC28A841A85340DC63CAB256",
+        "headlights": "2B506811A80D36EDD7CF58A84713968A95F37D4A4E465B7C7E2F5BE8A756ECD3",
+        "front-grille": "7A8D1964F512C5718092E2EFEE8F229B751416618BF5EF39598B665E5A5ED927",
+        "windshield": "895AFBD8CD27FFBA05FCE7E4AD79DA7903BF90B62E3FAD9E5936EE90680D2D29",
+        "background-typography": "7F78B014EDD0E685E947580FF9E62E16DFBA51897EB62812D2A25413E27FF99F",
+        "floor-reflections": "373E16D88F180B108E66B00DC53A67B2A6A77E7ABECD6E360EE1F49D9018DFDB",
+        "door-decals-no-clear-gt3rs-text": "4EA8FEA9DD50C01A93FB6846D786872EB19BED1A5CE531FC782B6CDEDD839DFB"
+      },
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "genericLevels": 2
+    },
+    {
+      "name": "ink-density-discrete-0-85",
+      "output": "ink-density-discrete-0-85.png",
+      "config": "ink-density-discrete-0-85.config.json",
+      "dimensions": {
+        "width": 640,
+        "height": 1137
+      },
+      "elapsedMs": 46.158,
+      "pixelSha256": "FB827FD434E9F40B355784E39024A8FAF01BF9100188CEF0CD78284044563436",
+      "matchesPriorOutputByteForByte": true,
+      "measurements": {
+        "uniqueRgbColors": 346,
+        "meanLuminance8Bit": 153.852,
+        "luminanceP05": 13,
+        "luminanceP50": 172,
+        "luminanceP95": 172,
+        "exactDeepBlackPixels": 39298
+      },
+      "priorOutput": "../gt3rs_golden/ink-density-discrete-0-85.png",
+      "roiPixelSha256": {
+        "white-body-panels": "1F3FF7D495BC28F220BC5EB67F05F1FCE159BED2CCDDCBC7607E8F7C4F484E61",
+        "hood-area-carbon-not-distinct": "4ED02082B598CA598588AD40A6DB26DFEAD50B63C1741F292F64F6FD38F2BF02",
+        "headlights": "D9BD469A226E1ECEB57FE7C5AC78420F420FD9BE4EDBB070B0BCCF6E4C514203",
+        "front-grille": "01597DE86F563699125D00CBFB04F5AE162678B978BAB5E205531F2AFBECC291",
+        "windshield": "052157723D671EA58A99E319D9AC77CEC778A5F219DD7AE1F73DBFB0E8CE1185",
+        "background-typography": "FB9547B79955E886A18DE43A35BA84AF24F3CB8E91CF46D7C91CB8839E4F999E",
+        "floor-reflections": "36C4B58462474D71632737248DE9182566C27B1D10C7BAD71C8C2DF46E9EA02C",
+        "door-decals-no-clear-gt3rs-text": "3E6BA15C7E4E2138D2094B84F9D2CB103DCBA5A996E5C72F1BDACFB3B10BBC09"
+      },
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1,
+        "ink_density": 0.85,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "genericLevels": 2
+    },
+    {
+      "name": "contrast-discrete-1-20",
+      "output": "contrast-discrete-1-20.png",
+      "config": "contrast-discrete-1-20.config.json",
+      "dimensions": {
+        "width": 640,
+        "height": 1137
+      },
+      "elapsedMs": 42.156,
+      "pixelSha256": "041B72A6E190B4D24B320124CE8CD87D2ADAE9F058EFDA3296A2C865AFE2EDCD",
+      "matchesPriorOutputByteForByte": true,
+      "measurements": {
+        "uniqueRgbColors": 451,
+        "meanLuminance8Bit": 187.223,
+        "luminanceP05": 13,
+        "luminanceP50": 213,
+        "luminanceP95": 213,
+        "exactDeepBlackPixels": 42383
+      },
+      "priorOutput": "../gt3rs_golden/contrast-discrete-1-20.png",
+      "roiPixelSha256": {
+        "white-body-panels": "0B7D73869603B34314D2490341CC3F484E4648A81870E5E6F361841C27AC8F61",
+        "hood-area-carbon-not-distinct": "B8B09C6092854008487B489BFAF8FBAA0500F82144CB7B2BA8BD1B1710BFF515",
+        "headlights": "3EF876D9FE74EDFD157B61B7DCF295D3438A6167C2D9782D8A61FFCF9EAAF244",
+        "front-grille": "81DA68299EAC45DC1ADEB8D5795A3DB04731A0B8A032DC3519283D31B52E9687",
+        "windshield": "756604B51965D131B7F12F680394CC4CEB5B3DFBB4B8F5B3EFFC59D8EDA111BB",
+        "background-typography": "03AA7271A86DEF0BA45363832ACFA3B0898C16B8209210D6D6B8A96DEFA40509",
+        "floor-reflections": "00171DAFFA5048F439A53E8870DACA7121BCC91712AB6AA99FC681DB728EF09E",
+        "door-decals-no-clear-gt3rs-text": "3ECC6744492B5AAE962C37D87D1FC87B5E3A228E6A2FD99D495C21D1D11074A1"
+      },
+      "goldenTonalConfig": {
+        "mode": "discrete",
+        "gamma": 1,
+        "contrast": 1.2,
+        "ink_density": 1,
+        "shadow_depth": 0.08,
+        "highlight_intensity": 1,
+        "metallic_response": 1,
+        "transition_width": 0.04
+      },
+      "genericLevels": 2
+    }
+  ],
+  "originalMeasurements": {
+    "uniqueRgbColors": 39543,
+    "meanLuminance8Bit": 220.883,
+    "luminanceP05": 49,
+    "luminanceP50": 254,
+    "luminanceP95": 254,
+    "exactDeepBlackPixels": 0
+  },
+  "allOutputsMatchPriorByteForByte": true,
+  "regions": [
+    {
+      "name": "white-body-panels",
+      "x": 230,
+      "y": 610,
+      "width": 380,
+      "height": 190
+    },
+    {
+      "name": "hood-area-carbon-not-distinct",
+      "x": 250,
+      "y": 590,
+      "width": 290,
+      "height": 125
+    },
+    {
+      "name": "headlights",
+      "x": 265,
+      "y": 610,
+      "width": 325,
+      "height": 105
+    },
+    {
+      "name": "front-grille",
+      "x": 325,
+      "y": 690,
+      "width": 275,
+      "height": 105
+    },
+    {
+      "name": "windshield",
+      "x": 195,
+      "y": 555,
+      "width": 270,
+      "height": 105
+    },
+    {
+      "name": "background-typography",
+      "x": 65,
+      "y": 345,
+      "width": 510,
+      "height": 270
+    },
+    {
+      "name": "floor-reflections",
+      "x": 25,
+      "y": 770,
+      "width": 590,
+      "height": 150
+    },
+    {
+      "name": "door-decals-no-clear-gt3rs-text",
+      "x": 110,
+      "y": 650,
+      "width": 150,
+      "height": 155
+    }
+  ]
+}

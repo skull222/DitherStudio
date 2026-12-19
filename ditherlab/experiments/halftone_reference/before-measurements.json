@@ -1,0 +1,24 @@
+{
+  "source": "ditherlab/assets/reference/porshe.jpg",
+  "sourceSha256": "81DC25D8B2849C066373524A7791EF2D077BB9D6AF12DD0FE0CCD16329025969",
+  "width": 640,
+  "height": 1137,
+  "aspectRatio": "640:1137",
+  "configuration": {
+    "type": "dot",
+    "frequency": 10,
+    "angle": 45,
+    "intensity": 1,
+    "dotShape": "circle",
+    "aspectRatio": 1,
+    "minRadius": 0,
+    "maxRadius": 0.7071067811865476
+  },
+  "colorMode": "mono",
+  "levels": 2,
+  "alpha": "preserve",
+  "luminanceModel": "bt601",
+  "engine": "TypeScript production Dot Halftone",
+  "elapsedMs": 129.539,
+  "rgbaSha256": "25E680AFC83CF3440A4F25A6162A4DD887ACCFC3C56D8D3A72F2D7622CA174D1"
+}

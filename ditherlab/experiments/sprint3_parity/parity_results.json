@@ -1,0 +1,431 @@
+[
+  {
+    "image": "horizontal-gradient",
+    "algo": "dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "horizontal-gradient",
+    "algo": "dot (ellipse)",
+    "angle": 22.5,
+    "freq": 12,
+    "intensity": 1.25,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "horizontal-gradient",
+    "algo": "line (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "horizontal-gradient",
+    "algo": "line (circle)",
+    "angle": 0,
+    "freq": 8,
+    "intensity": 0.75,
+    "totalPixels": 65536,
+    "diffPixels": 128,
+    "percentDiff": 0.1953125,
+    "mae": 0.498046875,
+    "rmse": 11.269514325160602,
+    "maxDiffChannel": 255,
+    "diffCoordsSample": [
+      {
+        "x": 85,
+        "y": 2,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 170,
+        "y": 3,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 170,
+        "y": 5,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 85,
+        "y": 6,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 85,
+        "y": 10,
+        "ts": 0,
+        "rust": 255
+      }
+    ]
+  },
+  {
+    "image": "horizontal-gradient",
+    "algo": "clustered-dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "horizontal-gradient",
+    "algo": "clustered-dot (circle)",
+    "angle": 15,
+    "freq": 12,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "radial-gradient",
+    "algo": "dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "radial-gradient",
+    "algo": "dot (ellipse)",
+    "angle": 22.5,
+    "freq": 12,
+    "intensity": 1.25,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "radial-gradient",
+    "algo": "line (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "radial-gradient",
+    "algo": "line (circle)",
+    "angle": 0,
+    "freq": 8,
+    "intensity": 0.75,
+    "totalPixels": 65536,
+    "diffPixels": 190,
+    "percentDiff": 0.2899169921875,
+    "mae": 0.739288330078125,
+    "rmse": 13.730204811652369,
+    "maxDiffChannel": 255,
+    "diffCoordsSample": [
+      {
+        "x": 101,
+        "y": 10,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 102,
+        "y": 10,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 103,
+        "y": 10,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 152,
+        "y": 10,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 153,
+        "y": 10,
+        "ts": 0,
+        "rust": 255
+      }
+    ]
+  },
+  {
+    "image": "radial-gradient",
+    "algo": "clustered-dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "radial-gradient",
+    "algo": "clustered-dot (circle)",
+    "angle": 15,
+    "freq": 12,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "diagonal-edge",
+    "algo": "dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "diagonal-edge",
+    "algo": "dot (ellipse)",
+    "angle": 22.5,
+    "freq": 12,
+    "intensity": 1.25,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "diagonal-edge",
+    "algo": "line (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "diagonal-edge",
+    "algo": "line (circle)",
+    "angle": 0,
+    "freq": 8,
+    "intensity": 0.75,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "diagonal-edge",
+    "algo": "clustered-dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "diagonal-edge",
+    "algo": "clustered-dot (circle)",
+    "angle": 15,
+    "freq": 12,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "portrait",
+    "algo": "dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "portrait",
+    "algo": "dot (ellipse)",
+    "angle": 22.5,
+    "freq": 12,
+    "intensity": 1.25,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "portrait",
+    "algo": "line (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "portrait",
+    "algo": "line (circle)",
+    "angle": 0,
+    "freq": 8,
+    "intensity": 0.75,
+    "totalPixels": 65536,
+    "diffPixels": 89,
+    "percentDiff": 0.13580322265625,
+    "mae": 0.3462982177734375,
+    "rmse": 9.397129643259508,
+    "maxDiffChannel": 255,
+    "diffCoordsSample": [
+      {
+        "x": 165,
+        "y": 19,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 167,
+        "y": 21,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 174,
+        "y": 29,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 180,
+        "y": 37,
+        "ts": 0,
+        "rust": 255
+      },
+      {
+        "x": 183,
+        "y": 43,
+        "ts": 0,
+        "rust": 255
+      }
+    ]
+  },
+  {
+    "image": "portrait",
+    "algo": "clustered-dot (circle)",
+    "angle": 45,
+    "freq": 16,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  },
+  {
+    "image": "portrait",
+    "algo": "clustered-dot (circle)",
+    "angle": 15,
+    "freq": 12,
+    "intensity": 1,
+    "totalPixels": 65536,
+    "diffPixels": 0,
+    "percentDiff": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxDiffChannel": 0,
+    "diffCoordsSample": []
+  }
+]

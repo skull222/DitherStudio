@@ -1,0 +1,129 @@
+warning: unused imports: `Algorithm`, `ColorMode`, `DitherError`, `DitherParams`, `Palette`, and `dither`
+ --> tests\background_separation_tests.rs:2:30
+  |
+2 |     apply_high_density_mono, dither, Algorithm, AlphaMode, ColorMode, DitherError, DitherParams,
+  |                              ^^^^^^  ^^^^^^^^^             ^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^
+3 |     ImageBuffer, LuminanceModel, Palette,
+  |                                  ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `GoldenTonalConfig`, `GoldenTonalMode`, and `GoldenTonal`
+ --> tests\background_separation_tests.rs:6:35
+  |
+6 | use dither_engine::golden_tonal::{GoldenTonal, GoldenTonalConfig, GoldenTonalMode};
+  |                                   ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: `dither-engine` (test "background_separation_tests") generated 2 warnings (run `cargo fix --test "background_separation_tests" -p dither-engine` to apply 2 suggestions)
+warning: unused import: `DitherError`
+ --> tests\median_cut_tests.rs:1:30
+  |
+1 | use dither_engine::{Palette, DitherError};
+  |                              ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `dither-engine` (test "median_cut_tests") generated 1 warning (run `cargo fix --test "median_cut_tests" -p dither-engine` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running unittests src\lib.rs (ditherlab\rust-engine\target\debug\deps\dither_engine-91169f345a94edef.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\background_separation_tests.rs (ditherlab\rust-engine\target\debug\deps\background_separation_tests-9fad5a96895c3df2.exe)
+
+running 3 tests
+test test_hd_mono_background_with_accidental_ink ... ok
+test test_hd_mono_completely_separated_background ... ok
+test test_hd_mono_smooth_blending_gradient ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\corpus_tests.rs (ditherlab\rust-engine\target\debug\deps\corpus_tests-acea75b4a7da283d.exe)
+
+running 12 tests
+test test_alpha_preservation_and_masking ... ok
+test test_checkerboard_exact_pattern ... ok
+test test_fixed_palette_quantization ... ok
+test test_determinism_identical_results ... ok
+test test_mathematical_equivalence_with_reference ... ok
+test test_multilevel_grayscale_quantization ... ok
+test test_original_buffer_immutability ... ok
+test test_parameter_and_dimension_validation ... ok
+test test_floyd_steinberg_energy_preservation ... ok
+test test_rust_preprocessing_adjustments ... ok
+test test_rust_pattern_scale_factors ... ok
+test test_solid_black_and_white_boundaries ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\golden_tonal_tests.rs (ditherlab\rust-engine\target\debug\deps\golden_tonal_tests-d90979114e0b99f1.exe)
+
+running 6 tests
+test continuous_mode_keeps_legacy_output ... ok
+test invalid_configuration_is_rejected_and_old_json_uses_defaults ... ok
+test public_and_tauri_apis_propagate_golden_configuration ... ok
+test tauri_configuration_json_round_trips_every_golden_setting ... ok
+test zero_transition_width_preserves_discrete_thresholds ... ok
+test discrete_transition_width_reduces_threshold_jumps ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\halftone_clustered_tests.rs (ditherlab\rust-engine\target\debug\deps\halftone_clustered_tests-f35cf72ea8bb1bfa.exe)
+
+running 6 tests
+test test_clustered_dot_angles_rotation ... ok
+test test_clustered_dot_determinism ... ok
+test test_clustered_dot_checkerboard_symmetry_at_mid_gray ... ok
+test test_clustered_dot_extreme_tones ... ok
+test test_clustered_dot_monotonic_cluster_growth ... ok
+test test_clustered_dot_rectangular_dimensions ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\halftone_line_tests.rs (ditherlab\rust-engine\target\debug\deps\halftone_line_tests-d64b24215d16c768.exe)
+
+running 5 tests
+test test_line_halftone_angles_and_orientation ... ok
+test test_line_halftone_luminance_thickness_modulation ... ok
+test test_line_halftone_max_thickness_behavior ... ok
+test test_line_halftone_phase_control ... ok
+test test_line_halftone_rectangular_dimensions ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\halftone_tests.rs (ditherlab\rust-engine\target\debug\deps\halftone_tests-e13dcb8f7ba60a40.exe)
+
+running 7 tests
+test test_halftone_dot_alpha_handling ... ok
+test test_halftone_dot_determinism ... ok
+test test_halftone_dot_exact_geometric_coordinates ... ok
+test test_halftone_dot_monotonic_luminance_growth ... ok
+test test_halftone_dot_rectangular_dimension_preservation ... ok
+test test_halftone_dot_rotation_angles ... ok
+test test_halftone_dot_uniformity_on_flat_tone ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\high_density_tests.rs (ditherlab\rust-engine\target\debug\deps\high_density_tests-17acf3e67d3a26af.exe)
+
+running 2 tests
+test test_high_density_mono_ink_colors_and_background ... ok
+test test_high_density_mono_tonal_preservation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\median_cut_tests.rs (ditherlab\rust-engine\target\debug\deps\median_cut_tests-86012afb7aeebd52.exe)
+
+running 1 test
+test test_median_cut_quantization_sizes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests dither_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

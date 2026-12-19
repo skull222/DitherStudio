@@ -1,0 +1,41 @@
+{
+  "source": "ditherlab/assets/reference/porshe.jpg",
+  "sourceSha256": "81DC25D8B2849C066373524A7791EF2D077BB9D6AF12DD0FE0CCD16329025969",
+  "width": 640,
+  "height": 1137,
+  "aspectRatio": "640:1137",
+  "configuration": {
+    "type": "dot",
+    "frequency": 10,
+    "angle": 45,
+    "intensity": 1,
+    "dotShape": "circle",
+    "aspectRatio": 1,
+    "minRadius": 0,
+    "maxRadius": 0.7071067811865476
+  },
+  "colorMode": "mono",
+  "levels": 2,
+  "alpha": "preserve",
+  "luminanceModel": "bt601",
+  "engine": "TypeScript production Dot Halftone with area-calibrated round-dot sizing",
+  "elapsedMs": 218.176,
+  "rgbaSha256": "B5AC6873B37A3A389CF6DB95A5390D843F5F3B7FDCECAF479F1EA62AC7E0C2F9",
+  "flatToneCoverageChecks": {
+    "64": {
+      "expectedInkArea": 0.74902,
+      "actualInkArea": 0.74426,
+      "absoluteError": 0.00476
+    },
+    "128": {
+      "expectedInkArea": 0.49804,
+      "actualInkArea": 0.495,
+      "absoluteError": 0.00304
+    },
+    "192": {
+      "expectedInkArea": 0.24706,
+      "actualInkArea": 0.24731,
+      "absoluteError": 0.00026
+    }
+  }
+}

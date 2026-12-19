@@ -121,9 +121,99 @@ describe('DitherStudio Image Engine Test Suite', () => {
       });
       expect(adjusted[0]).toBeGreaterThan(testRgba[0]);
     });
+<<<<<<< HEAD
   });
 
   describe('Dither Algorithms', () => {
+=======
+
+    it('applies exposure, shadows, highlights, saturation, temperature, and posterize', () => {
+      const rgbPixel = new Uint8Array([180, 100, 60, 255]);
+
+      const exposed = applyAdjustments(rgbPixel, {
+        brightness: 0,
+        contrast: 0,
+        gamma: 1.0,
+        invert: false,
+        exposure: 1.0,
+      });
+      expect(exposed[0]).toBe(255);
+      expect(exposed[1]).toBe(200);
+      expect(exposed[3]).toBe(255);
+
+      const desaturated = applyAdjustments(rgbPixel, {
+        brightness: 0,
+        contrast: 0,
+        gamma: 1.0,
+        invert: false,
+        saturation: -100,
+      });
+      expect(desaturated[0]).toBe(desaturated[1]);
+      expect(desaturated[1]).toBe(desaturated[2]);
+
+      const warmed = applyAdjustments(rgbPixel, {
+        brightness: 0,
+        contrast: 0,
+        gamma: 1.0,
+        invert: false,
+        temperature: 50,
+      });
+      expect(warmed[0]).toBeGreaterThan(rgbPixel[0]);
+      expect(warmed[2]).toBeLessThan(rgbPixel[2]);
+
+      const posterized = applyAdjustments(new Uint8Array([30, 120, 220, 255]), {
+        brightness: 0,
+        contrast: 0,
+        gamma: 1.0,
+        invert: false,
+        posterize: 2,
+      });
+      expect(posterized[0]).toBe(0);
+      expect(posterized[1]).toBe(0);
+      expect(posterized[2]).toBe(255);
+    });
+  });
+
+  describe('Dither Algorithms', () => {
+    it('renders bitmap bars and responds to angle and cross-screen settings', () => {
+      const rgba = new Uint8Array(8 * 8 * 4);
+      for (let i = 0; i < rgba.length; i += 4) {
+        rgba[i] = 96;
+        rgba[i + 1] = 96;
+        rgba[i + 2] = 96;
+        rgba[i + 3] = 255;
+      }
+      const options = {
+        width: 8,
+        height: 8,
+        rgba,
+        algorithm: 'bitmap-bars' as const,
+        levels: 2,
+        colorMode: 'mono' as const,
+        alphaConfig: { mode: 'preserve' as const, threshold: 128 },
+        luminanceModel: 'bt601' as const,
+        bitmapBarsConfig: {
+          spacing: 4,
+          thickness: 0,
+          angle: 0,
+          contrast: 1,
+          threshold: 128,
+          style: 'parallel' as const,
+          invert: false,
+        },
+      };
+
+      const horizontal = processDither(options);
+      const crossed = processDither({
+        ...options,
+        bitmapBarsConfig: { ...options.bitmapBarsConfig, style: 'cross' },
+      });
+
+      expect(horizontal).not.toEqual(crossed);
+      expect(new Set(horizontal.filter((_, index) => index % 4 === 0)).size).toBeGreaterThan(1);
+    });
+
+>>>>>>> d1c9028 (Preparar release 0.1.2)
     it('executes Floyd–Steinberg error diffusion deterministically', () => {
       const out1 = processDither({
         width: w,
@@ -427,4 +517,110 @@ describe('DitherStudio Image Engine Test Suite', () => {
       }
     });
   });
+<<<<<<< HEAD
+=======
+
+  describe('Predefined palettes & hand-made gradients across all effects', () => {
+    const createColorGradient = (width: number, height: number): Uint8Array => {
+      const rgba = new Uint8Array(width * height * 4);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const i = (y * width + x) * 4;
+          rgba[i] = Math.round((x / (width - 1)) * 255);
+          rgba[i + 1] = Math.round((y / (height - 1)) * 255);
+          rgba[i + 2] = Math.round(((width - 1 - x) / (width - 1)) * 255);
+          rgba[i + 3] = 255;
+        }
+      }
+      return rgba;
+    };
+
+    const effects: DitherConfig['algorithm'][] = [
+      'floyd-steinberg',
+      'bayer-4x4',
+      'threshold',
+      'ascii',
+      'crt-scanline',
+      'fm-contour',
+      'print-ink',
+      'golden-tonal',
+      'halftone-dot',
+      'halftone-line',
+      'halftone-clustered',
+      'halftone-cross-hatch',
+      'halftone-stochastic',
+      'halftone-xerox-grain',
+      'halftone-rosette',
+    ];
+
+    it('applies predefined palettes and custom gradients across every effect', () => {
+      const presetPalette = getPaletteById('cyberpunk-neon')!.colors;
+      const customGradient = generateMultiStopGradientPalette(
+        [
+          [12, 18, 48],
+          [220, 40, 120],
+          [250, 220, 110],
+        ],
+        6,
+      );
+      const rgba = createColorGradient(60, 56);
+
+      for (const algorithm of effects) {
+        const outPreset = processDither({
+          width: 60,
+          height: 56,
+          rgba,
+          algorithm,
+          levels: 8,
+          colorMode: 'indexed',
+          palette: presetPalette,
+          alphaConfig: { mode: 'preserve', threshold: 128 },
+          luminanceModel: 'bt601',
+          asciiConfig: {
+            style: 'classic',
+            cellSize: 1,
+            edges: false,
+            weight: 1,
+            invert: false,
+            inkColor: '#000000',
+            backgroundColor: '#ffffff',
+            customText: ' .:-=+*#%@',
+          },
+        });
+        const presetColors = new Set<string>();
+        for (let i = 0; i < outPreset.length; i += 4) {
+          presetColors.add(`${outPreset[i]},${outPreset[i + 1]},${outPreset[i + 2]}`);
+        }
+        expect(presetColors.size).toBeGreaterThanOrEqual(3);
+
+        const outGradient = processDither({
+          width: 60,
+          height: 56,
+          rgba,
+          algorithm,
+          levels: 8,
+          colorMode: 'indexed',
+          palette: customGradient,
+          alphaConfig: { mode: 'preserve', threshold: 128 },
+          luminanceModel: 'bt601',
+          asciiConfig: {
+            style: 'classic',
+            cellSize: 1,
+            edges: false,
+            weight: 1,
+            invert: false,
+            inkColor: '#000000',
+            backgroundColor: '#ffffff',
+            customText: ' .:-=+*#%@',
+          },
+        });
+        const gradientColors = new Set<string>();
+        for (let i = 0; i < outGradient.length; i += 4) {
+          gradientColors.add(`${outGradient[i]},${outGradient[i + 1]},${outGradient[i + 2]}`);
+        }
+        expect(gradientColors.size).toBeGreaterThanOrEqual(3);
+      }
+    });
+  });
+>>>>>>> d1c9028 (Preparar release 0.1.2)
 });

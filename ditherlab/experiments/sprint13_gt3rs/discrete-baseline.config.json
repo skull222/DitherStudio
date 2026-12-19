@@ -1,0 +1,26 @@
+{
+  "source": "ditherlab/assets/reference/porshe.jpg",
+  "sourceSha256": "81DC25D8B2849C066373524A7791EF2D077BB9D6AF12DD0FE0CCD16329025969",
+  "dimensions": {
+    "width": 640,
+    "height": 1137
+  },
+  "backend": "Rust native public dither() via golden_tonal_pipeline_render example",
+  "engine": "Golden Tonal",
+  "genericLevels": 2,
+  "colorMode": "tonal",
+  "alphaMode": "preserve",
+  "luminanceModel": "bt601",
+  "patternScale": 1,
+  "adjustments": null,
+  "goldenTonalConfig": {
+    "mode": "discrete",
+    "gamma": 1,
+    "contrast": 1,
+    "ink_density": 1,
+    "shadow_depth": 0.08,
+    "highlight_intensity": 1,
+    "metallic_response": 1,
+    "transition_width": 0.04
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "horizontal-grayscale": {
+    "discrete-hard-baseline": {
+      "maxNeighborLuminanceStep": 64.227,
+      "durationMs": 8.724
+    },
+    "discrete-smooth-002": {
+      "maxNeighborLuminanceStep": 20.052,
+      "durationMs": 11.178
+    },
+    "discrete-smooth-004": {
+      "maxNeighborLuminanceStep": 10.169999999999995,
+      "durationMs": 9.838
+    },
+    "discrete-smooth-008": {
+      "maxNeighborLuminanceStep": 5.4410000000000025,
+      "durationMs": 16.959
+    },
+    "continuous-reference": {
+      "maxNeighborLuminanceStep": 1.7719999999999985,
+      "durationMs": 13.06
+    }
+  },
+  "vertical-grayscale": {
+    "discrete-hard-baseline": {
+      "maxNeighborLuminanceStep": 64.227,
+      "durationMs": 4.809
+    },
+    "discrete-smooth-002": {
+      "maxNeighborLuminanceStep": 20.052,
+      "durationMs": 7.692
+    },
+    "discrete-smooth-004": {
+      "maxNeighborLuminanceStep": 10.169999999999995,
+      "durationMs": 15.393
+    },
+    "discrete-smooth-008": {
+      "maxNeighborLuminanceStep": 5.4410000000000025,
+      "durationMs": 10.009
+    },
+    "continuous-reference": {
+      "maxNeighborLuminanceStep": 1.7719999999999985,
+      "durationMs": 17.86
+    }
+  },
+  "radial-grayscale": {
+    "discrete-hard-baseline": {
+      "maxNeighborLuminanceStep": 64.227,
+      "durationMs": 12.746
+    },
+    "discrete-smooth-002": {
+      "maxNeighborLuminanceStep": 20.052,
+      "durationMs": 15.308
+    },
+    "discrete-smooth-004": {
+      "maxNeighborLuminanceStep": 10.169999999999995,
+      "durationMs": 14.053
+    },
+    "discrete-smooth-008": {
+      "maxNeighborLuminanceStep": 5.4410000000000025,
+      "durationMs": 19.321
+    },
+    "continuous-reference": {
+      "maxNeighborLuminanceStep": 1.7719999999999985,
+      "durationMs": 15.458
+    }
+  },
+  "smooth-photo-like-ramp": {
+    "discrete-hard-baseline": {
+      "maxNeighborLuminanceStep": 64.227,
+      "durationMs": 12.167
+    },
+    "discrete-smooth-002": {
+      "maxNeighborLuminanceStep": 20.052,
+      "durationMs": 9.331
+    },
+    "discrete-smooth-004": {
+      "maxNeighborLuminanceStep": 10.169999999999995,
+      "durationMs": 12.701
+    },
+    "discrete-smooth-008": {
+      "maxNeighborLuminanceStep": 5.4410000000000025,
+      "durationMs": 11.946
+    },
+    "continuous-reference": {
+      "maxNeighborLuminanceStep": 1.7719999999999985,
+      "durationMs": 8.466
+    }
+  },
+  "color-gradient": {
+    "discrete-hard-baseline": {
+      "maxNeighborLuminanceStep": 64.227,
+      "durationMs": 5.261
+    },
+    "discrete-smooth-002": {
+      "maxNeighborLuminanceStep": 14.426000000000009,
+      "durationMs": 5.434
+    },
+    "discrete-smooth-004": {
+      "maxNeighborLuminanceStep": 7.512000000000008,
+      "durationMs": 6.045
+    },
+    "discrete-smooth-008": {
+      "maxNeighborLuminanceStep": 4.256,
+      "durationMs": 6.628
+    },
+    "continuous-reference": {
+      "maxNeighborLuminanceStep": 1.2990000000000066,
+      "durationMs": 8.208
+    }
+  },
+  "threshold-crossings": {
+    "discrete-hard-baseline": {
+      "maxNeighborLuminanceStep": 64.227,
+      "durationMs": 11.288
+    },
+    "discrete-smooth-002": {
+      "maxNeighborLuminanceStep": 20.052,
+      "durationMs": 7.487
+    },
+    "discrete-smooth-004": {
+      "maxNeighborLuminanceStep": 10.169999999999995,
+      "durationMs": 7.236
+    },
+    "discrete-smooth-008": {
+      "maxNeighborLuminanceStep": 5.4410000000000025,
+      "durationMs": 9.77
+    },
+    "continuous-reference": {
+      "maxNeighborLuminanceStep": 29.939999999999984,
+      "durationMs": 22.474
+    }
+  },
+  "benchmarks": {
+    "600x600": {
+      "discrete-hard-baseline": {
+        "medianMs": 14.061,
+        "samplesMs": [
+          9.634,
+          12.732,
+          14.061,
+          17.405,
+          18.222
+        ]
+      },
+      "discrete-smooth-004": {
+        "medianMs": 17.205,
+        "samplesMs": [
+          16.733,
+          17.191,
+          17.205,
+          19.432,
+          20.989
+        ]
+      },
+      "continuous-reference": {
+        "medianMs": 25.715,
+        "samplesMs": [
+          22.556,
+          24.607,
+          25.715,
+          32.969,
+          39.558
+        ]
+      }
+    },
+    "1920x1080": {
+      "discrete-hard-baseline": {
+        "medianMs": 110.815,
+        "samplesMs": [
+          81.992,
+          91.401,
+          110.815,
+          155.199,
+          207.798
+        ]
+      },
+      "discrete-smooth-004": {
+        "medianMs": 132.947,
+        "samplesMs": [
+          121.933,
+          131.876,
+          132.947,
+          145.658,
+          159.78
+        ]
+      },
+      "continuous-reference": {
+        "medianMs": 134.368,
+        "samplesMs": [
+          122.573,
+          123.236,
+          134.368,
+          136.007,
+          143.947
+        ]
+      }
+    },
+    "3840x2160": {
+      "discrete-hard-baseline": {
+        "medianMs": 373.064,
+        "samplesMs": [
+          195.734,
+          307.571,
+          373.064,
+          387.405,
+          421.45
+        ]
+      },
+      "discrete-smooth-004": {
+        "medianMs": 396.373,
+        "samplesMs": [
+          318.99,
+          320.509,
+          396.373,
+          498.145,
+          558.448
+        ]
+      },
+      "continuous-reference": {
+        "medianMs": 599.926,
+        "samplesMs": [
+          401.237,
+          524.091,
+          599.926,
+          621.993,
+          653.424
+        ]
+      }
+    }
+  }
+}

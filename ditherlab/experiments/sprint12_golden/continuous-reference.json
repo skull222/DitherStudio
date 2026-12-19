@@ -1,0 +1,10 @@
+{
+  "mode": "continuous",
+  "gamma": 1,
+  "contrast": 1,
+  "ink_density": 1,
+  "shadow_depth": 0.08,
+  "highlight_intensity": 1,
+  "metallic_response": 1,
+  "transition_width": 0.04
+}
