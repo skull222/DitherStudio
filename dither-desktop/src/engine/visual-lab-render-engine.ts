@@ -90,10 +90,7 @@ export function renderSingleVariant(
     patternScale: variant.config.patternScale,
     asciiConfig: variant.config.asciiConfig,
     halftoneConfig: variant.config.halftoneConfig,
-<<<<<<< HEAD
-=======
     bitmapBarsConfig: variant.config.bitmapBarsConfig,
->>>>>>> d1c9028 (Preparar release 0.1.2)
     tonalMapping: variant.config.tonalMapping,
   };
 

@@ -1,11 +1,9 @@
 {
   "name": "dither-desktop",
   "private": true,
-<<<<<<< HEAD
-  "version": "0.1.4",
-=======
-  "version": "0.1.2",
->>>>>>> d1c9028 (Preparar release 0.1.2)
+
+  "version": "0.1.5",
+
   "type": "module",
   "scripts": {
     "dev": "vite",

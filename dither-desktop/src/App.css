@@ -2090,8 +2090,7 @@
 .ds-toast-close:hover {
   color: var(--ds-text-primary);
 }
-<<<<<<< HEAD
-=======
+
 
 /* --------------------------------------------------------------------------
    Apple-inspired desktop workspace
@@ -2512,4 +2511,3 @@
 :root[data-theme='night'] .ds-modal-footer {
   background: var(--ds-bg-surface);
 }
->>>>>>> d1c9028 (Preparar release 0.1.2)

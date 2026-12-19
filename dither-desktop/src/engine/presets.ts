@@ -1,23 +1,17 @@
 import type { Preset, PreprocessingAdjustments } from '../types';
 
-<<<<<<< HEAD
 const BASE_ADJUSTMENTS: PreprocessingAdjustments = {
-=======
 export const DEFAULT_ADJUSTMENTS: PreprocessingAdjustments = {
->>>>>>> d1c9028 (Preparar release 0.1.2)
   brightness: 0,
   contrast: 0,
   gamma: 1.0,
   invert: false,
-<<<<<<< HEAD
-=======
   exposure: 0,
   shadows: 0,
   highlights: 0,
   saturation: 0,
   temperature: 0,
   posterize: 0,
->>>>>>> d1c9028 (Preparar release 0.1.2)
   inputDpi: 150,
   resampleMethod: 'nearest',
   sharpenStrength: 0,
@@ -27,11 +21,8 @@ export const DEFAULT_ADJUSTMENTS: PreprocessingAdjustments = {
   blur: 0,
 };
 
-<<<<<<< HEAD
-=======
 const BASE_ADJUSTMENTS: PreprocessingAdjustments = DEFAULT_ADJUSTMENTS;
 
->>>>>>> d1c9028 (Preparar release 0.1.2)
 export const BUILTIN_PRESETS: Preset[] = [
   {
     id: 'preset-classic-1bit',

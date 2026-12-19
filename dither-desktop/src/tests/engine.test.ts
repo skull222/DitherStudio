@@ -121,11 +121,9 @@ describe('DitherStudio Image Engine Test Suite', () => {
       });
       expect(adjusted[0]).toBeGreaterThan(testRgba[0]);
     });
-<<<<<<< HEAD
   });
 
   describe('Dither Algorithms', () => {
-=======
 
     it('applies exposure, shadows, highlights, saturation, temperature, and posterize', () => {
       const rgbPixel = new Uint8Array([180, 100, 60, 255]);
@@ -213,7 +211,6 @@ describe('DitherStudio Image Engine Test Suite', () => {
       expect(new Set(horizontal.filter((_, index) => index % 4 === 0)).size).toBeGreaterThan(1);
     });
 
->>>>>>> d1c9028 (Preparar release 0.1.2)
     it('executes Floyd–Steinberg error diffusion deterministically', () => {
       const out1 = processDither({
         width: w,
@@ -517,8 +514,6 @@ describe('DitherStudio Image Engine Test Suite', () => {
       }
     });
   });
-<<<<<<< HEAD
-=======
 
   describe('Predefined palettes & hand-made gradients across all effects', () => {
     const createColorGradient = (width: number, height: number): Uint8Array => {
@@ -622,5 +617,4 @@ describe('DitherStudio Image Engine Test Suite', () => {
       }
     });
   });
->>>>>>> d1c9028 (Preparar release 0.1.2)
 });

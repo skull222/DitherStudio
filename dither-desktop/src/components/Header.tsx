@@ -12,13 +12,10 @@ import {
   FlaskConical,
   Layers,
   Crosshair,
-<<<<<<< HEAD
   RefreshCw,
-=======
   Moon,
   RefreshCw,
   Sun,
->>>>>>> d1c9028 (Preparar release 0.1.2)
 } from 'lucide-react';
 import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
@@ -44,11 +41,8 @@ interface HeaderProps {
   onOpenExport: () => void;
   stats: EngineStats | null;
   isProcessing: boolean;
-<<<<<<< HEAD
-=======
   isNightMode: boolean;
   onToggleNightMode: () => void;
->>>>>>> d1c9028 (Preparar release 0.1.2)
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -69,11 +63,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenExport,
   stats,
   isProcessing,
-<<<<<<< HEAD
-=======
   isNightMode,
   onToggleNightMode,
->>>>>>> d1c9028 (Preparar release 0.1.2)
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isCheckingUpdates, setIsCheckingUpdates] = useState(false);
@@ -205,8 +196,6 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Right controls: Undo/Redo, Presets, History, Export */}
       <div className="ds-header-actions">
-<<<<<<< HEAD
-=======
         <button
           className="ds-btn ds-btn-secondary ds-theme-toggle"
           onClick={onToggleNightMode}
@@ -217,7 +206,6 @@ export const Header: React.FC<HeaderProps> = ({
           {isNightMode ? <Sun size={16} /> : <Moon size={16} />}
         </button>
 
->>>>>>> d1c9028 (Preparar release 0.1.2)
         {/* Undo / Redo */}
         <div className="ds-btn-group">
           <button

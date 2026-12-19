@@ -22,10 +22,7 @@ import type {
   HalftoneConfig,
   HalftoneDotShape,
   HalftoneType,
-<<<<<<< HEAD
-=======
   BitmapBarsConfig,
->>>>>>> d1c9028 (Preparar release 0.1.2)
   GoldenTonalConfig,
   AsciiConfig,
 } from '../types';
@@ -52,11 +49,8 @@ interface SidebarProps {
   onResetAdjustments: () => void;
 }
 
-<<<<<<< HEAD
 const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ordered' | 'Binary' | 'Halftone' | 'Golden' }[] = [
-=======
 const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ordered' | 'Binary' | 'Halftone' | 'Bitmap' | 'Golden' }[] = [
->>>>>>> d1c9028 (Preparar release 0.1.2)
   { id: 'floyd-steinberg', name: 'Floyd–Steinberg', group: 'Diffusion' },
   { id: 'atkinson', name: 'Atkinson (MacPaint)', group: 'Diffusion' },
   { id: 'jarvis-judice-ninke', name: 'Jarvis–Judice–Ninke', group: 'Diffusion' },
@@ -82,11 +76,9 @@ const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ord
   { id: 'halftone-stochastic', name: 'Stochastic / FM', group: 'Halftone' },
   { id: 'halftone-xerox-grain', name: 'Xerox Grain', group: 'Halftone' },
   { id: 'halftone-rosette', name: 'Rosette', group: 'Halftone' },
-<<<<<<< HEAD
   { id: 'golden-tonal', name: 'Golden Tonal', group: 'Golden' },
 ];
 
-=======
   { id: 'bitmap-bars', name: 'Bitmap — Barras', group: 'Bitmap' },
   { id: 'golden-tonal', name: 'Golden Tonal', group: 'Golden' },
 ];
@@ -101,7 +93,6 @@ const DEFAULT_BITMAP_BARS_CONFIG: BitmapBarsConfig = {
   invert: false,
 };
 
->>>>>>> d1c9028 (Preparar release 0.1.2)
 const DEFAULT_GOLDEN_CONFIG: GoldenTonalConfig = {
   mode: 'continuous',
   gamma: 1,
@@ -146,10 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [paletteSearch, setPaletteSearch] = useState('');
   const [paletteFilter, setPaletteFilter] = useState<(typeof PALETTE_FILTERS)[number]['id']>('all');
   const [extractionCount, setExtractionCount] = useState(8);
-<<<<<<< HEAD
-=======
   const [filterTab, setFilterTab] = useState<'tone' | 'color' | 'effects' | 'dpi'>('tone');
->>>>>>> d1c9028 (Preparar release 0.1.2)
   const asciiConfig = { ...DEFAULT_ASCII_CONFIG, ...config.asciiConfig };
 
   const handleAlgorithmChange = (algo: DitherAlgorithm) => {
@@ -308,14 +296,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onChangeConfig({ luminanceModel: model }, `Modelo Luminancia: ${model}`);
   };
 
-<<<<<<< HEAD
   const handleAdjustmentChange = (key: keyof DitherConfig['adjustments'], val: number | boolean) => {
-=======
   const handleAdjustmentChange = <K extends keyof DitherConfig['adjustments']>(
     key: K,
     val: DitherConfig['adjustments'][K]
   ) => {
->>>>>>> d1c9028 (Preparar release 0.1.2)
     onChangeConfig((prev) => ({
       ...prev,
       adjustments: {
@@ -341,8 +326,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }));
   };
 
-<<<<<<< HEAD
-=======
   const bitmapBarsConfig = { ...DEFAULT_BITMAP_BARS_CONFIG, ...config.bitmapBarsConfig };
   const handleBitmapBarsConfigChange = (partial: Partial<BitmapBarsConfig>, label?: string) => {
     onChangeConfig((prev) => ({
@@ -355,7 +338,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     }), label);
   };
 
->>>>>>> d1c9028 (Preparar release 0.1.2)
   // ── Halftone helpers ───────────────────────────────────────────────────────
 
   /** Merge a partial update into the current halftoneConfig, falling back to defaults. */
@@ -461,8 +443,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-<<<<<<< HEAD
-=======
         {config.algorithm === 'bitmap-bars' && (
           <div className="ds-section">
             <div className="ds-section-header">
@@ -548,7 +528,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         )}
 
->>>>>>> d1c9028 (Preparar release 0.1.2)
         {config.algorithm !== 'ascii' && (
         <div className="ds-section">
           <div className="ds-section-header">
@@ -674,7 +653,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 />
                 Invertir luminancia
               </label>
-<<<<<<< HEAD
 
               <div className="ds-ascii-colors">
                 <label className="ds-field-label">
@@ -699,7 +677,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     onBlur={() => onChangeConfig((prev) => prev, 'Color de fondo ASCII')}
                   />
                 </label>
-=======
               <label className="ds-checkbox-row">
                 <input
                   type="checkbox"
@@ -749,7 +726,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     />
                   </label>
                 )}
->>>>>>> d1c9028 (Preparar release 0.1.2)
               </div>
             </div>
           </div>
@@ -1431,17 +1407,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               className="ds-btn-mini-reset"
               onClick={onResetAdjustments}
-<<<<<<< HEAD
               title="Restablecer ajustes de brillo/contraste"
-=======
               title="Restablecer todos los filtros de entrada"
->>>>>>> d1c9028 (Preparar release 0.1.2)
             >
               <RefreshCw size={12} />
             </button>
           </div>
 
-<<<<<<< HEAD
           {/* Brightness */}
           <div className="ds-slider-row">
             <span className="ds-slider-label">Brillo</span>
@@ -1503,7 +1475,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span>Invertir Valores (Negativo)</span>
             </label>
           </div>
-=======
           <div className="ds-tab-pills" role="tablist" aria-label="Categorías de filtros de entrada">
             <button
               type="button"
@@ -1878,7 +1849,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
             </>
           )}
->>>>>>> d1c9028 (Preparar release 0.1.2)
         </div>
 
         {/* Section 5: Canal Alfa y Máscara */}

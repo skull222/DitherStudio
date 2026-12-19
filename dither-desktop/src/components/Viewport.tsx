@@ -159,15 +159,12 @@ export const Viewport: React.FC<ViewportProps> = ({
 
         // 3. Draw split separator line
         ctx.save();
-<<<<<<< HEAD
         ctx.strokeStyle = '#00f0ff';
         ctx.lineWidth = 2;
         ctx.shadowColor = 'rgba(0, 240, 255, 0.6)';
-=======
         ctx.strokeStyle = '#007aff';
         ctx.lineWidth = 2;
         ctx.shadowColor = 'rgba(0, 122, 255, 0.35)';
->>>>>>> d1c9028 (Preparar release 0.1.2)
         ctx.shadowBlur = 6;
         ctx.beginPath();
         ctx.moveTo(curtainX, startY);
@@ -177,11 +174,8 @@ export const Viewport: React.FC<ViewportProps> = ({
         // Handle handle knob
         const knobY = startY + drawH / 2;
         ctx.fillStyle = '#0f172a';
-<<<<<<< HEAD
         ctx.strokeStyle = '#00f0ff';
-=======
         ctx.strokeStyle = '#007aff';
->>>>>>> d1c9028 (Preparar release 0.1.2)
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(curtainX, knobY, 14, 0, Math.PI * 2);
