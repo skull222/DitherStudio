@@ -49,7 +49,6 @@ interface SidebarProps {
   onResetAdjustments: () => void;
 }
 
-const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ordered' | 'Binary' | 'Halftone' | 'Golden' }[] = [
 const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ordered' | 'Binary' | 'Halftone' | 'Bitmap' | 'Golden' }[] = [
   { id: 'floyd-steinberg', name: 'Floyd–Steinberg', group: 'Diffusion' },
   { id: 'atkinson', name: 'Atkinson (MacPaint)', group: 'Diffusion' },
@@ -76,9 +75,6 @@ const ALGORITHMS: { id: DitherAlgorithm; name: string; group: 'Diffusion' | 'Ord
   { id: 'halftone-stochastic', name: 'Stochastic / FM', group: 'Halftone' },
   { id: 'halftone-xerox-grain', name: 'Xerox Grain', group: 'Halftone' },
   { id: 'halftone-rosette', name: 'Rosette', group: 'Halftone' },
-  { id: 'golden-tonal', name: 'Golden Tonal', group: 'Golden' },
-];
-
   { id: 'bitmap-bars', name: 'Bitmap — Barras', group: 'Bitmap' },
   { id: 'golden-tonal', name: 'Golden Tonal', group: 'Golden' },
 ];
@@ -296,7 +292,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onChangeConfig({ luminanceModel: model }, `Modelo Luminancia: ${model}`);
   };
 
-  const handleAdjustmentChange = (key: keyof DitherConfig['adjustments'], val: number | boolean) => {
   const handleAdjustmentChange = <K extends keyof DitherConfig['adjustments']>(
     key: K,
     val: DitherConfig['adjustments'][K]
@@ -654,29 +649,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 Invertir luminancia
               </label>
 
-              <div className="ds-ascii-colors">
-                <label className="ds-field-label">
-                  Tinta
-                  <input
-                    type="color"
-                    value={asciiConfig.inkColor}
-                    onChange={(event) => handleAsciiConfigChange(
-                      { inkColor: event.target.value }
-                    )}
-                    onBlur={() => onChangeConfig((prev) => prev, 'Color de tinta ASCII')}
-                  />
-                </label>
-                <label className="ds-field-label">
-                  Fondo
-                  <input
-                    type="color"
-                    value={asciiConfig.backgroundColor}
-                    onChange={(event) => handleAsciiConfigChange(
-                      { backgroundColor: event.target.value }
-                    )}
-                    onBlur={() => onChangeConfig((prev) => prev, 'Color de fondo ASCII')}
-                  />
-                </label>
               <label className="ds-checkbox-row">
                 <input
                   type="checkbox"
@@ -1407,74 +1379,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               className="ds-btn-mini-reset"
               onClick={onResetAdjustments}
-              title="Restablecer ajustes de brillo/contraste"
               title="Restablecer todos los filtros de entrada"
             >
               <RefreshCw size={12} />
             </button>
           </div>
 
-          {/* Brightness */}
-          <div className="ds-slider-row">
-            <span className="ds-slider-label">Brillo</span>
-            <input
-              type="range"
-              min="-100"
-              max="100"
-              value={config.adjustments.brightness}
-              onChange={(e) => handleAdjustmentChange('brightness', parseInt(e.target.value, 10))}
-              onMouseUp={() => handleAdjustmentCommit('Brillo')}
-              className="ds-range"
-            />
-            <span className="ds-val-box">{config.adjustments.brightness}%</span>
-          </div>
-
-          {/* Contrast */}
-          <div className="ds-slider-row">
-            <span className="ds-slider-label">Contraste</span>
-            <input
-              type="range"
-              min="-100"
-              max="100"
-              value={config.adjustments.contrast}
-              onChange={(e) => handleAdjustmentChange('contrast', parseInt(e.target.value, 10))}
-              onMouseUp={() => handleAdjustmentCommit('Contraste')}
-              className="ds-range"
-            />
-            <span className="ds-val-box">{config.adjustments.contrast}%</span>
-          </div>
-
-          {/* Gamma */}
-          <div className="ds-slider-row">
-            <span className="ds-slider-label">Gamma</span>
-            <input
-              type="range"
-              min="0.2"
-              max="2.5"
-              step="0.05"
-              value={config.adjustments.gamma}
-              onChange={(e) => handleAdjustmentChange('gamma', parseFloat(e.target.value))}
-              onMouseUp={() => handleAdjustmentCommit('Gamma')}
-              className="ds-range"
-            />
-            <span className="ds-val-box">{config.adjustments.gamma.toFixed(2)}</span>
-          </div>
-
-          {/* Invert */}
-          <div className="ds-checkbox-row">
-            <label className="ds-toggle-label">
-              <input
-                type="checkbox"
-                checked={config.adjustments.invert}
-                onChange={(e) => {
-                  handleAdjustmentChange('invert', e.target.checked);
-                  handleAdjustmentCommit('Invertir');
-                }}
-              />
-              <span className="ds-toggle-custom" />
-              <span>Invertir Valores (Negativo)</span>
-            </label>
-          </div>
           <div className="ds-tab-pills" role="tablist" aria-label="Categorías de filtros de entrada">
             <button
               type="button"

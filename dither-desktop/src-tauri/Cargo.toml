@@ -1,7 +1,6 @@
 [package]
 name = "dither-desktop"
 version = "0.1.5"
-version = "0.1.1"
 description = "DitherStudio - Desktop Dithering Suite"
 authors = ["DitherLab"]
 license = "MIT"
