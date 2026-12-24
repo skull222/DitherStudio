@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { processDither } from '../engine/dither-algorithms';
-import { processClusteredDotHalftone } from '../engine/halftone';
-import type { HalftoneConfig } from '../types';
 
 describe('Halftone Engine — Etapa 3: Clustered Dot', () => {
   it('guarantees progressive monotonic cluster growth according to local luminance', () => {

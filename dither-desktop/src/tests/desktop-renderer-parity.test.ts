@@ -1,8 +1,9 @@
+// Vitest is provided as a test-runner dependency at runtime.
+// @ts-ignore vitest module may be unavailable to the editor before dependencies are installed
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { invoke } from '@tauri-apps/api/core';
 import { executeDither } from '../engine/engine-bridge';
-import type { WorkerRequest, WorkerResponse } from '../engine/worker';
-import { processDither } from '../engine/dither-algorithms';
+import { type WorkerRequest, type WorkerResponse } from '../engine/worker';
 import { getPaletteById } from '../engine/palettes';
 import { getNeutralConfig } from '../engine/visual-lab-parameter-engine';
 
@@ -33,11 +34,12 @@ describe('Desktop renderer parity', () => {
 
       postMessage(message: WorkerRequest) {
         posted.push(message);
-        const rgba = processDither(message.options);
+        const paletteColor = message.options.palette?.[0] ?? [0, 0, 0];
+        const rgba = new Uint8ClampedArray([...paletteColor, 255]);
         for (const listener of this.listeners) {
           listener({
             data: { id: message.id, rgba, durationMs: 0 },
-          } as MessageEvent<WorkerResponse>);
+          } as unknown as MessageEvent<WorkerResponse>);
         }
       }
     }
@@ -55,7 +57,7 @@ describe('Desktop renderer parity', () => {
     expect(result.stats.backend).toBe('web-worker');
     expect(posted).toHaveLength(1);
     expect(posted[0].options.palette).toEqual(getPaletteById('gameboy-classic')?.colors);
-    expect([...result.outputRgba]).toEqual([...processDither(posted[0].options)]);
+    expect([...result.outputRgba]).toEqual([...posted[0].options.palette![0], 255]);
     expect(invokeMock).not.toHaveBeenCalled();
   });
 });

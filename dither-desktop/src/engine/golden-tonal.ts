@@ -1,4 +1,3 @@
-import type { AlphaConfig, GoldenTonalConfig } from '../types';
 import type { AlphaConfig, ColorMode, GoldenTonalConfig, LuminanceModel } from '../types';
 
 const BACKGROUND: [number, number, number] = [15, 13, 10];
@@ -84,10 +83,6 @@ function mapDiscrete(luminance: number, transitionWidth: number): [number, numbe
   return colors[index];
 }
 
-export function processGoldenTonal(
-  rgba: Uint8Array,
-  config: GoldenTonalConfig | undefined,
-  alphaConfig: AlphaConfig
 function mapContinuousPalette(
   luminance: number,
   highlightIntensity: number,
@@ -166,10 +161,6 @@ export function processGoldenTonal(
       continue;
     }
 
-    const baseLuminance = (0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2]) / 255;
-    let color: [number, number, number];
-    if (baseLuminance < resolved.shadowDepth) {
-      color = BACKGROUND;
     const baseLuminance = calcLum(rgba[i], rgba[i + 1], rgba[i + 2]) / 255;
     let color: [number, number, number];
     if (baseLuminance < resolved.shadowDepth) {
@@ -185,9 +176,6 @@ export function processGoldenTonal(
         const normalizedHighlight = (effectiveLuminance - 0.5) * 2;
         effectiveLuminance = 0.5 + 0.5 * Math.pow(normalizedHighlight, 1 / Math.max(0.1, resolved.metallicResponse));
       }
-      color = resolved.mode === 'discrete'
-        ? mapDiscrete(effectiveLuminance, resolved.transitionWidth)
-        : mapContinuous(effectiveLuminance, resolved.highlightIntensity);
       if (sortedPalette) {
         color = resolved.mode === 'discrete'
           ? mapDiscretePalette(effectiveLuminance, resolved.transitionWidth, sortedPalette)

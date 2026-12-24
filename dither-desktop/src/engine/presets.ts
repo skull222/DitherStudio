@@ -1,6 +1,5 @@
 import type { Preset, PreprocessingAdjustments } from '../types';
 
-const BASE_ADJUSTMENTS: PreprocessingAdjustments = {
 export const DEFAULT_ADJUSTMENTS: PreprocessingAdjustments = {
   brightness: 0,
   contrast: 0,

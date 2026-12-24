@@ -128,25 +128,6 @@ function cellJitter(
 function paletteInkAndPaper(
   palette: [number, number, number][] | undefined,
   luminanceModel: LuminanceModel
-): { ink: [number, number, number]; paper: [number, number, number] } {
-  let ink: [number, number, number] = [0, 0, 0];
-  let paper: [number, number, number] = [255, 255, 255];
-  if (!palette?.length) return { ink, paper };
-
-  let minLum = Infinity;
-  let maxLum = -Infinity;
-  for (const color of palette) {
-    const luminance = calculateLuminance(color[0], color[1], color[2], luminanceModel);
-    if (luminance < minLum) {
-      minLum = luminance;
-      ink = color;
-    }
-    if (luminance > maxLum) {
-      maxLum = luminance;
-      paper = color;
-    }
-  }
-  return { ink, paper };
 ): {
   ink: [number, number, number];
   paper: [number, number, number];
@@ -220,9 +201,6 @@ function writeCoverageColor(
   coverage: number,
   source: Uint8Array,
   options: ProcessHalftoneOptions,
-  paletteColors: { ink: [number, number, number]; paper: [number, number, number] }
-): void {
-  const { colorMode, palette, levels } = options;
   paletteColors: {
     ink: [number, number, number];
     paper: [number, number, number];
@@ -238,7 +216,6 @@ function writeCoverageColor(
   const isMono = levels === 2 && !isRgb;
 
   if (isPalette) {
-    const color = coverage >= 0.5 ? paletteColors.ink : paletteColors.paper;
     const color = resolveHalftonePaletteColor(
       sourceR,
       sourceG,

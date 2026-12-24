@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { processDither } from '../engine/dither-algorithms';
-import { processDotHalftone } from '../engine/halftone';
-import type { DitherConfig, HalftoneConfig } from '../types';
+import type { HalftoneConfig } from '../types';
 
 describe('Halftone Engine — Etapa 1: Dot Halftone', () => {
   it('guarantees monotonic dot area growth as luminance decreases (more ink in shadows)', () => {

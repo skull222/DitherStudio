@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { processDither } from '../engine/dither-algorithms';
-import { processLineHalftone } from '../engine/halftone';
-import type { HalftoneConfig } from '../types';
 
 describe('Halftone Engine — Etapa 2: Line Halftone', () => {
   it('generates strictly horizontal lines for 0° and vertical lines for 90°', () => {

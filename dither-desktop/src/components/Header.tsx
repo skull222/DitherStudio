@@ -12,7 +12,6 @@ import {
   FlaskConical,
   Layers,
   Crosshair,
-  RefreshCw,
   Moon,
   RefreshCw,
   Sun,

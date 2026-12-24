@@ -2,7 +2,6 @@ import React, { useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { Viewport } from './components/Viewport';
 import { Sidebar } from './components/Sidebar';
-import { DEFAULT_ADJUSTMENTS } from './engine/presets';
 import { PresetDrawer } from './components/PresetDrawer';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { ExportModal } from './components/ExportModal';
@@ -145,14 +144,13 @@ export const App: React.FC = () => {
     updateConfig(
       (prev) => ({
         ...prev,
-        adjustments: {
-          ...prev.adjustments,
-          brightness: 0,
-          contrast: 0,
-          gamma: 1.0,
-          invert: false,
-        },
-        adjustments: { ...DEFAULT_ADJUSTMENTS },
+        adjustments: Object.fromEntries(
+          Object.entries(prev.adjustments).map(([key, value]) => {
+            if (typeof value === 'boolean') return [key, false];
+            if (typeof value === 'number') return [key, key === 'gamma' ? 1 : 0];
+            return [key, value];
+          })
+        ) as typeof prev.adjustments,
       }),
       'Restablecer ajustes'
     );

@@ -53,13 +53,23 @@ export async function executeDither(
   const worker = getWorker();
 
   return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      worker.removeEventListener('message', handler);
+      worker.removeEventListener('error', errorHandler);
+    };
+
+    const errorHandler = (err: ErrorEvent) => {
+      cleanup();
+      reject(new Error(err.message || 'Web Worker execution failed'));
+    };
+
     const handler = (event: MessageEvent<WorkerResponse>) => {
       if (event.data.id !== currentRequestId) {
         // Discard responses from older jobs
         return;
       }
 
-      worker.removeEventListener('message', handler);
+      cleanup();
 
       if (currentRequestId !== latestActiveRequestId) {
         onObsolete?.();
@@ -85,6 +95,7 @@ export async function executeDither(
     };
 
     worker.addEventListener('message', handler);
+    worker.addEventListener('error', errorHandler);
 
     // Copy array for worker transfer
     const workerRgba = new Uint8Array(rgba);

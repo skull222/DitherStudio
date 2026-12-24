@@ -135,8 +135,6 @@ const ASCII_FONT: Record<string, readonly string[]> = {
   ')': ['01000', '00100', '00010', '00010', '00010', '00100', '01000'],
   '{': ['00110', '01000', '01000', '10000', '01000', '01000', '00110'],
   '}': ['01100', '00010', '00010', '00001', '00010', '00010', '01100'],
-  '(': ['00010', '00100', '01000', '01000', '01000', '00100', '00010'],
-  ')': ['01000', '00100', '00010', '00010', '00010', '00100', '01000'],
   '&': ['01100', '10010', '10100', '01000', '10101', '10010', '01101'],
   '$': ['00100', '01111', '10100', '01110', '00101', '11110', '00100'],
   '~': ['00000', '00000', '01001', '10110', '00000', '00000', '00000'],
@@ -233,8 +231,6 @@ function processAscii(
   };
   const ramp = Array.from(ramps[config.style] || '').filter((glyph) => glyph !== '\n' && glyph !== '\r');
   const glyphs = ramp.length > 0 ? ramp : [' '];
-  const inkColor = parseAsciiColor(config.inkColor, [0, 0, 0]);
-  const backgroundColor = parseAsciiColor(config.backgroundColor, [255, 255, 255]);
   const defaultInk = parseAsciiColor(config.inkColor, [0, 0, 0]);
   const defaultBg = parseAsciiColor(config.backgroundColor, [255, 255, 255]);
   const isPalette = colorMode === 'indexed' && palette && palette.length > 0;
@@ -255,12 +251,6 @@ function processAscii(
   const glyphHeight = cellSize * 7;
   const effectiveLevels = Math.max(2, Math.min(64, Math.floor(levels)));
 
-  for (let cellY = 0; cellY < height; cellY += glyphHeight) {
-    for (let cellX = 0; cellX < width; cellX += glyphWidth) {
-      const endX = Math.min(width, cellX + glyphWidth);
-      const endY = Math.min(height, cellY + glyphHeight);
-      let luminanceSum = 0;
-      let edgeSum = 0;
   const cols = Math.ceil(width / glyphWidth);
   const rows = Math.ceil(height / glyphHeight);
   const densityGrid = new Float32Array(cols * rows);
@@ -289,7 +279,6 @@ function processAscii(
       for (let y = cellY; y < endY; y++) {
         for (let x = cellX; x < endX; x++) {
           const i = (y * width + x) * 4;
-          luminanceSum += calculateLuminance(data[i], data[i + 1], data[i + 2], luminanceModel);
           const r = data[i];
           const g = data[i + 1];
           const b = data[i + 2];
@@ -302,15 +291,6 @@ function processAscii(
           const right = (y * width + Math.min(width - 1, x + 1)) * 4;
           const above = (Math.max(0, y - 1) * width + x) * 4;
           const below = (Math.min(height - 1, y + 1) * width + x) * 4;
-          const gx = Math.abs(
-            calculateLuminance(data[right], data[right + 1], data[right + 2], luminanceModel) -
-            calculateLuminance(data[left], data[left + 1], data[left + 2], luminanceModel)
-          );
-          const gy = Math.abs(
-            calculateLuminance(data[below], data[below + 1], data[below + 2], luminanceModel) -
-            calculateLuminance(data[above], data[above + 1], data[above + 2], luminanceModel)
-          );
-          edgeSum += Math.min(255, gx + gy);
           const gx =
             calculateLuminance(data[right], data[right + 1], data[right + 2], luminanceModel) -
             calculateLuminance(data[left], data[left + 1], data[left + 2], luminanceModel);
@@ -324,16 +304,6 @@ function processAscii(
         }
       }
 
-      let density = 1 - luminanceSum / Math.max(1, samples) / 255;
-      if (config.invert) density = 1 - density;
-      if (config.edges || config.style === 'edge') {
-        const edgeWeight = config.style === 'edge' ? 1.5 : 0.65;
-        density = Math.max(density * (config.style === 'edge' ? 0.12 : 0.35), edgeSum / Math.max(1, samples) / 255 * edgeWeight);
-      }
-      density = Math.max(0, Math.min(1, (density - 0.5) * weight + 0.5));
-      density = Math.round(density * (effectiveLevels - 1)) / (effectiveLevels - 1);
-      const glyphIndex = Math.min(glyphs.length - 1, Math.round(density * (glyphs.length - 1)));
-      const glyph = glyphs[glyphIndex];
       const idx = row * cols + col;
       const invSamples = 1 / Math.max(1, samples);
       cellRGrid[idx] = rSum * invSamples;
@@ -425,9 +395,6 @@ function processAscii(
       for (let y = cellY; y < endY; y++) {
         const glyphY = Math.min(6, Math.floor((y - cellY) / cellSize));
         for (let x = cellX; x < endX; x++) {
-          const glyphX = Math.min(4, Math.floor((x - cellX) / cellSize));
-          const ink = asciiGlyphPixel(glyph, glyphX, glyphY);
-          const i = (y * width + x) * 4;
           const i = (y * width + x) * 4;
           const aIn = data[i + 3];
           if (alphaConfig.mode === 'mask' && aIn < alphaConfig.threshold) {
@@ -443,7 +410,6 @@ function processAscii(
           out[i] = color[0];
           out[i + 1] = color[1];
           out[i + 2] = color[2];
-          out[i + 3] = alphaConfig.mode === 'opaque' ? 255 : data[i + 3];
           out[i + 3] = alphaConfig.mode === 'opaque' ? 255 : aIn;
         }
       }
@@ -466,26 +432,6 @@ function processArtisticEffect(
   luminanceModel: LuminanceModel,
 ): Uint8Array {
   if (algorithm === 'ascii') {
-    return processAscii(data, width, height, levels, asciiConfig, alphaConfig, luminanceModel);
-  }
-  const out = new Uint8Array(data.length);
-  const cell = Math.max(1, Math.round(patternScale || 2));
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const i = (y * width + x) * 4;
-      const lum = calculateLuminance(data[i], data[i + 1], data[i + 2]);
-      let value = lum;
-      if (algorithm === 'crt-scanline') {
-        const scan = y % Math.max(2, cell * 2) < cell ? 1 : 0.58;
-        const glow = 1 + 0.12 * Math.sin((x / Math.max(1, cell)) * Math.PI);
-        value = Math.max(0, Math.min(255, lum * scan * glow));
-      } else if (algorithm === 'fm-contour') {
-        const left = calculateLuminance(data[Math.max(0, i - 4)], data[Math.max(0, i - 3)], data[Math.max(0, i - 2)]);
-        const aboveIndex = Math.max(0, i - width * 4);
-        const above = calculateLuminance(data[aboveIndex], data[aboveIndex + 1], data[aboveIndex + 2]);
-        const gradient = Math.abs(lum - left) + Math.abs(lum - above);
-        value = lum + Math.sin((x + y) / Math.max(1, cell) + gradient / 32) * Math.min(42, gradient);
-        value = value >= 128 ? 255 : 0;
     return processAscii(
       data,
       width,
@@ -567,14 +513,6 @@ function processArtisticEffect(
           const nx = Math.max(0, Math.min(width - 1, x + ox * cell));
           const ny = Math.max(0, Math.min(height - 1, y + oy * cell));
           const ni = (ny * width + nx) * 4;
-          sum += calculateLuminance(data[ni], data[ni + 1], data[ni + 2]);
-          count++;
-        }
-        value = (lum * 0.7 + (sum / count) * 0.3) >= 128 ? 255 : 0;
-      }
-      const [r, g, b] = outputColor(Math.max(0, Math.min(255, Math.round(value))), palette);
-      out[i] = r; out[i + 1] = g; out[i + 2] = b;
-      out[i + 3] = alphaConfig.mode === 'opaque' ? 255 : data[i + 3];
           sum += calculateLuminance(data[ni], data[ni + 1], data[ni + 2], luminanceModel);
           count++;
         }
@@ -876,7 +814,6 @@ export function applyAdjustments(
   const blur = adjustments.blur ?? 0;
 
   const hasBasicAdjustments =
-    brightness !== 0 || contrast !== 0 || gamma !== 1.0 || invert;
     brightness !== 0 ||
     contrast !== 0 ||
     gamma !== 1.0 ||
@@ -895,7 +832,6 @@ export function applyAdjustments(
     return out;
   }
 
-  // Step 1: Build LUT for: invert → brightness → contrast → gamma
   // Step 1: Build LUT for: invert → exposure → brightness → contrast → shadows/highlights → gamma → posterize
   const lut = new Uint8Array(256);
   // Contrast factor: contrast is -100 to 100
@@ -922,9 +858,6 @@ export function applyAdjustments(
     // Contrast
     v = cFactor * (v - 128) + 128;
 
-    // Clamp before gamma
-    v = Math.max(0, Math.min(255, v));
-
     // Clamp before tonal curve & gamma
     v = Math.max(0, Math.min(255, v));
 
@@ -942,14 +875,6 @@ export function applyAdjustments(
       v = 255 * Math.pow(v / 255, invGamma);
     }
 
-    lut[i] = Math.max(0, Math.min(255, Math.round(v)));
-  }
-
-  for (let i = 0; i < len; i += 4) {
-    out[i] = lut[data[i]];
-    out[i + 1] = lut[data[i + 1]];
-    out[i + 2] = lut[data[i + 2]];
-    out[i + 3] = data[i + 3]; // Preserve alpha for alpha pipeline
     // Pre-quantization posterize (2..16 levels)
     if (posterize >= 2) {
       const levelsMinusOne = posterize - 1;
@@ -1249,7 +1174,6 @@ export function processDither(options: ProcessImageOptions): Uint8Array {
   // Standalone creative modes. They operate on the already-adjusted pixels
   // and intentionally bypass scalar quantization below.
   if (algorithm === 'ascii' || algorithm === 'crt-scanline' || algorithm === 'fm-contour' || algorithm === 'print-ink') {
-    return processArtisticEffect(
     const artisticOut = processArtisticEffect(
       preprocessed,
       width,
@@ -1344,7 +1268,6 @@ export function processDither(options: ProcessImageOptions): Uint8Array {
   }
 
   if (algorithm === 'golden-tonal') {
-    return processGoldenTonal(preprocessed, options.goldenTonalConfig, alphaConfig);
     const goldenOut = processGoldenTonal(
       preprocessed,
       options.goldenTonalConfig,
@@ -1353,7 +1276,7 @@ export function processDither(options: ProcessImageOptions): Uint8Array {
       colorMode === 'indexed' ? palette : undefined,
       luminanceModel,
     );
-    if (tonalMapping?.enabled && colorMode !== 'indexed') {
+    if (tonalMapping && tonalMapping.enabled && colorMode !== 'indexed') {
       return applyTonalMapping(goldenOut, tonalMapping, colorMode);
     }
     return goldenOut;
