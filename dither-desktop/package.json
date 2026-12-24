@@ -2,12 +2,13 @@
   "name": "dither-desktop",
   "private": true,
 
-  "version": "0.1.7",
+  "version": "0.1.5",
 
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "tauri": "tauri",
     "tauri:build": "tauri build",
     "tauri:build:windows": "tauri build --bundles nsis",
     "tauri:dev": "tauri dev",
