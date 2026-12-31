@@ -91,6 +91,22 @@ describe('DitherStudio Image Engine Test Suite', () => {
   });
 
   describe('Preprocessing Adjustments', () => {
+    it('falls back to neutral input DPI when saved DPI is invalid', () => {
+      const out = processDither({
+        width: w,
+        height: h,
+        rgba: testRgba,
+        algorithm: 'floyd-steinberg',
+        levels: 2,
+        colorMode: 'mono',
+        alphaConfig: { mode: 'preserve', threshold: 128 },
+        luminanceModel: 'bt601',
+        adjustments: { ...BUILTIN_PRESETS[0].config.adjustments, inputDpi: 0 },
+      });
+
+      expect(out).toHaveLength(testRgba.length);
+    });
+
     it('leaves image unchanged when adjustments are neutral', () => {
       const adjusted = applyAdjustments(testRgba, {
         brightness: 0,

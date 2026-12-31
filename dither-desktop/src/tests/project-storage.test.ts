@@ -54,7 +54,11 @@ describe('Project storage & session persistence', () => {
       },
     });
 
-    const config = getNeutralConfig();
+    const neutralConfig = getNeutralConfig();
+    const config = {
+      ...neutralConfig,
+      adjustments: { ...neutralConfig.adjustments, brightness: 27 },
+    };
     saveSessionMetadata({
       imageFileName: 'session-img',
       config,
@@ -78,5 +82,38 @@ describe('Project storage & session persistence', () => {
     expect(loaded?.history).toHaveLength(2);
     expect(loaded?.historyIndex).toBe(1);
     expect(loaded?.viewport.splitPos).toBe(0.6);
+    expect(loaded?.config.adjustments.brightness).toBe(27);
+  });
+
+  it('repairs invalid input DPI in saved session and history', () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, value);
+      },
+    });
+
+    const config = {
+      ...getNeutralConfig(),
+      adjustments: { ...getNeutralConfig().adjustments, inputDpi: 0 },
+    };
+    saveSessionMetadata({
+      imageFileName: 'invalid-dpi-session',
+      config,
+      history: [{ id: 's-0', label: 'Bad reset', timestamp: 1000, config }],
+      historyIndex: 0,
+      viewport: {
+        zoom: 1,
+        pan: { x: 0, y: 0 },
+        viewMode: 'split',
+        splitPos: 0.5,
+        crispPixels: true,
+      },
+    });
+
+    const loaded = loadSessionMetadata();
+    expect(loaded?.config.adjustments.inputDpi).toBe(150);
+    expect(loaded?.history[0].config.adjustments.inputDpi).toBe(150);
   });
 });

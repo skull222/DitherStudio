@@ -1113,7 +1113,11 @@ export function processDither(options: ProcessImageOptions): Uint8Array {
   } = options;
 
   // ── Phase 1: DPI-driven resampling ─────────────────────────────────────
-  const inputDpi = adjustments?.inputDpi ?? REFERENCE_DPI;
+  const requestedInputDpi = adjustments?.inputDpi ?? REFERENCE_DPI;
+  const inputDpi =
+    Number.isFinite(requestedInputDpi) && requestedInputDpi >= 72 && requestedInputDpi <= 1200
+      ? requestedInputDpi
+      : REFERENCE_DPI;
   const resampleMethod = adjustments?.resampleMethod ?? 'nearest';
   const dpiScale = REFERENCE_DPI / inputDpi;
   const shouldResample = Math.abs(dpiScale - 1.0) > 0.001;

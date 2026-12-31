@@ -1,4 +1,5 @@
 import type { DitherConfig, HistoryItem } from '../types';
+import { DEFAULT_ADJUSTMENTS } from './presets';
 
 export interface ViewportState {
   zoom: number;
@@ -39,6 +40,21 @@ const IDB_NAME = 'ditherstudio_db';
 const IDB_STORE = 'session';
 const IDB_IMAGE_KEY = 'current_image';
 const MAX_PERSISTED_HISTORY = 50;
+
+function normalizePersistedConfig(config: DitherConfig): DitherConfig {
+  const inputDpi = config.adjustments?.inputDpi;
+  return {
+    ...config,
+    adjustments: {
+      ...DEFAULT_ADJUSTMENTS,
+      ...config.adjustments,
+      inputDpi:
+        typeof inputDpi === 'number' && Number.isFinite(inputDpi) && inputDpi >= 72 && inputDpi <= 1200
+          ? inputDpi
+          : DEFAULT_ADJUSTMENTS.inputDpi,
+    },
+  };
+}
 
 export function imageDataToDataUrl(imageData: ImageData): string {
   const canvas = document.createElement('canvas');
@@ -200,7 +216,12 @@ export function loadSessionMetadata(): PersistedSessionMetadata | null {
     if (parsed.version !== 1 || !parsed.config || !Array.isArray(parsed.history) || parsed.history.length === 0) {
       return null;
     }
-    return parsed as PersistedSessionMetadata;
+    const config = normalizePersistedConfig(parsed.config as DitherConfig);
+    const history = parsed.history.map((item) => ({
+      ...item,
+      config: normalizePersistedConfig(item.config),
+    }));
+    return { ...parsed, config, history } as PersistedSessionMetadata;
   } catch {
     return null;
   }

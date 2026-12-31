@@ -10,6 +10,7 @@ import { VisualLab } from './components/VisualLab';
 import { DitherEffectStudio } from './components/DitherEffectStudio';
 import { Toast } from './components/Toast';
 import { useDitherProject } from './state/useDitherProject';
+import { DEFAULT_ADJUSTMENTS } from './engine/presets';
 import { SAMPLE_IMAGES } from './engine/sample-images';
 import './App.css';
 
@@ -149,13 +150,7 @@ export const App: React.FC = () => {
     updateConfig(
       (prev) => ({
         ...prev,
-        adjustments: Object.fromEntries(
-          Object.entries(prev.adjustments).map(([key, value]) => {
-            if (typeof value === 'boolean') return [key, false];
-            if (typeof value === 'number') return [key, key === 'gamma' ? 1 : 0];
-            return [key, value];
-          })
-        ) as typeof prev.adjustments,
+        adjustments: { ...DEFAULT_ADJUSTMENTS },
       }),
       'Restablecer ajustes'
     );
