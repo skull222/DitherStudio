@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 import { Cpu, Download, RefreshCw, Search, X } from 'lucide-react';
 import { imageDataToBlob } from '../engine/image-resizer';
 import {
+  detectDitherEffectBrowser,
   discoverDitherEffect,
   getDitherEffectRecipeSchema,
   renderWithDitherEffect,
@@ -26,7 +28,6 @@ interface DitherEffectStudioProps {
 }
 
 const DEFAULT_PACKAGE_PATH = 'C:\\Users\\dalam\\Downloads\\package';
-const DEFAULT_BROWSER_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const COLOR_SPACES = ['grayscale', 'rgb'] as const;
 type ColorSpace = (typeof COLOR_SPACES)[number];
 const OUTPUT_FORMATS = ['png', 'jpeg', 'webp', 'gif', 'mp4', 'zip'] as const;
@@ -112,8 +113,9 @@ export const DitherEffectStudio: React.FC<DitherEffectStudioProps> = ({
   originalImage,
   imageFileName,
 }) => {
+  const dialogRef = useModalAccessibility<HTMLElement>(isOpen, onClose);
   const [packagePath, setPackagePath] = useState(DEFAULT_PACKAGE_PATH);
-  const [browserPath, setBrowserPath] = useState(DEFAULT_BROWSER_PATH);
+  const [browserPath, setBrowserPath] = useState('');
   const [catalog, setCatalog] = useState<DitherEffectCatalog | null>(null);
   const [selectedLookId, setSelectedLookId] = useState('floyd-steinberg');
   const [colorSpace, setColorSpace] = useState<ColorSpace>('grayscale');
@@ -140,6 +142,7 @@ export const DitherEffectStudio: React.FC<DitherEffectStudioProps> = ({
     renderKey: string;
   } | null>(null);
   const [isLoadingCatalog, setIsLoadingCatalog] = useState(false);
+  const [browserDetectionMessage, setBrowserDetectionMessage] = useState('');
   const [isRendering, setIsRendering] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -239,6 +242,19 @@ export const DitherEffectStudio: React.FC<DitherEffectStudioProps> = ({
         look.category.toLowerCase().includes(query)
     );
   }, [catalog, search]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    void detectDitherEffectBrowser().then((path) => {
+      if (cancelled) return;
+      setBrowserPath(path ?? '');
+      setBrowserDetectionMessage(path ? `Detectado: ${path}` : 'No se detectó Chromium. Introduce la ruta del ejecutable.');
+    }).catch(() => {
+      if (!cancelled) setBrowserDetectionMessage('Introduce la ruta de un navegador basado en Chromium.');
+    });
+    return () => { cancelled = true; };
+  }, [isOpen]);
 
   useEffect(() => {
     return () => {
@@ -549,10 +565,12 @@ export const DitherEffectStudio: React.FC<DitherEffectStudioProps> = ({
   return (
     <div className="ds-modal-backdrop ds-effect-backdrop" onClick={onClose}>
       <section
+        ref={dialogRef}
         className="ds-effect-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby="ds-effect-title"
+        tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
       >
         <header className="ds-modal-header">
@@ -584,7 +602,7 @@ export const DitherEffectStudio: React.FC<DitherEffectStudioProps> = ({
               />
             </label>
             <label className="ds-effect-field">
-              <span>Ejecutable Chromium</span>
+              <span>Navegador Chromium detectado (puedes cambiarlo)</span>
               <input
                 value={browserPath}
                 disabled={isLoadingCatalog || isRendering}
@@ -594,6 +612,7 @@ export const DitherEffectStudio: React.FC<DitherEffectStudioProps> = ({
                   setPreview(null);
                 }}
               />
+              <small className="ds-help-text">{browserDetectionMessage} Se admiten Chrome, Edge, Brave, Opera GX y Vivaldi.</small>
             </label>
             <button
               type="button"

@@ -67,6 +67,7 @@ import {
 } from '../engine/visual-lab-storage';
 
 import './VisualLab.css';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 
 export interface VisualLabProps {
   isOpen: boolean;
@@ -87,6 +88,7 @@ export const VisualLab: React.FC<VisualLabProps> = ({
   onSavePreset,
   onApplyConfigToMain,
 }) => {
+  const dialogRef = useModalAccessibility<HTMLDivElement>(isOpen, onClose);
   // Navigation State
   const [activeTab, setActiveTab] = useState<LabTab>('planner');
 
@@ -388,7 +390,7 @@ export const VisualLab: React.FC<VisualLabProps> = ({
 
   return (
     <div className="vl-modal-backdrop" onMouseMove={handleSplitMouseMove} onMouseUp={handleSplitMouseUp}>
-      <div className="vl-container" role="dialog" aria-label="Visual Lab">
+      <div ref={dialogRef} className="vl-container" role="dialog" aria-modal="true" aria-label="Visual Lab" tabIndex={-1}>
         {/* Header */}
         <header className="vl-header">
           <div className="vl-title-group">

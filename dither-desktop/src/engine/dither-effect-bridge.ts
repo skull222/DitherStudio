@@ -14,6 +14,12 @@ const requireTauri = () => {
   }
 };
 
+export async function detectDitherEffectBrowser(): Promise<string | null> {
+  requireTauri();
+  const { invoke } = await import('@tauri-apps/api/core');
+  return invoke<string | null>('detect_dithereffect_browser');
+}
+
 export async function discoverDitherEffect(
   packagePath: string,
   browserPath: string

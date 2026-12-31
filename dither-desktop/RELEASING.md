@@ -1,6 +1,6 @@
 # Publicación de DitherStudio
 
-## Crear el ejecutable Windows
+## Compilar el instalador de Windows
 
 Desde `dither-desktop`:
 
@@ -8,24 +8,20 @@ Desde `dither-desktop`:
 npm.cmd run tauri:build:windows
 ```
 
-El instalador NSIS se genera en `src-tauri/target/release/bundle/nsis/`.
-También se puede generar el bundle completo con `npm.cmd run tauri:build`.
+El instalador NSIS aparece en `src-tauri/target/release/bundle/nsis/`. Para crear todos los bundles configurados, ejecuta `npm.cmd run tauri:build`.
 
-## Actualizaciones firmadas
+## Preparar una versión
 
-La aplicación ya integra el plugin updater, verifica la firma del artefacto con la clave pública configurada, permite buscar actualizaciones desde **Buscar actualizaciones** y genera los artefactos firmados de Tauri al compilar. La clave privada local se creó fuera del proyecto en `%LOCALAPPDATA%\DitherStudio\updater.key`; no la copies al repositorio ni la compartas. La clave no tiene contraseña, por lo que su ACL local está restringida a la cuenta actual; para CI, almacénala como secreto protegido.
+Antes de publicar, actualiza la versión en `package.json`, `src-tauri/Cargo.toml` y `src-tauri/tauri.conf.json`, junto con sus lockfiles. Revisa el resultado con `npm.cmd run check` desde `dither-desktop` y compila el instalador de Windows.
 
-GitHub Releases está configurado como proveedor para `skull222/DitherStu` y las publicaciones se automatizan al subir una etiqueta `v*`. La versión inicial de esta publicación es `1.1.0`, con la etiqueta `v1.1.0`. Antes de publicar:
+El workflow `.github/workflows/release-desktop.yml` publica cuando se sube una etiqueta `v*`. Usa la versión configurada en Tauri para nombrar la etiqueta y el release, por ejemplo `v1.4.0`.
 
-1. En GitHub, abre **Settings > Secrets and variables > Actions** y crea `TAURI_SIGNING_PRIVATE_KEY` con el contenido completo de `%LOCALAPPDATA%\DitherStudio\updater.key`. No subas ni compartas esta clave. No tiene contraseña, así que `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` puede quedar sin configurar.
-2. La clave pública correspondiente ya está configurada en `plugins.updater.pubkey`; no la cambies sin actualizar también la clave privada.
-3. Mantén la misma versión en `dither-desktop/package.json`, `dither-desktop/src-tauri/Cargo.toml` y `dither-desktop/src-tauri/tauri.conf.json`. Actualiza también los lockfiles correspondientes.
-4. Confirma y sube los cambios a `main`. Luego crea y sube la etiqueta de esa versión, por ejemplo:
+## Actualizador firmado
 
-   ```powershell
-   git tag v1.3.0
-   git push origin v1.3.0
-   ```
+El actualizador verifica artefactos con la clave pública configurada en `src-tauri/tauri.conf.json`. GitHub Actions necesita el secreto `TAURI_SIGNING_PRIVATE_KEY` con la clave privada correspondiente. Mantén esa clave fuera del repositorio y de los artefactos. Si la clave tiene contraseña, configura `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 
-5. El workflow `.github/workflows/release-desktop.yml` compilará, firmará y publicará el instalador NSIS y `latest.json` en GitHub Releases. Usa el `GITHUB_TOKEN` de Actions, con permiso `contents: write`; no se necesita un token personal adicional.
-6. Valida en un equipo de prueba: instala la versión anterior, publica una versión posterior firmada, pulsa **Buscar actualizaciones**, acepta la instalación y confirma que la aplicación reinicia en la nueva versión. También verifica que una firma inválida sea rechazada.
+El workflow utiliza `GITHUB_TOKEN` con permiso `contents: write`. Después de publicar, valida la actualización desde una instalación anterior y prueba que la app rechace un artefacto con firma inválida.
+
+## DitherEffect
+
+DitherEffect es una integración local opcional y no se incluye en el instalador. Cada equipo necesita Node.js 24 o posterior y el paquete DitherEffect construido con sus dependencias. La app detecta Chrome, Edge, Brave, Opera GX o Vivaldi en rutas conocidas y permite editar manualmente el ejecutable desde el panel DitherEffect.

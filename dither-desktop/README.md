@@ -74,6 +74,7 @@ npm run tauri:build:windows
 
 - **El historial o proyecto no se conserva al cerrar**: verifica que el almacenamiento local (`localStorage` e `IndexedDB`) esté habilitado en el WebView/navegador. También puedes guardar un respaldo explícito en disco con **Guardar** (`.ditherproj`).
 - **El indicador muestra `Worker` en lugar de `Rust Native`**: el motor Rust nativo se activa dentro de la app de escritorio Tauri para los algoritmos estándar compatibles (Floyd-Steinberg, Atkinson, Jarvis-Judice-Ninke, Sierra-2, Stevenson-Arce, Bayer, Threshold, Halftone Dot/Line/Clustered y Golden Tonal) sin pre-filtros exclusivos de JS. Si usas un filtro o modo exclusivo de JS (por ejemplo `one-color`, `tonalMapping`, `ASCII`, `burkes`, etc.), la app cambia automáticamente al Web Worker.
+- **Accesibilidad de diálogos**: los paneles modales se abren enfocando su primer control, mantienen el foco dentro mientras están abiertos, se cierran con `Escape` y devuelven el foco al control que los abrió.
 - **Error al compilar Tauri en Windows**: revisa `docs/TAURI_WINDOWS_SETUP.md` para confirmar que WebView2, Rust (`msvc`) y las herramientas de compilación C++ están instaladas.
 - **La integración con DitherEffect falla**: asegúrate de tener Node.js 24+ en `PATH`, la ruta correcta al paquete `DitherEffect` (con `package.json` y `src/host.mjs`) y un ejecutable de Chromium válido configurado en la UI.
 
@@ -83,6 +84,6 @@ npm run tauri:build:windows
 
 The desktop app has an optional **DitherEffect** workspace backed by the local DitherEffect package. It discovers looks, parameters, effects, output formats, and the engine's versioned recipe schema at runtime; it does not copy or bundle the package's renderer or assets.
 
-The integration requires Node.js 24 or newer on `PATH`, an installed DitherEffect package directory containing `package.json` and `src/host.mjs`, the package's built `app` assets and dependencies, and a Chromium executable. The workspace starts with the paths supplied for this development setup; both paths can be edited in the UI.
+The integration requires Node.js 24 or newer on `PATH`, an installed DitherEffect package directory containing `package.json` and `src/host.mjs`, the package's built `app` assets and dependencies, and a Chromium executable. DitherStudio detects Chrome, Edge, Brave, Opera GX, or Vivaldi in common install locations and lets the user edit the executable path. Firefox is not supported by this Chromium-based integration. DitherEffect is not bundled with DitherStudio, so each machine must have these local requirements installed.
 
 This workspace supports image and video sources, grayscale/RGB look controls, compatible effects with their published settings, all output formats reported by the local engine (PNG, JPEG, WebP, GIF, MP4, and ZIP), audio and auxiliary recipe assets, and generated sources through advanced recipes. Advanced recipes use the installed engine's own recipe schema, examples, validator, and render support checks. Video/audio codecs and model-backed features remain subject to the installed package's runtime capabilities and local assets.

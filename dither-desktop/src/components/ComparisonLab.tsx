@@ -5,6 +5,7 @@
 
 import React, { useState, useCallback } from 'react';
 import { X, Upload } from 'lucide-react';
+import { useModalAccessibility } from '../hooks/useModalAccessibility';
 import {
   computeMetrics,
   diffImageData,
@@ -188,6 +189,7 @@ export const ComparisonLab: React.FC<ComparisonLabProps> = ({
   originalImage,
   onClose,
 }) => {
+  const dialogRef = useModalAccessibility<HTMLDivElement>(isOpen, onClose);
   const [originalImg, setOriginalImg] = useState<ImageData | null>(originalImage ?? null);
   const [referenceImg, setReferenceImg] = useState<ImageData | null>(null);
   // Studio image: can be set from prop or uploaded manually
@@ -241,7 +243,7 @@ export const ComparisonLab: React.FC<ComparisonLabProps> = ({
     (referenceImg.width !== studioImg.width || referenceImg.height !== studioImg.height);
 
   return (
-    <div className="cl-overlay" role="dialog" aria-label="Laboratorio de Comparación Visual">
+    <div ref={dialogRef} className="cl-overlay" role="dialog" aria-modal="true" aria-label="Laboratorio de Comparación Visual" tabIndex={-1}>
       {/* ── Header ─────────────────────────────────────────────────────── */}
       <div className="cl-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

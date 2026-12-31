@@ -267,6 +267,43 @@ fn validate_browser_path(path: Option<&str>) -> Result<Option<PathBuf>, String> 
     Ok(Some(path))
 }
 
+#[tauri::command]
+fn detect_dithereffect_browser() -> Option<String> {
+    let mut candidates = Vec::new();
+    #[cfg(target_os = "windows")]
+    {
+        for variable in ["PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"] {
+            if let Some(root) = std::env::var_os(variable).map(PathBuf::from) {
+                candidates.extend([
+                    root.join("Programs/Opera GX/opera.exe"),
+                    root.join("Programs/Opera GX/launcher.exe"),
+                    root.join("Programs/Vivaldi/Application/vivaldi.exe"),
+                    root.join("BraveSoftware/Brave-Browser/Application/brave.exe"),
+                    root.join("Microsoft/Edge/Application/msedge.exe"),
+                    root.join("Google/Chrome/Application/chrome.exe"),
+                ]);
+            }
+        }
+    }
+    #[cfg(target_os = "macos")]
+    candidates.extend([
+        PathBuf::from("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+        PathBuf::from("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+        PathBuf::from("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"),
+        PathBuf::from("/Applications/Opera GX.app/Contents/MacOS/Opera GX"),
+        PathBuf::from("/Applications/Vivaldi.app/Contents/MacOS/Vivaldi"),
+    ]);
+    #[cfg(target_os = "linux")]
+    {
+        if let Some(path) = std::env::var_os("PATH") {
+            for directory in std::env::split_paths(&path) {
+                candidates.extend(["google-chrome", "google-chrome-stable", "microsoft-edge", "brave-browser", "opera", "vivaldi"].map(|name| directory.join(name)));
+            }
+        }
+    }
+    candidates.into_iter().find(|candidate| candidate.is_file()).map(|path| path.to_string_lossy().into_owned())
+}
+
 fn stage_dither_effect_media(
     directory: &Path,
     stem: &str,
@@ -460,6 +497,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            detect_dithereffect_browser,
             dither_image,
             dithereffect_discover,
             dithereffect_recipe_schema,
