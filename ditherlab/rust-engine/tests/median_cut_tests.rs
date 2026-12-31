@@ -1,4 +1,4 @@
-use dither_engine::{Palette, DitherError};
+use dither_engine::Palette;
 
 #[test]
 fn test_median_cut_quantization_sizes() {

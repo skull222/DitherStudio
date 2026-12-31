@@ -22,6 +22,8 @@ export const App: React.FC = () => {
     // Operations
     loadFile,
     loadSample,
+    saveProject,
+    openProject,
     exportImage,
     exportCMYK,
     exportBatch,
@@ -109,6 +111,9 @@ export const App: React.FC = () => {
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
         e.preventDefault();
         redo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        saveProject();
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
         e.preventDefault();
         setIsExportModalOpen(true);
@@ -128,7 +133,7 @@ export const App: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [undo, redo, setIsExportModalOpen, setZoom, setPan]);
+  }, [undo, redo, saveProject, setIsExportModalOpen, setZoom, setPan]);
 
   const handleSelectSample = useCallback(
     (sampleId: string) => {
@@ -164,6 +169,8 @@ export const App: React.FC = () => {
         originalWidth={originalImage?.width}
         originalHeight={originalImage?.height}
         onOpenFile={loadFile}
+        onOpenProject={openProject}
+        onSaveProject={saveProject}
         onSelectSample={handleSelectSample}
         canUndo={canUndo}
         canRedo={canRedo}

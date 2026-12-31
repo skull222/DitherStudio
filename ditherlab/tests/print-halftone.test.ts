@@ -4,6 +4,13 @@ import {
   getHalftonePrintGeometry,
   resolveHalftoneCellSizePx,
 } from '../../dither-desktop/src/engine/print-geometry';
+import {
+  adjustSaturationLinear,
+  adjustTemperatureLinear,
+  applyLinearColoredCoverage,
+  findNearestPaletteColorOklab,
+  srgbToLinear,
+} from '../../dither-desktop/src/engine/colorimetry';
 import type { DitherAlgorithm, HalftoneConfig } from '../../dither-desktop/src/types';
 
 const createGradient = (width: number, height: number): Uint8Array => {
@@ -88,5 +95,131 @@ describe('Physical print halftone configuration', () => {
     expect(gain.filter((value, index) => index % 4 === 0 && value === 0).length)
       .toBeGreaterThan(baseline.filter((value, index) => index % 4 === 0 && value === 0).length);
     expect(jitter).not.toEqual(baseline);
+  });
+
+  it('renders xerox-grain with clean highlights, dense shadows, and seed determinism', () => {
+    const w = 48;
+    const h = 48;
+    const rgba = new Uint8Array(w * h * 4);
+    for (let y = 0; y < h; y++) {
+      const val = y < 16 ? 252 : y < 32 ? 128 : 20;
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        rgba[idx] = val;
+        rgba[idx + 1] = val;
+        rgba[idx + 2] = val;
+        rgba[idx + 3] = 255;
+      }
+    }
+
+    const outA = processDither({
+      width: w,
+      height: h,
+      rgba,
+      algorithm: 'halftone-xerox-grain',
+      levels: 2,
+      colorMode: 'mono',
+      alphaConfig: { mode: 'preserve', threshold: 128 },
+      luminanceModel: 'bt601',
+      halftoneConfig: { ...baseConfig, type: 'xerox-grain', seed: 11 },
+    });
+    const outB = processDither({
+      width: w,
+      height: h,
+      rgba,
+      algorithm: 'halftone-xerox-grain',
+      levels: 2,
+      colorMode: 'mono',
+      alphaConfig: { mode: 'preserve', threshold: 128 },
+      luminanceModel: 'bt601',
+      halftoneConfig: { ...baseConfig, type: 'xerox-grain', seed: 11 },
+    });
+    const outC = processDither({
+      width: w,
+      height: h,
+      rgba,
+      algorithm: 'halftone-xerox-grain',
+      levels: 2,
+      colorMode: 'mono',
+      alphaConfig: { mode: 'preserve', threshold: 128 },
+      luminanceModel: 'bt601',
+      halftoneConfig: { ...baseConfig, type: 'xerox-grain', seed: 99 },
+    });
+
+    expect(outA).toEqual(outB);
+    expect(outA).not.toEqual(outC);
+
+    let highlightInk = 0;
+    let midInk = 0;
+    let shadowInk = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const isInk = outA[(y * w + x) * 4] === 0;
+        if (isInk) {
+          if (y < 16) highlightInk++;
+          else if (y < 32) midInk++;
+          else shadowInk++;
+        }
+      }
+    }
+    expect(highlightInk).toBe(0);
+    expect(midInk).toBeGreaterThan(highlightInk);
+    expect(shadowInk).toBeGreaterThan(midInk);
+  });
+
+  it('renders halftone-rosette in rgb mode with chromatic CMYK separation instead of grayscale', () => {
+    const w = 32;
+    const h = 32;
+    const rgba = new Uint8Array(w * h * 4);
+    for (let i = 0; i < w * h; i++) {
+      rgba[i * 4] = 230;
+      rgba[i * 4 + 1] = 40;
+      rgba[i * 4 + 2] = 60;
+      rgba[i * 4 + 3] = 255;
+    }
+
+    const out = processDither({
+      width: w,
+      height: h,
+      rgba,
+      algorithm: 'halftone-rosette',
+      levels: 8,
+      colorMode: 'rgb',
+      alphaConfig: { mode: 'preserve', threshold: 128 },
+      luminanceModel: 'bt601',
+      halftoneConfig: { ...baseConfig, type: 'rosette' },
+    });
+
+    let hasChromaticPixel = false;
+    for (let i = 0; i < out.length; i += 4) {
+      if (out[i] !== out[i + 1] || out[i + 1] !== out[i + 2]) {
+        hasChromaticPixel = true;
+        break;
+      }
+    }
+    expect(hasChromaticPixel).toBe(true);
+  });
+
+  it('provides perceptual OKLab palette matching and linear-light color adjustments', () => {
+    const palette: [number, number, number][] = [
+      [0, 0, 0],
+      [255, 255, 255],
+      [220, 40, 40],
+      [40, 180, 90],
+    ];
+    expect(findNearestPaletteColorOklab(200, 50, 45, palette)).toEqual([220, 40, 40]);
+
+    const [cr, cg, cb] = applyLinearColoredCoverage(255, 220, 0, 0.25);
+    expect(cr).toBeGreaterThan(cb);
+    expect(cg).toBeGreaterThan(cb);
+
+    const baseLuma = 0.2126 * srgbToLinear(120) + 0.7152 * srgbToLinear(140) + 0.0722 * srgbToLinear(160);
+    const [tr, tg, tb] = adjustTemperatureLinear(120, 140, 160, 50);
+    const tempLuma = 0.2126 * srgbToLinear(tr) + 0.7152 * srgbToLinear(tg) + 0.0722 * srgbToLinear(tb);
+    expect(Math.abs(tempLuma - baseLuma)).toBeLessThan(0.02);
+
+    const [sr, sg, sb] = adjustSaturationLinear(120, 140, 160, 40);
+    const satLuma = 0.2126 * srgbToLinear(sr) + 0.7152 * srgbToLinear(sg) + 0.0722 * srgbToLinear(sb);
+    expect(Math.abs(satLuma - baseLuma)).toBeLessThan(0.02);
   });
 });

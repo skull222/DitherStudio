@@ -251,7 +251,7 @@ fn validate_package_path(path: &str) -> Result<PathBuf, String> {
     {
         return Err("The selected folder is not a DitherEffect package installation.".to_string());
     }
-    Ok(path)
+    Ok(canonical_path)
 }
 
 fn validate_browser_path(path: Option<&str>) -> Result<Option<PathBuf>, String> {

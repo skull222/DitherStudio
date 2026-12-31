@@ -15,18 +15,23 @@ import {
   Moon,
   RefreshCw,
   Sun,
+  Save,
+  FolderInput,
 } from 'lucide-react';
 import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { SAMPLE_IMAGES } from '../engine/sample-images';
 import { isTauriEnvironment } from '../engine/engine-bridge';
 import type { EngineStats } from '../types';
+import pkg from '../../package.json';
 
 interface HeaderProps {
   imageName: string;
   originalWidth?: number;
   originalHeight?: number;
   onOpenFile: (file: File) => void;
+  onOpenProject: (file: File) => void;
+  onSaveProject: () => void;
   onSelectSample: (sampleId: string) => void;
   canUndo: boolean;
   canRedo: boolean;
@@ -49,6 +54,8 @@ export const Header: React.FC<HeaderProps> = ({
   originalWidth,
   originalHeight,
   onOpenFile,
+  onOpenProject,
+  onSaveProject,
   onSelectSample,
   canUndo,
   canRedo,
@@ -66,6 +73,7 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleNightMode,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const projectInputRef = useRef<HTMLInputElement>(null);
   const [isCheckingUpdates, setIsCheckingUpdates] = useState(false);
   const [updateMessage, setUpdateMessage] = useState('');
 
@@ -108,6 +116,14 @@ export const Header: React.FC<HeaderProps> = ({
     e.target.value = '';
   };
 
+  const handleProjectChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      onOpenProject(file);
+    }
+    e.target.value = '';
+  };
+
   return (
     <header className="ds-header">
       {/* Brand logo & identity */}
@@ -118,7 +134,12 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="ds-pixel-dot" />
         </div>
         <div className="ds-brand-text">
-          <span className="ds-title">DITHER<span className="ds-accent">STUDIO</span></span>
+          <span className="ds-title">
+            DITHER<span className="ds-accent">STUDIO</span>
+            <span className="ds-version-badge" title={`Versión ${pkg.version}`}>
+              v{pkg.version}
+            </span>
+          </span>
           <span className="ds-tagline">Tauri 2 • Precision Halftone Engine</span>
         </div>
       </div>
@@ -141,6 +162,32 @@ export const Header: React.FC<HeaderProps> = ({
           <FolderOpen size={16} />
           <span>Abrir Imagen</span>
         </button>
+
+        <input
+          type="file"
+          ref={projectInputRef}
+          style={{ display: 'none' }}
+          accept=".ditherproj,.json,application/json"
+          onChange={handleProjectChange}
+        />
+        <div className="ds-btn-group">
+          <button
+            className="ds-btn ds-btn-secondary"
+            onClick={() => projectInputRef.current?.click()}
+            title="Abrir proyecto guardado (.ditherproj)"
+          >
+            <FolderInput size={15} />
+            <span>Abrir Proyecto</span>
+          </button>
+          <button
+            className="ds-btn ds-btn-secondary"
+            onClick={onSaveProject}
+            title="Guardar proyecto completo: imagen, ajustes, historial y vista (Ctrl+S)"
+          >
+            <Save size={15} />
+            <span>Guardar</span>
+          </button>
+        </div>
 
         {/* Sample Images Picker */}
         <div className="ds-sample-picker">
@@ -168,7 +215,14 @@ export const Header: React.FC<HeaderProps> = ({
         )}
 
         {/* Engine Performance & Status Badge */}
-        <div className="ds-engine-badge" title="Motor de procesamiento en tiempo real">
+        <div
+          className="ds-engine-badge"
+          title={
+            stats?.backend === 'rust-native'
+              ? 'Motor nativo Rust (Tauri)'
+              : 'Motor Web Worker (JavaScript)'
+          }
+        >
           {isProcessing ? (
             <span className="ds-engine-busy">
               <span className="ds-spinner" /> Procesando...

@@ -28,6 +28,14 @@ import {
   separateCMYK,
   type CMYKSeparationSettings,
 } from '../engine/cmyk-separation';
+import {
+  buildProjectFile,
+  loadSessionImage,
+  loadSessionMetadata,
+  parseProjectFile,
+  saveSessionImage,
+  saveSessionMetadata,
+} from '../engine/project-storage';
 
 const DEFAULT_CONFIG: DitherConfig = {
   ...BUILTIN_PRESETS[0].config,
@@ -37,25 +45,38 @@ const DEFAULT_CONFIG: DitherConfig = {
 const LOCALSTORAGE_PRESETS_KEY = 'ditherstudio_custom_presets_v1';
 
 export function useDitherProject() {
+  const [initialSession] = useState(() => loadSessionMetadata());
+
   // Image buffers
   const [originalImage, setOriginalImage] = useState<ImageData | null>(null);
   const [previewProxy, setPreviewProxy] = useState<ImageData | null>(null);
   const [ditheredImage, setDitheredImage] = useState<ImageData | null>(null);
-  const [imageFileName, setImageFileName] = useState<string>('sample-radial');
+  const [imageFileName, setImageFileName] = useState<string>(
+    () => initialSession?.imageFileName ?? 'sample-radial'
+  );
 
   // Parameters
-  const [config, setConfigState] = useState<DitherConfig>(DEFAULT_CONFIG);
+  const [config, setConfigState] = useState<DitherConfig>(
+    () => initialSession?.config ?? DEFAULT_CONFIG
+  );
 
   // History stack
-  const [history, setHistory] = useState<HistoryItem[]>([
-    {
-      id: 'init-0',
-      label: 'Initial preset',
-      timestamp: Date.now(),
-      config: DEFAULT_CONFIG,
-    },
-  ]);
-  const [historyIndex, setHistoryIndex] = useState<number>(0);
+  const [history, setHistory] = useState<HistoryItem[]>(() =>
+    initialSession?.history?.length
+      ? initialSession.history
+      : [
+          {
+            id: 'init-0',
+            label: 'Initial preset',
+            timestamp: Date.now(),
+            config: DEFAULT_CONFIG,
+          },
+        ]
+  );
+  const [historyIndex, setHistoryIndex] = useState<number>(() => {
+    if (!initialSession?.history?.length) return 0;
+    return Math.max(0, Math.min(initialSession.history.length - 1, initialSession.historyIndex));
+  });
 
   // Presets
   const [userPresets, setUserPresets] = useState<Preset[]>(() => {
@@ -74,11 +95,17 @@ export function useDitherProject() {
   const [error, setError] = useState<AppError | null>(null);
 
   // Viewport / UI state
-  const [zoom, setZoom] = useState<number>(1.0);
-  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [viewMode, setViewMode] = useState<'split' | 'side-by-side' | 'dither-only' | 'original-only'>('split');
-  const [splitPos, setSplitPos] = useState<number>(0.5); // 0..1
-  const [crispPixels, setCrispPixels] = useState<boolean>(true);
+  const [zoom, setZoom] = useState<number>(() => initialSession?.viewport?.zoom ?? 1.0);
+  const [pan, setPan] = useState<{ x: number; y: number }>(
+    () => initialSession?.viewport?.pan ?? { x: 0, y: 0 }
+  );
+  const [viewMode, setViewMode] = useState<'split' | 'side-by-side' | 'dither-only' | 'original-only'>(
+    () => initialSession?.viewport?.viewMode ?? 'split'
+  );
+  const [splitPos, setSplitPos] = useState<number>(() => initialSession?.viewport?.splitPos ?? 0.5); // 0..1
+  const [crispPixels, setCrispPixels] = useState<boolean>(
+    () => initialSession?.viewport?.crispPixels ?? true
+  );
   const [isPresetDrawerOpen, setIsPresetDrawerOpen] = useState<boolean>(false);
   const [isHistoryDrawerOpen, setIsHistoryDrawerOpen] = useState<boolean>(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
@@ -129,9 +156,86 @@ export function useDitherProject() {
     [setImage, reportError]
   );
 
+  // Open project file (.ditherproj / .json)
+  const openProject = useCallback(
+    async (file: File) => {
+      try {
+        setIsProcessing(true);
+        cancelPendingJobs();
+        const rawText = await file.text();
+        const { project, imageData } = await parseProjectFile(rawText);
+
+        setImageFileName(project.imageFileName);
+        setConfigState(project.config);
+        setHistory(project.history);
+        setHistoryIndex(project.historyIndex);
+        setZoom(project.viewport.zoom);
+        setPan(project.viewport.pan);
+        setViewMode(project.viewport.viewMode);
+        setSplitPos(project.viewport.splitPos);
+        setCrispPixels(project.viewport.crispPixels);
+
+        if (imageData) {
+          setOriginalImage(imageData);
+          setPreviewProxy(generatePreviewProxy(imageData, 1024));
+        }
+        clearError();
+      } catch (err: unknown) {
+        reportError(err instanceof Error ? err.message : 'Error al abrir el proyecto');
+      } finally {
+        setIsProcessing(false);
+      }
+    },
+    [clearError, reportError]
+  );
+
+  // Save current project (.ditherproj)
+  const saveProject = useCallback(() => {
+    try {
+      const project = buildProjectFile({
+        imageFileName,
+        originalImage,
+        config,
+        history,
+        historyIndex,
+        viewport: {
+          zoom,
+          pan,
+          viewMode,
+          splitPos,
+          crispPixels,
+        },
+      });
+      const blob = new Blob([JSON.stringify(project, null, 2)], {
+        type: 'application/json',
+      });
+      const safeName = (imageFileName || 'proyecto').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      triggerDownload(blob, `${safeName}.ditherproj`);
+    } catch (err: unknown) {
+      reportError(err instanceof Error ? err.message : 'Error al guardar el proyecto');
+    }
+  }, [
+    imageFileName,
+    originalImage,
+    config,
+    history,
+    historyIndex,
+    zoom,
+    pan,
+    viewMode,
+    splitPos,
+    crispPixels,
+    reportError,
+  ]);
+
   // Load file from disk / drop
   const loadFile = useCallback(
     async (file: File) => {
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith('.ditherproj') || lower.endsWith('.json')) {
+        await openProject(file);
+        return;
+      }
       try {
         setIsProcessing(true);
         const img = await fileToImageData(file);
@@ -143,7 +247,7 @@ export function useDitherProject() {
         setIsProcessing(false);
       }
     },
-    [setImage, reportError]
+    [openProject, setImage, reportError]
   );
 
   // Push history entry
@@ -297,12 +401,51 @@ export function useDitherProject() {
     };
   }, [previewProxy, originalImage, config, clearError, reportError]);
 
-  // Initial load: pick the first sample image if no image yet
+  // Initial load: restore persisted session image or pick the first sample image
+  const hasInitializedRef = useRef(false);
   useEffect(() => {
-    if (!originalImage) {
-      loadSample(SAMPLE_IMAGES[0]);
-    }
-  }, [originalImage, loadSample]);
+    if (hasInitializedRef.current) return;
+    hasInitializedRef.current = true;
+
+    let cancelled = false;
+    (async () => {
+      const restored = await loadSessionImage();
+      if (cancelled) return;
+      if (restored) {
+        setOriginalImage(restored);
+        setPreviewProxy(generatePreviewProxy(restored, 1024));
+      } else {
+        loadSample(SAMPLE_IMAGES[0]);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loadSample]);
+
+  // Persist session metadata & history to localStorage
+  useEffect(() => {
+    saveSessionMetadata({
+      imageFileName,
+      config,
+      history,
+      historyIndex,
+      viewport: {
+        zoom,
+        pan,
+        viewMode,
+        splitPos,
+        crispPixels,
+      },
+    });
+  }, [imageFileName, config, history, historyIndex, zoom, pan, viewMode, splitPos, crispPixels]);
+
+  // Persist current original image to IndexedDB
+  useEffect(() => {
+    if (!originalImage) return;
+    void saveSessionImage(originalImage);
+  }, [originalImage]);
 
   // Full-Resolution Export Pipeline
   const exportImage = useCallback(
@@ -593,6 +736,8 @@ export function useDitherProject() {
     loadFile,
     loadSample,
     setImage,
+    saveProject,
+    openProject,
     exportImage,
     exportBatch,
     exportCMYK,

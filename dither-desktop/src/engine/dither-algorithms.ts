@@ -19,6 +19,13 @@ import {
   processPrintHalftone,
 } from './halftone';
 import type { PrintHalftoneStyle } from './halftone';
+import {
+  adjustSaturationLinear,
+  adjustTemperatureLinear,
+  buildPaletteOklab,
+  findNearestPaletteColorOklab,
+  type OklabColor,
+} from './colorimetry';
 
 export interface ProcessImageOptions {
   width: number;
@@ -595,31 +602,27 @@ export function calculateLuminance(
 }
 
 // ---------------------------------------------------------------------------
-// Nearest Palette Match
+// Nearest Palette Match (Perceptual OKLab)
 // ---------------------------------------------------------------------------
+const paletteOklabCache = new WeakMap<[number, number, number][], OklabColor[]>();
+
+function getPaletteOklab(palette: [number, number, number][]): OklabColor[] {
+  let cached = paletteOklabCache.get(palette);
+  if (!cached || cached.length !== palette.length) {
+    cached = buildPaletteOklab(palette);
+    paletteOklabCache.set(palette, cached);
+  }
+  return cached;
+}
+
 function findNearestPaletteColor(
   r: number,
   g: number,
   b: number,
   palette: [number, number, number][]
 ): [number, number, number] {
-  let bestDist = Infinity;
-  let bestColor: [number, number, number] = palette[0] || [0, 0, 0];
-
-  for (let i = 0; i < palette.length; i++) {
-    const col = palette[i];
-    const dr = r - col[0];
-    const dg = g - col[1];
-    const db = b - col[2];
-    const dist = dr * dr + dg * dg + db * db;
-    if (dist < bestDist) {
-      bestDist = dist;
-      bestColor = col;
-      if (dist === 0) break;
-    }
-  }
-
-  return bestColor;
+  if (!palette.length) return [0, 0, 0];
+  return findNearestPaletteColorOklab(r, g, b, palette, getPaletteOklab(palette));
 }
 
 // ---------------------------------------------------------------------------
@@ -893,23 +896,17 @@ export function applyAdjustments(
       out[i + 3] = data[i + 3]; // Preserve alpha for alpha pipeline
     }
   } else {
-    const tempShift = (temperature / 100) * 40;
-    const satFactor = 1 + saturation / 100;
     for (let i = 0; i < len; i += 4) {
       let r = lut[data[i]];
       let g = lut[data[i + 1]];
       let b = lut[data[i + 2]];
 
       if (temperature !== 0) {
-        r = Math.max(0, Math.min(255, r + tempShift));
-        b = Math.max(0, Math.min(255, b - tempShift));
+        [r, g, b] = adjustTemperatureLinear(r, g, b, temperature);
       }
 
       if (saturation !== 0) {
-        const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        r = Math.max(0, Math.min(255, Math.round(luma + (r - luma) * satFactor)));
-        g = Math.max(0, Math.min(255, Math.round(luma + (g - luma) * satFactor)));
-        b = Math.max(0, Math.min(255, Math.round(luma + (b - luma) * satFactor)));
+        [r, g, b] = adjustSaturationLinear(r, g, b, saturation);
       }
 
       out[i] = r;

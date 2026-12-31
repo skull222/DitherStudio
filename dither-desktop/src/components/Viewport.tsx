@@ -47,6 +47,15 @@ export const Viewport: React.FC<ViewportProps> = ({
   const [dragStart, setDragStart] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isSplitting, setIsSplitting] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
+  const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchStartRef = useRef<{
+    dist: number;
+    zoom: number;
+    midX: number;
+    midY: number;
+    panX: number;
+    panY: number;
+  } | null>(null);
 
   // Hidden offscreen canvases to hold original and dithered bitmaps
   const originalCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -203,19 +212,39 @@ export const Viewport: React.FC<ViewportProps> = ({
     });
   };
 
-  // Mouse down: start pan or start split dragging
-  const handleMouseDown = (e: React.MouseEvent) => {
+  // Pointer down: start pan, split dragging, or multi-touch pinch-to-zoom
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!originalImage || !containerRef.current) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+
+    if (activePointersRef.current.size === 2) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      pinchStartRef.current = {
+        dist: Math.max(1, dist),
+        zoom,
+        midX: (pts[0].x + pts[1].x) / 2,
+        midY: (pts[0].y + pts[1].y) / 2,
+        panX: pan.x,
+        panY: pan.y,
+      };
+      setIsDragging(false);
+      setIsSplitting(false);
+      return;
+    }
 
     const rect = containerRef.current.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
+    const pointerX = e.clientX - rect.left;
     const imgW = originalImage.width;
     const drawW = imgW * zoom;
     const startX = rect.width / 2 - drawW / 2 + pan.x;
     const curtainX = startX + drawW * splitPos;
 
-    // If clicked near curtain line in split mode, drag curtain
-    if (viewMode === 'split' && Math.abs(mouseX - curtainX) < 20) {
+    // If clicked/tapped near curtain line in split mode, drag curtain
+    if (viewMode === 'split' && Math.abs(pointerX - curtainX) < 24) {
       setIsSplitting(true);
       return;
     }
@@ -224,16 +253,35 @@ export const Viewport: React.FC<ViewportProps> = ({
     setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
   };
 
-  // Mouse move: update pan or update split position
-  const handleMouseMove = (e: React.MouseEvent) => {
+  // Pointer move: update pinch-to-zoom, split position, or pan
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (activePointersRef.current.has(e.pointerId)) {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (activePointersRef.current.size === 2 && pinchStartRef.current) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const midX = (pts[0].x + pts[1].x) / 2;
+      const midY = (pts[0].y + pts[1].y) / 2;
+      const scale = dist / pinchStartRef.current.dist;
+      const nextZoom = Math.max(0.1, Math.min(16.0, Math.round(pinchStartRef.current.zoom * scale * 100) / 100));
+      setZoom(nextZoom);
+      setPan({
+        x: pinchStartRef.current.panX + (midX - pinchStartRef.current.midX),
+        y: pinchStartRef.current.panY + (midY - pinchStartRef.current.midY),
+      });
+      return;
+    }
+
     if (isSplitting && containerRef.current && originalImage) {
       const rect = containerRef.current.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
+      const pointerX = e.clientX - rect.left;
       const imgW = originalImage.width;
       const drawW = imgW * zoom;
       const startX = rect.width / 2 - drawW / 2 + pan.x;
 
-      const relativeX = (mouseX - startX) / drawW;
+      const relativeX = (pointerX - startX) / drawW;
       const clamped = Math.max(0.01, Math.min(0.99, relativeX));
       setSplitPos(clamped);
       return;
@@ -247,9 +295,92 @@ export const Viewport: React.FC<ViewportProps> = ({
     }
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    activePointersRef.current.delete(e.pointerId);
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    if (activePointersRef.current.size < 2) {
+      pinchStartRef.current = null;
+    }
+
+    if (activePointersRef.current.size === 1) {
+      const remaining = Array.from(activePointersRef.current.values())[0];
+      setIsDragging(true);
+      setDragStart({ x: remaining.x - pan.x, y: remaining.y - pan.y });
+      setIsSplitting(false);
+      return;
+    }
+
     setIsDragging(false);
     setIsSplitting(false);
+  };
+
+  // Keyboard navigation for pan and zoom when viewport is focused
+  const handleViewportKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    const step = e.shiftKey ? 64 : 24;
+
+    switch (e.key) {
+      case 'ArrowLeft':
+        e.preventDefault();
+        setPan((p) => ({ ...p, x: p.x + step }));
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        setPan((p) => ({ ...p, x: p.x - step }));
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        setPan((p) => ({ ...p, y: p.y + step }));
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        setPan((p) => ({ ...p, y: p.y - step }));
+        break;
+      case '+':
+      case '=':
+        e.preventDefault();
+        setZoom((z) => Math.min(16.0, Math.round((z + 0.25) * 100) / 100));
+        break;
+      case '-':
+        e.preventDefault();
+        setZoom((z) => Math.max(0.1, Math.round((z - 0.25) * 100) / 100));
+        break;
+      case '0':
+        e.preventDefault();
+        handleFitToScreen();
+        break;
+      case '1':
+        e.preventDefault();
+        setZoom(1.0);
+        setPan({ x: 0, y: 0 });
+        break;
+      default:
+        break;
+    }
+  };
+
+  const handleSplitSliderKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 0.05 : 0.01;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      e.stopPropagation();
+      setSplitPos(Math.max(0.01, Math.round((splitPos - step) * 100) / 100));
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      e.stopPropagation();
+      setSplitPos(Math.min(0.99, Math.round((splitPos + step) * 100) / 100));
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      e.stopPropagation();
+      setSplitPos(0.01);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      e.stopPropagation();
+      setSplitPos(0.99);
+    }
   };
 
   // Drag & Drop handlers
@@ -276,16 +407,21 @@ export const Viewport: React.FC<ViewportProps> = ({
     <div
       className={`ds-viewport-container ${isDragOver ? 'ds-drag-active' : ''}`}
       ref={containerRef}
+      tabIndex={0}
+      role="region"
+      aria-label="Visor de imagen: usa flechas para desplazar, + y - para zoom, 0 para ajustar"
       onWheel={handleWheel}
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onKeyDown={handleViewportKeyDown}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       style={{
         cursor: isSplitting ? 'col-resize' : isDragging ? 'grabbing' : 'grab',
+        touchAction: 'none',
       }}
     >
       {/* Background canvas */}
@@ -309,39 +445,48 @@ export const Viewport: React.FC<ViewportProps> = ({
       )}
 
       {/* Floating Viewport Toolbar */}
-      <div className="ds-viewport-toolbar" onMouseDown={(e) => e.stopPropagation()}>
+      <div
+        className="ds-viewport-toolbar"
+        onPointerDown={(e) => e.stopPropagation()}
+        role="toolbar"
+        aria-label="Controles del visor"
+      >
         {/* View mode buttons */}
         <div className="ds-tool-group">
           <button
             className={`ds-tool-btn ${viewMode === 'split' ? 'active' : ''}`}
             onClick={() => setViewMode('split')}
+            aria-pressed={viewMode === 'split'}
             title="Comparación dividida interactiva (Antes / Después)"
           >
-            <Columns size={15} />
+            <Columns size={15} aria-hidden="true" />
             <span>Dividida</span>
           </button>
           <button
             className={`ds-tool-btn ${viewMode === 'side-by-side' ? 'active' : ''}`}
             onClick={() => setViewMode('side-by-side')}
+            aria-pressed={viewMode === 'side-by-side'}
             title="Lado a lado"
           >
-            <SlidersHorizontal size={15} />
+            <SlidersHorizontal size={15} aria-hidden="true" />
             <span>Dual</span>
           </button>
           <button
             className={`ds-tool-btn ${viewMode === 'dither-only' ? 'active' : ''}`}
             onClick={() => setViewMode('dither-only')}
+            aria-pressed={viewMode === 'dither-only'}
             title="Solo trama procesada"
           >
-            <Grid size={15} />
+            <Grid size={15} aria-hidden="true" />
             <span>Tramado</span>
           </button>
           <button
             className={`ds-tool-btn ${viewMode === 'original-only' ? 'active' : ''}`}
             onClick={() => setViewMode('original-only')}
+            aria-pressed={viewMode === 'original-only'}
             title="Solo imagen original"
           >
-            <Eye size={15} />
+            <Eye size={15} aria-hidden="true" />
             <span>Original</span>
           </button>
         </div>
@@ -353,25 +498,29 @@ export const Viewport: React.FC<ViewportProps> = ({
           <button
             className="ds-tool-btn"
             onClick={() => setZoom((z) => Math.max(0.1, Math.round((z - 0.25) * 100) / 100))}
+            aria-label="Reducir zoom"
             title="Reducir zoom"
           >
-            <ZoomOut size={15} />
+            <ZoomOut size={15} aria-hidden="true" />
           </button>
 
-          <span
+          <button
+            type="button"
             className="ds-zoom-label"
             onClick={() => setZoom(1.0)}
+            aria-label={`Zoom actual ${Math.round(zoom * 100)}%, clic para restablecer al 100%`}
             title="Clic para zoom al 100%"
           >
             {Math.round(zoom * 100)}%
-          </span>
+          </button>
 
           <button
             className="ds-tool-btn"
             onClick={() => setZoom((z) => Math.min(16.0, Math.round((z + 0.25) * 100) / 100))}
+            aria-label="Aumentar zoom"
             title="Aumentar zoom"
           >
-            <ZoomIn size={15} />
+            <ZoomIn size={15} aria-hidden="true" />
           </button>
 
           <button
@@ -379,7 +528,7 @@ export const Viewport: React.FC<ViewportProps> = ({
             onClick={handleFitToScreen}
             title="Ajustar imagen completa a pantalla"
           >
-            <Maximize2 size={15} />
+            <Maximize2 size={15} aria-hidden="true" />
             <span>Ajustar</span>
           </button>
 
@@ -391,7 +540,7 @@ export const Viewport: React.FC<ViewportProps> = ({
             }}
             title="Ver a escala real 100%"
           >
-            <Square size={14} />
+            <Square size={14} aria-hidden="true" />
             <span>1:1</span>
           </button>
         </div>
@@ -402,15 +551,44 @@ export const Viewport: React.FC<ViewportProps> = ({
         <button
           className={`ds-tool-btn ${crispPixels ? 'active' : ''}`}
           onClick={() => setCrispPixels((p) => !p)}
+          aria-pressed={crispPixels}
           title="Alternar suavizado vs píxeles nítidos retro (Pixel-Crisp)"
         >
           <span>Píxeles Nítidos</span>
         </button>
       </div>
 
+      {/* Keyboard-accessible split divider slider */}
+      {viewMode === 'split' && originalImage && (
+        <div
+          role="slider"
+          tabIndex={0}
+          aria-label="Posición de la división Original y Tramado"
+          aria-valuemin={1}
+          aria-valuemax={99}
+          aria-valuenow={Math.round(splitPos * 100)}
+          aria-valuetext={`${Math.round(splitPos * 100)}%`}
+          onKeyDown={handleSplitSliderKeyDown}
+          onPointerDown={(e) => e.stopPropagation()}
+          title="Usa las flechas izquierda y derecha para mover la división"
+          style={{
+            position: 'absolute',
+            left: `calc(50% + ${pan.x + (splitPos - 0.5) * originalImage.width * zoom}px)`,
+            top: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: '28px',
+            height: '28px',
+            borderRadius: '999px',
+            background: 'transparent',
+            cursor: 'col-resize',
+            zIndex: 5,
+          }}
+        />
+      )}
+
       {/* Split mode visual indicator badges */}
       {viewMode === 'split' && originalImage && (
-        <div className="ds-split-indicators" pointer-events="none">
+        <div className="ds-split-indicators" style={{ pointerEvents: 'none' }}>
           <div className="ds-indicator-badge ds-badge-left">
             <span>ORIGINAL</span>
           </div>

@@ -6,6 +6,13 @@ import type {
 } from '../types';
 import { calculateLuminance } from './dither-algorithms';
 import {
+  applyLinearColoredCoverage,
+  buildPaletteOklab,
+  oklabDistanceSq,
+  rgbToOklab,
+  type OklabColor,
+} from './colorimetry';
+import {
   resolveDocumentDpi,
   resolveHalftoneCellSizePx,
 } from './print-geometry';
@@ -28,12 +35,7 @@ function applyColoredCoverage(
   b: number,
   coverage: number
 ): [number, number, number] {
-  const background = 1 - coverage;
-  return [
-    Math.round(255 * background + r * coverage),
-    Math.round(255 * background + g * coverage),
-    Math.round(255 * background + b * coverage),
-  ];
+  return applyLinearColoredCoverage(r, g, b, coverage);
 }
 
 function quantizeGrayCoverage(coverage: number, levels: number): number {
@@ -97,6 +99,24 @@ function hashNoise(x: number, y: number, seed: number): number {
   return ((value ^ (value >>> 16)) >>> 0) / 4294967296;
 }
 
+function smoothValueNoise(x: number, y: number, seed: number): number {
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const fx = x - x0;
+  const fy = y - y0;
+  const ux = fx * fx * (3 - 2 * fx);
+  const uy = fy * fy * (3 - 2 * fy);
+
+  const n00 = hashNoise(x0, y0, seed);
+  const n10 = hashNoise(x0 + 1, y0, seed);
+  const n01 = hashNoise(x0, y0 + 1, seed);
+  const n11 = hashNoise(x0 + 1, y0 + 1, seed);
+
+  const nx0 = n00 + (n10 - n00) * ux;
+  const nx1 = n01 + (n11 - n01) * ux;
+  return nx0 + (nx1 - nx0) * uy;
+}
+
 function dotGainMultiplier(config: HalftoneConfig): number {
   const gain = Math.max(0, Math.min(100, config.dotGain ?? 0));
   return Math.sqrt(1 + gain / 100);
@@ -132,10 +152,11 @@ function paletteInkAndPaper(
   ink: [number, number, number];
   paper: [number, number, number];
   sorted: [number, number, number][];
+  sortedLab: OklabColor[];
 } {
   let ink: [number, number, number] = [0, 0, 0];
   let paper: [number, number, number] = [255, 255, 255];
-  if (!palette?.length) return { ink, paper, sorted: [] };
+  if (!palette?.length) return { ink, paper, sorted: [], sortedLab: [] };
 
   const sorted = [...palette].sort(
     (a, b) =>
@@ -144,7 +165,8 @@ function paletteInkAndPaper(
   );
   ink = sorted[0];
   paper = sorted[sorted.length - 1];
-  return { ink, paper, sorted };
+  const sortedLab = buildPaletteOklab(sorted);
+  return { ink, paper, sorted, sortedLab };
 }
 
 function resolveHalftonePaletteColor(
@@ -157,6 +179,7 @@ function resolveHalftonePaletteColor(
     ink: [number, number, number];
     paper: [number, number, number];
     sorted: [number, number, number][];
+    sortedLab: OklabColor[];
   },
   luminanceModel: LuminanceModel
 ): [number, number, number] {
@@ -164,32 +187,24 @@ function resolveHalftonePaletteColor(
   if (palette.length <= 2) return paletteColors.ink;
 
   const sat = Math.max(r, g, b) - Math.min(r, g, b);
-  let chosen: [number, number, number];
   if (sat < 16) {
     const lum = calculateLuminance(r, g, b, luminanceModel) / 255;
     const inkCount = Math.max(1, paletteColors.sorted.length - 1);
     const idx = Math.min(inkCount - 1, Math.max(0, Math.round(lum * (inkCount - 1))));
-    chosen = paletteColors.sorted[idx];
-  } else {
-    let bestDist = Infinity;
-    chosen = paletteColors.ink;
-    for (let i = 0; i < palette.length; i++) {
-      const col = palette[i];
-      if (
-        col[0] === paletteColors.paper[0] &&
-        col[1] === paletteColors.paper[1] &&
-        col[2] === paletteColors.paper[2]
-      ) {
-        continue;
-      }
-      const dr = r - col[0];
-      const dg = g - col[1];
-      const db = b - col[2];
-      const dist = dr * dr + dg * dg + db * db;
-      if (dist < bestDist) {
-        bestDist = dist;
-        chosen = col;
-      }
+    return paletteColors.sorted[idx];
+  }
+
+  // Perceptual OKLab nearest-ink matching (excluding the paper color)
+  const targetLab = rgbToOklab(r, g, b);
+  let bestDist = Infinity;
+  let chosen = paletteColors.ink;
+  const sorted = paletteColors.sorted;
+  const sortedLab = paletteColors.sortedLab;
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const dist = oklabDistanceSq(targetLab, sortedLab[i]);
+    if (dist < bestDist) {
+      bestDist = dist;
+      chosen = sorted[i];
     }
   }
   return chosen;
@@ -205,6 +220,7 @@ function writeCoverageColor(
     ink: [number, number, number];
     paper: [number, number, number];
     sorted: [number, number, number][];
+    sortedLab: OklabColor[];
   }
 ): void {
   const { colorMode, palette, levels, luminanceModel } = options;
@@ -298,28 +314,10 @@ export function processDotHalftone(options: ProcessHalftoneOptions): Uint8Array 
   const isRgb = colorMode === 'rgb';
   const isMono = options.levels === 2 && !isRgb;
 
-  // Find darkest and lightest palette colors for binary halftone in palette mode
-  let paletteDark: [number, number, number] = [0, 0, 0];
-  let paletteLight: [number, number, number] = [255, 255, 255];
-  if (isPalette) {
-    let minLum = Infinity;
-    let maxLum = -Infinity;
-    for (const col of palette) {
-      const lum = calculateLuminance(col[0], col[1], col[2], luminanceModel);
-      if (lum < minLum) {
-        minLum = lum;
-        paletteDark = col;
-      }
-      if (lum > maxLum) {
-        maxLum = lum;
-        paletteLight = col;
-      }
-    }
-  }
-  // Find darkest and lightest palette colors (and sorted list) for halftone in palette mode
+  // Palette colors (ink, paper, sorted + OKLab) for halftone in palette mode
   const clusteredPaletteColors = isPalette
     ? paletteInkAndPaper(palette, luminanceModel)
-    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [] };
+    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [], sortedLab: [] as OklabColor[] };
 
   // Alpha helpers
   const resolveAlpha = (origAlpha: number): number => {
@@ -404,15 +402,6 @@ export function processDotHalftone(options: ProcessHalftoneOptions): Uint8Array 
 
       // 8. Output color assignment
       if (isPalette) {
-        if (coverage >= 0.5) {
-          out[idx] = paletteDark[0];
-          out[idx + 1] = paletteDark[1];
-          out[idx + 2] = paletteDark[2];
-        } else {
-          out[idx] = paletteLight[0];
-          out[idx + 1] = paletteLight[1];
-          out[idx + 2] = paletteLight[2];
-        }
         const color = resolveHalftonePaletteColor(
           cr,
           cg,
@@ -490,28 +479,10 @@ export function processLineHalftone(options: ProcessHalftoneOptions): Uint8Array
   const isRgb = colorMode === 'rgb';
   const isMono = options.levels === 2 && !isRgb;
 
-  // Find darkest and lightest palette colors for binary halftone in palette mode
-  let paletteDark: [number, number, number] = [0, 0, 0];
-  let paletteLight: [number, number, number] = [255, 255, 255];
-  if (isPalette) {
-    let minLum = Infinity;
-    let maxLum = -Infinity;
-    for (const col of palette) {
-      const lum = calculateLuminance(col[0], col[1], col[2], luminanceModel);
-      if (lum < minLum) {
-        minLum = lum;
-        paletteDark = col;
-      }
-      if (lum > maxLum) {
-        maxLum = lum;
-        paletteLight = col;
-      }
-    }
-  }
-  // Find darkest and lightest palette colors (and sorted list) for halftone in palette mode
+  // Palette colors (ink, paper, sorted + OKLab) for halftone in palette mode
   const clusteredPaletteColors = isPalette
     ? paletteInkAndPaper(palette, luminanceModel)
-    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [] };
+    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [], sortedLab: [] as OklabColor[] };
 
   // Alpha helpers
   const resolveAlpha = (origAlpha: number): number => {
@@ -562,15 +533,6 @@ export function processLineHalftone(options: ProcessHalftoneOptions): Uint8Array
 
       // 6. Output color assignment
       if (isPalette) {
-        if (coverage >= 0.5) {
-          out[idx] = paletteDark[0];
-          out[idx + 1] = paletteDark[1];
-          out[idx + 2] = paletteDark[2];
-        } else {
-          out[idx] = paletteLight[0];
-          out[idx + 1] = paletteLight[1];
-          out[idx + 2] = paletteLight[2];
-        }
         const color = resolveHalftonePaletteColor(
           cr,
           cg,
@@ -682,7 +644,7 @@ export function processPrintHalftone(
         const first = lineCoverage(0);
         const second = lineCoverage(1);
         coverage = 1 - (1 - first) * (1 - second);
-      } else if (style === 'stochastic' || style === 'xerox-grain') {
+      } else if (style === 'stochastic') {
         const gridX = Math.floor(x / grainSize);
         const gridY = Math.floor(y / grainSize);
         const jitterX = cellJitter(gridX, gridY, grainSize, config, 4);
@@ -691,16 +653,45 @@ export function processPrintHalftone(
         const jitteredY = Math.floor((y + jitterY) / grainSize);
         const seed = config.seed ?? 0;
         const random = hashNoise(jitteredX, jitteredY, seed);
-        let target = Math.min(1, darkness * (1 + gain) * intensity);
-        if (style === 'xerox-grain') {
-          const clump = hashNoise(Math.floor(jitteredX / 3), Math.floor(jitteredY / 3), seed + 17);
-          target = Math.max(0, Math.min(1, target + (clump - 0.5) * 0.18));
-          coverage = random < target ? 1 : 0;
+        const target = Math.min(1, darkness * (1 + gain) * intensity);
+        coverage = random < target ? 1 : 0;
+      } else if (style === 'xerox-grain') {
+        const seed = config.seed ?? 0;
+        const scale = Math.max(1.2, grainSize);
+        const jitterAmount = Math.max(0, Math.min(50, config.jitter ?? 0)) / 100;
+
+        // Organic domain warp when jitter > 0 (avoids square-cell shearing)
+        const warpX = jitterAmount > 0
+          ? (smoothValueNoise(x / (scale * 2.5), y / (scale * 2.5), seed + 31) * 2 - 1) * scale * jitterAmount * 1.5
+          : 0;
+        const warpY = jitterAmount > 0
+          ? (smoothValueNoise(x / (scale * 2.5), y / (scale * 2.5), seed + 67) * 2 - 1) * scale * jitterAmount * 1.5
+          : 0;
+        const sx = x + warpX;
+        const sy = y + warpY;
+
+        // Multi-scale xerographic toner grain:
+        // 1) Macro electrostatic clumping, 2) Medium organic toner grain, 3) Crisp micro-scatter
+        const macroClump = smoothValueNoise(sx / (scale * 3.2), sy / (scale * 3.2), seed + 17);
+        const mediumGrain = smoothValueNoise(sx / scale, sy / scale, seed + 5);
+        const fineScatter = hashNoise(Math.round(sx), Math.round(sy), seed);
+        const tonerNoise = 0.42 * mediumGrain + 0.38 * fineScatter + 0.20 * macroClump;
+
+        // Photocopier S-curve tone response: crisp highlights, punchy midtones, dense toner shadows
+        const drivenDarkness = Math.max(0, Math.min(1, darkness * (1 + gain * 0.85) * intensity));
+        const sCurve = drivenDarkness * drivenDarkness * (3 - 2 * drivenDarkness);
+        const xeroxDensity = Math.max(0, Math.min(1,
+          sCurve * 0.82 + drivenDarkness * 0.18 + (macroClump - 0.5) * 0.14
+        ));
+
+        // Clean paper threshold in extreme highlights; subtle paper-fiber pinholes in shadows
+        if (drivenDarkness < 0.03) {
+          coverage = 0;
         } else {
-          coverage = random < target ? 1 : 0;
+          coverage = tonerNoise < xeroxDensity ? 1 : 0;
         }
       } else {
-        const screenDotCoverage = (screenIndex: number) => {
+        const screenDotCoverage = (screenIndex: number, plateDarkness: number) => {
           const { cos, sin } = rosetteScreens[screenIndex];
           const u = x * cos + y * sin;
           const v = -x * sin + y * cos;
@@ -712,23 +703,40 @@ export function processPrintHalftone(
           const dv = v - centerV - cellJitter(cellI, cellJ, cellSize, config, screenIndex * 2 + 1);
           const radius = Math.min(
             maxRadius,
-            Math.sqrt(darkness) * maxRadius * intensity * Math.sqrt(1 + gain)
+            Math.sqrt(plateDarkness) * maxRadius * intensity * Math.sqrt(1 + gain)
           );
           return radius <= 1e-5 ? 0 : Math.max(0, Math.min(1, radius - Math.sqrt(du * du + dv * dv) + 0.5));
         };
 
-        const cyan = screenDotCoverage(0);
-        const magenta = screenDotCoverage(1);
-        const yellow = screenDotCoverage(2);
-        const black = screenDotCoverage(3);
-
         if (options.colorMode === 'rgb') {
+          // True CMYK separation with GCR for RGB rosette halftoning
+          const rNorm = preprocessed[index] / 255;
+          const gNorm = preprocessed[index + 1] / 255;
+          const bNorm = preprocessed[index + 2] / 255;
+          const cRaw = 1 - rNorm;
+          const mRaw = 1 - gNorm;
+          const yRaw = 1 - bNorm;
+          const kRaw = Math.min(cRaw, mRaw, yRaw) * 0.45;
+          const cPlate = Math.max(0, Math.min(1, cRaw - kRaw));
+          const mPlate = Math.max(0, Math.min(1, mRaw - kRaw));
+          const yPlate = Math.max(0, Math.min(1, yRaw - kRaw));
+
+          const cyan = screenDotCoverage(0, cPlate);
+          const magenta = screenDotCoverage(1, mPlate);
+          const yellow = screenDotCoverage(2, yPlate);
+          const black = screenDotCoverage(3, kRaw);
+
           out[index] = Math.round(255 * (1 - Math.max(cyan, black)));
           out[index + 1] = Math.round(255 * (1 - Math.max(magenta, black)));
           out[index + 2] = Math.round(255 * (1 - Math.max(yellow, black)));
           out[index + 3] = alphaConfig.mode === 'opaque' ? 255 : alpha;
           continue;
         }
+
+        const cyan = screenDotCoverage(0, darkness);
+        const magenta = screenDotCoverage(1, darkness);
+        const yellow = screenDotCoverage(2, darkness);
+        const black = screenDotCoverage(3, darkness);
         coverage = 1 - (1 - cyan) * (1 - magenta) * (1 - yellow) * (1 - black);
       }
 
@@ -782,28 +790,10 @@ export function processClusteredDotHalftone(options: ProcessHalftoneOptions): Ui
   const isRgb = colorMode === 'rgb';
   const isMono = options.levels === 2 && !isRgb;
 
-  // Find darkest and lightest palette colors for binary halftone in palette mode
-  let paletteDark: [number, number, number] = [0, 0, 0];
-  let paletteLight: [number, number, number] = [255, 255, 255];
-  if (isPalette) {
-    let minLum = Infinity;
-    let maxLum = -Infinity;
-    for (const col of palette) {
-      const lum = calculateLuminance(col[0], col[1], col[2], luminanceModel);
-      if (lum < minLum) {
-        minLum = lum;
-        paletteDark = col;
-      }
-      if (lum > maxLum) {
-        maxLum = lum;
-        paletteLight = col;
-      }
-    }
-  }
-  // Find darkest and lightest palette colors (and sorted list) for halftone in palette mode
+  // Palette colors (ink, paper, sorted + OKLab) for halftone in palette mode
   const clusteredPaletteColors = isPalette
     ? paletteInkAndPaper(palette, luminanceModel)
-    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [] };
+    : { ink: [0, 0, 0] as [number, number, number], paper: [255, 255, 255] as [number, number, number], sorted: [], sortedLab: [] as OklabColor[] };
 
   // Alpha helpers
   const resolveAlpha = (origAlpha: number): number => {
@@ -882,15 +872,6 @@ export function processClusteredDotHalftone(options: ProcessHalftoneOptions): Ui
 
       // 7. Output color assignment
       if (isPalette) {
-        if (coverage >= 0.5) {
-          out[idx] = paletteDark[0];
-          out[idx + 1] = paletteDark[1];
-          out[idx + 2] = paletteDark[2];
-        } else {
-          out[idx] = paletteLight[0];
-          out[idx + 1] = paletteLight[1];
-          out[idx + 2] = paletteLight[2];
-        }
         const color = resolveHalftonePaletteColor(
           cr,
           cg,

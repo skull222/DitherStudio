@@ -23,8 +23,8 @@ GitHub Releases está configurado como proveedor para `skull222/DitherStu` y las
 4. Confirma y sube los cambios a `main`. Luego crea y sube la etiqueta de esa versión, por ejemplo:
 
    ```powershell
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.3.0
+   git push origin v1.3.0
    ```
 
 5. El workflow `.github/workflows/release-desktop.yml` compilará, firmará y publicará el instalador NSIS y `latest.json` en GitHub Releases. Usa el `GITHUB_TOKEN` de Actions, con permiso `contents: write`; no se necesita un token personal adicional.

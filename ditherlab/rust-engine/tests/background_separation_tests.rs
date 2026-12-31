@@ -1,9 +1,6 @@
 use dither_engine::{
-    apply_high_density_mono, dither, Algorithm, AlphaMode, ColorMode, DitherError, DitherParams,
-    ImageBuffer, LuminanceModel, Palette,
+    apply_high_density_mono, AlphaMode, ImageBuffer, LuminanceModel,
 };
-
-use dither_engine::golden_tonal::{GoldenTonal, GoldenTonalConfig, GoldenTonalMode};
 
 // ============================================================
 // HIGH DENSITY MONOCHROME BACKGROUND SEPARATION TESTS

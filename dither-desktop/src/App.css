@@ -70,6 +70,21 @@
   color: var(--ds-accent-cyan);
 }
 
+.ds-version-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.08rem 0.38rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ds-text-muted);
+  background: var(--ds-bg-elevated);
+  border: 1px solid var(--ds-border);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
 .ds-tagline {
   font-size: 0.65rem;
   color: var(--ds-text-muted);
@@ -433,6 +448,8 @@
   cursor: pointer;
   padding: 0.2rem;
   border-radius: 4px;
+  background: transparent;
+  border: none;
 }
 .ds-zoom-label:hover {
   background: rgba(255, 255, 255, 0.08);
